@@ -100,7 +100,7 @@ def page(path, title, body, desc="", mermaid=False, section="", full_title="", h
 </main>
 <footer><div class="wrap">
   <div><strong>ISRD</strong><br>{e(NAME)}</div>
-  <div><a href="/articles/">Articles</a> · <a href="/simulations/">Simulations</a> · <a href="https://home.isrd.com/">Login for beta users</a>{f'<br><a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>' if CONTACT_EMAIL else ""}</div>
+  <div><a href="/articles/">Articles</a> · <a href="/simulations/">Simulations</a> · <a href="https://studios.isrd.com/">Login for beta users</a>{f'<br><a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>' if CONTACT_EMAIL else ""}</div>
   <div>© ISRD. All rights reserved.</div>
 </div></footer>
 {f'<script src="{MERMAID}"></script><script>mermaid.initialize({{startOnLoad:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"}});</script>' if mermaid else ""}
@@ -388,7 +388,7 @@ OFFLINE_JS = r"""<script>
   var from = null, st = document.getElementById("offline-status"), back = document.getElementById("offline-back");
   try {
     var u = new URL(new URLSearchParams(location.search).get("from") || "");
-    if (u.protocol === "https:" && /^(writer|games|press|mcp|home|sims|labs|tutor|systems|edu|explore|media)\.isrd\.com$/.test(u.hostname)) from = u;   // only our own addresses
+    if (u.protocol === "https:" && /^(writer|games|press|mcp|studios|home|sims|labs|tutor|systems|edu|explore|media)\.isrd\.com$/.test(u.hostname)) from = u;   // only our own addresses
   } catch (e) {}
   if (!from) { st.textContent = "Try the link you followed again in a few minutes."; return; }
   back.href = from.href; back.style.display = "";

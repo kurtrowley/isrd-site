@@ -3,51 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Feedback | ISRD</title>
-<meta name="description" content="Send ISRD a note: questions, ideas and comments on the website, articles, library and studios.">
+<title>Contact | ISRD</title>
+<meta name="description" content="Contact ISRD">
 <meta name="theme-color" content="#0f6b5c">
 <link rel="stylesheet" href="/style.css">
 <script src="/theme.js"></script>
-
+<script>location.replace("/contact/" + location.search);</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="brand" href="/">IS<span>R</span>D</a>
-  <nav aria-label="Main"><a href="/articles/">Articles</a><a href="/simulations/">Simulations</a><button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme">☾</button></nav>
+  <nav aria-label="Main"><a href="/articles/">Articles</a><a href="https://library.isrd.com/">Library</a><a href="/simulations/">Simulations</a><a href="/software/writer/">Writing Studio</a><a href="/contact/">Contact</a><a href="https://studios.isrd.com/">Sign in</a><button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme">☾</button></nav>
 </div></header>
 <main id="main">
-<div class="pagehead"><div class="wrap"><p class="eyebrow">ISRD</p><h1>Feedback</h1><p class=lede>Tell us what works, what puzzles you, or what you would like next. A person reads every note.</p></div></div><section><div class="wrap"><form id="fb" class="form" novalidate><label>About<select name="topic"><option value="website">The website</option><option value="article">An article</option><option value="library">The library</option><option value="studio">A studio</option><option value="billing">Subscriptions and billing</option><option value="other">Something else</option></select></label><label>Your note<textarea id="fb-msg" name="message" rows="8" maxlength="5000" required></textarea></label><label><span>Your name <span class="muted">(optional)</span></span><input name="name" type="text" maxlength="80" autocomplete="name"></label><label><span>Email for an answer <span class="muted">(optional)</span></span><input name="email" type="email" maxlength="200" autocomplete="email"><span class="muted small">Add it to get an answer by email from support@isrd.com. With an ISRD account, answers also appear in your studio under Settings, Feedback.</span></label><label class="trap" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label><div class="cta"><button class="btn primary" id="fb-send" type="submit">Send feedback</button></div><p id="fb-say" class="muted" role="status" aria-live="polite"></p></form><div id="fb-done" hidden><h2>Thank you!</h2><p>Your note is on its way to our support team.</p><div class="cta"><a class="btn primary" href="/">ISRD home</a><a class="btn ghost" href="/feedback/">Send another note</a></div></div></div></section><script>
-(function () {
-  var API = "https://writer.isrd.com/api/feedback", KEY = "isrd-feedback-draft";
-  var f = document.getElementById("fb"), msg = document.getElementById("fb-msg"), say = document.getElementById("fb-say"), btn = document.getElementById("fb-send");
-  var q = new URLSearchParams(location.search), about = q.get("about");
-  if (about && f.topic.querySelector('option[value="' + about.replace(/[^a-z]/g, "") + '"]')) f.topic.value = about;
-  var from = q.get("page") || (document.referrer.indexOf(location.origin) === 0 ? document.referrer.slice(location.origin.length) : "");
-  try { var d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d) { msg.value = d.message || ""; f.name.value = d.name || ""; f.email.value = d.email || ""; } } catch (e) {}
-  var keep = function () { try { localStorage.setItem(KEY, JSON.stringify({ message: msg.value, name: f.name.value, email: f.email.value })); } catch (e) {} };
-  f.addEventListener("input", keep);
-  f.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    if (!msg.value.trim()) { say.textContent = "Write your note first."; msg.focus(); return; }
-    btn.disabled = true; say.textContent = "Sending…";
-    var body = { message: msg.value, topic: f.topic.value, name: f.name.value, email: f.email.value, website: f.website.value, page: from.slice(0, 300) };
-    fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
-      .then(function (x) {
-        btn.disabled = false;
-        if (x.ok) { try { localStorage.removeItem(KEY); } catch (e) {} f.reset(); say.textContent = ""; f.hidden = true; document.getElementById("fb-done").hidden = false; return; }
-        if (x.status >= 500) { say.textContent = "Feedback is resting for a moment. Your note is kept on this device; please send it again a little later."; return; }
-        say.textContent = (x.j && x.j.error) || "Please check your note and send it again.";
-      })
-      .catch(function () { btn.disabled = false; say.textContent = "Feedback is resting for a moment. Your note is kept on this device; please send it again a little later."; });
-  });
-})();
-</script>
+<div class="pagehead"><div class="wrap"><p class="eyebrow">ISRD</p><h1>Contact</h1><p class=lede>This page has moved to the Contact page.</p></div></div><section><div class="wrap"><p><a class="btn primary" href="/contact/">Go to Contact</a></p></div></section>
 </main>
 <footer><div class="wrap">
   <div><strong>ISRD</strong><br>Interdependent Systems Research and Development</div>
-  <div><a href="/articles/">Articles</a> · <a href="/simulations/">Simulations</a> · <a href="https://studios.isrd.com/">Login for beta users</a><br><a href="/feedback/">Feedback</a></div>
+  <div><a href="/articles/">Articles</a> · <a href="https://library.isrd.com/">Library</a> · <a href="/simulations/">Simulations</a> · <a href="/software/writer/">Writing Studio</a><br><a href="/contact/">Contact</a> · <a href="https://studios.isrd.com/">Sign in</a></div>
   <div>© ISRD. All rights reserved.</div>
 </div></footer>
 

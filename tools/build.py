@@ -15,11 +15,23 @@ CONTENT = ROOT / "content"
 # Where the Feedback page sends its notes: the studio server's inbox, read by ISRD support (no email address appears on the site).
 FEEDBACK_API = os.environ.get("FEEDBACK_API", "https://writer.isrd.com/api/feedback")
 SUPPORT_EMAIL = os.environ.get("SUPPORT_EMAIL", "support@isrd.com")     # the address answers come from
+LIBRARY_URL = "https://library.isrd.com/"                                 # the ISRD Library, served by the studio server
+SIGN_IN_URL = "https://studios.isrd.com/"                                 # the ISRD Studios page: every studio, one sign-in
+WRITER_SIGN_IN = "https://writer.isrd.com/"
+GAMES_URL = "https://sims.isrd.com/web-player/"                           # the Interactive Systems Science Games (with an ISRD account)
 NAME = "Interdependent Systems Research and Development"
-TAGLINE = "Engaging and thought-provoking articles, simulations, and coming soon interactive systems science games."
-PURPOSE = ("ISRD is an applied systems science research and development firm. We conduct research designed to improve education, "
-           "training, and productivity tools for anyone who wants to understand how complex interdependent systems can be understood "
-           "and safely changed. ISRD specializes in evolutionary design experimentation.")
+HEADLINE = "Interdependent Systems R&D"      # the home page's heading (NAME stays the full name in titles and the footer)
+TAGLINE = "Engaging and thought-provoking articles, books, simulations, and an AI-assisted writing studio."
+PURPOSE = ("ISRD is an applied systems science research and development firm. We research ways to apply the methods of systems science "
+           "to the design of educational and productivity tools, including simulations of expert performance. Our primary demonstration "
+           "of this approach is the ISRD Writing Studio. The books, articles and simulations made with these tools are shared freely. "
+           "We hope this approach helps bring competent systems design to every scale of our society.")
+BACKGROUND = ("For a background in systems science, our articles and online courses are a good place to start. Systems science is a "
+              "formal discipline, like mathematics or statistics, focused on the patterns that recur in systems at every scale.")
+WHY = ("We live in a complex world where countless systems interact continually, in unpredictable (nonlinear) ways. Tools exist that "
+       "help make sense of how complexity works. We hope to be a resource for creatives and intellectuals who want to understand how "
+       "we can safely change our evolutionary path for the better. Our research methods serve this goal: ISRD specializes in "
+       "evolutionary design experimentation, and the tools we develop come from a recurring experimental process.")
 CATEGORY = "Article"       # every publication has this category unless its record sets "category"
 MERMAID = "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"
 e = html.escape
@@ -46,7 +58,7 @@ def soft_href(s):
 
 
 def contact_line():
-    return 'For information about software or access to the beta, <a href="/feedback/">send us a note</a>.'
+    return 'For information about software or access to the beta, <a href="/contact/">send us a note</a>.'
 
 
 # Old addresses (the previous section layout) are sent to their new home. Used by the 404 page.
@@ -95,14 +107,14 @@ def page(path, title, body, desc="", mermaid=False, section="", full_title="", h
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="brand" href="/">IS<span>R</span>D</a>
-  <nav aria-label="Main"><a href="/articles/"{cur("articles")}>Articles</a><a href="/simulations/"{cur("simulations")}>Simulations</a><button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme">☾</button></nav>
+  <nav aria-label="Main"><a href="/articles/"{cur("articles")}>Articles</a><a href="{LIBRARY_URL}"{cur("press")}>Library</a><a href="/simulations/"{cur("simulations")}>Simulations</a><a href="/software/writer/"{cur("writer")}>Writing Studio</a><a href="/contact/"{cur("contact")}>Contact</a><a href="{SIGN_IN_URL}">Sign in</a><button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme">☾</button></nav>
 </div></header>
 <main id="main">
 {body}
 </main>
 <footer><div class="wrap">
   <div><strong>ISRD</strong><br>{e(NAME)}</div>
-  <div><a href="/articles/">Articles</a> · <a href="/simulations/">Simulations</a> · <a href="https://studios.isrd.com/">Login for beta users</a><br><a href="/feedback/">Feedback</a></div>
+  <div><a href="/articles/">Articles</a> · <a href="{LIBRARY_URL}">Library</a> · <a href="/simulations/">Simulations</a> · <a href="/software/writer/">Writing Studio</a><br><a href="/contact/">Contact</a> · <a href="{SIGN_IN_URL}">Sign in</a></div>
   <div>© ISRD. All rights reserved.</div>
 </div></footer>
 {f'<script src="{MERMAID}"></script><script>mermaid.initialize({{startOnLoad:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"}});</script>' if mermaid else ""}
@@ -265,8 +277,10 @@ def flush_prose(inner):
 
 
 def build_press():
-    body = head("ISRD Press", "A student press: free books by writers who are learning",
-                "ISRD Press shares the work of people who write with the ISRD Writing Studio, a support environment for learning expert long-form writing. Every work is free to read.") + flush_prose(
+    body = head("ISRD Library", "Free books by writers who are learning",
+                "The ISRD Library, published by ISRD Press, shares the work of people who write with the ISRD Writing Studio, a support environment for learning expert long-form writing. Every work is free to read.") + flush_prose(
+        f'<div class="cta"><a class="btn primary" href="{LIBRARY_URL}">Open the ISRD Library →</a></div>'
+
         "<h2>A launch ramp for new writers</h2>"
         "<p>Writers learn long-form writing in the Studio with the game, the tutorial and the writing tutor, write their first few titles, and share them here for reviews. As their writing grows and their readership builds, they publish their best books in the wider world.</p>"
         "<h2>Read</h2>"
@@ -279,10 +293,10 @@ def build_press():
         "<p>Each work states how it was written, from written by the author with coaching, through shared writing, to drafted by AI and revised by the author.</p>"
         "<h2>Success stories</h2>"
         "<p>Books that began in the Studio and are now with publishers or on sale as self-published titles are listed under Success stories, with links to where to buy. ISRD Press publishes a few commercial titles of its own there, as one publisher among many.</p>"
-        "<h2>Opening soon</h2>"
-        '<p>ISRD Press opens at press.isrd.com, and this page will link to it. To be told when it opens, '
-        '<a href="/feedback/">send us a note</a>. Writers begin in the <a href="/software/writer/">ISRD Writing Studio</a>.</p>')
-    page("/press/", "ISRD Press", body, "ISRD Press: stories and books written with the ISRD Writing Studio, free to read.", section="press")
+        "<h2>Visit the library</h2>"
+        f'<p>The library is open at <a href="{LIBRARY_URL}">library.isrd.com</a>. Anyone can read the works for all ages; '
+        f'sign in to read the rest. Writers begin in the <a href="/software/writer/">ISRD Writing Studio</a>.</p>')
+    page("/press/", "ISRD Library", body, "The ISRD Library: stories and books written with the ISRD Writing Studio, free to read.", section="press")
 
 
 # ---- software -----------------------------------------------------------------------------------------
@@ -303,13 +317,28 @@ def build_software():
     for s in SOFTWARE:
         host = s["url"].split("//", 1)[-1]
         body, m = render(f"software/{s['file']}")
-        if s.get("live"):
+        top = ""
+        if s["id"] == "writer":
+            top = writer_cta()
+            access = writer_cta() + f'<p class="muted">Already a member? <a href="{WRITER_SIGN_IN}">Sign in to the Writing Studio</a>.</p>'
+        elif s.get("live"):
             access = f'<p><a class="btn primary" href="{s["url"]}">Open {e(s["title"])} →</a></p><p class="muted">{contact_line()}</p>'
         else:       # the stub: shown until the app is being served at its address
             access = (f'<p><span class="tag soon">Moving to a new server</span></p><p>It will open at {e(host)} once the move is finished.</p>'
                       f'<p class="muted">{contact_line()}</p>')
+        video = (f'<div class="video"><iframe src="{e(s["video"])}" title="{e(s["title"])}: a short tour" loading="lazy" allowfullscreen></iframe></div>'
+                 if s.get("video") else "")                       # a tour video: add "video": "<embed address>" to its record in software.json
         page(soft_href(s), s["title"], head("Software · " + host, s["title"], s.get("tagline", ""), crumb) +
-             prose(body + f'<h2>Access</h2>{access}'), s["description"], m, "software")
+             prose(top + video + body + f'<h2>Get started</h2>{access}'), s["description"], m, "writer" if s["id"] == "writer" else "software")
+
+
+def writer_cta():
+    """Start a trial, Subscribe, Sign in. Trials and subscriptions are arranged through the Contact page until they can be bought here."""
+    return ('<div class="cta">'
+            '<a class="btn primary" href="/contact/?about=studio&amp;note=I%20would%20like%20a%20trial%20of%20the%20Writing%20Studio.">Start a trial</a>'
+            '<a class="btn ghost" href="/contact/?about=billing&amp;note=I%20would%20like%20to%20subscribe%20to%20the%20Writing%20Studio.">Subscribe</a>'
+            f'<a class="btn ghost" href="{WRITER_SIGN_IN}">Sign in</a></div>'
+            '<p class="muted">Trials and subscriptions are arranged personally for now: send the note, and we set up your account and reply.</p>')
 
 
 def game_cta():
@@ -321,7 +350,10 @@ def game_cta():
 
 # ---- home ---------------------------------------------------------------------------------------------
 def build_home():
-    body = (f'<div class="hero"><div class="wrap"><p class="eyebrow">ISRD</p><h1 class="name">{e(NAME)}</h1><p class="lede">{e(TAGLINE)}</p><p class="purpose">{e(PURPOSE)}</p></div></div>'
+    body = (f'<div class="hero"><div class="wrap"><p class="eyebrow">ISRD</p><h1 class="name">{e(HEADLINE)}</h1><p class="lede">{e(TAGLINE)}</p>'
+            f'<p class="purpose">{e(PURPOSE)}</p><p class="purpose more">{e(BACKGROUND)}</p></div></div>'
+            f'<section class="why"><div class="wrap"><h2>Why interdependent systems?</h2><p class="purpose">{e(WHY)} '
+            f'<a href="/articles/design-experiments/">How a design experiment works →</a></p></div></section>'
             f'<section class="alt"><div class="wrap"><h2>{e(CATEGORY)}s</h2>{pub_rows(pubs_sorted()[:8])}'
             f'<p style="margin-top:1.4em"><a href="/articles/">All {len(PUBS)} articles and reports →</a></p></div></section>')
     page("/", NAME, body, f"ISRD: {NAME}. {TAGLINE}", full_title=f"ISRD: {NAME}", head_extra=HASH_REDIRECT)
@@ -337,9 +369,15 @@ def build_simulations():
                   f'<p>{e(s["description"])}</p><span class="go">Run it →</span></a>')
     page("/simulations/", "Simulations", head("ISRD Simulations", "Systems you can run",
          "Interactive models of feedback, emergence, chaos, network spread and regulatory capture. Change a parameter and watch the system respond.") +
-         f'<section><div class="wrap"><div class="grid">{cards}</div>'
+         f'<section><div class="wrap"><div class="grid">{games_card()}{cards}</div>'
          '</div></section>',
-         "Interactive systems-science simulations.", section="simulations")
+         "Interactive systems-science simulations and games.", section="simulations")
+
+
+def games_card():
+    return (f'<a class="card" href="{GAMES_URL}"><span class="tag live">Live</span><span class="meta">Games · with an ISRD account</span>'
+            '<h3>Interactive Systems Science Games</h3><p>Play through how systems behave: make a move, watch the system answer, and learn the pattern by playing it.</p>'
+            '<span class="go">Play →</span></a>')
 
 
 ERA = {3: "Era 3: Complexity and chaos", 4: "Era 4: Networked complexity", 5: "Era 5: Entanglement"}
@@ -411,18 +449,29 @@ OFFLINE_JS = r"""<script>
 </script>"""
 
 
-FEEDBACK_JS = r"""<script>
+CONTACT_JS = r"""<script>
 (function () {
-  var API = "__API__", KEY = "isrd-feedback-draft";
+  var API = "__API__", KEY = "isrd-feedback-draft", NEEDS_EMAIL = ["studio", "billing"];
   var f = document.getElementById("fb"), msg = document.getElementById("fb-msg"), say = document.getElementById("fb-say"), btn = document.getElementById("fb-send");
+  var hint = document.getElementById("fb-email-hint"), mark = document.getElementById("fb-email-mark");
   var q = new URLSearchParams(location.search), about = q.get("about");
+  var note = q.get("note"); if (note && !msg.value) msg.value = note.slice(0, 500);
   if (about && f.topic.querySelector('option[value="' + about.replace(/[^a-z]/g, "") + '"]')) f.topic.value = about;
   var from = q.get("page") || (document.referrer.indexOf(location.origin) === 0 ? document.referrer.slice(location.origin.length) : "");
-  try { var d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d) { msg.value = d.message || ""; f.name.value = d.name || ""; f.email.value = d.email || ""; } } catch (e) {}
+  try { var d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d && d.message) { msg.value = d.message; f.name.value = d.name || ""; f.email.value = d.email || ""; } } catch (e) {}
+  var needsEmail = function () { return NEEDS_EMAIL.indexOf(f.topic.value) >= 0; };
+  var showEmail = function () {          // an email is needed for the studio and for subscriptions; for the rest it is the person's choice
+    var need = needsEmail(); f.email.required = need; mark.hidden = !need;
+    hint.textContent = need ? hint.dataset.need : hint.dataset.choice;
+  };
+  showEmail(); f.topic.addEventListener("change", showEmail);
   var keep = function () { try { localStorage.setItem(KEY, JSON.stringify({ message: msg.value, name: f.name.value, email: f.email.value })); } catch (e) {} };
   f.addEventListener("input", keep);
+  var resting = "The contact form is resting for a moment. Your note is kept on this device; please send it again a little later.";
   f.addEventListener("submit", function (ev) {
     ev.preventDefault();
+    if (!f.name.value.trim()) { say.textContent = "Please add your name."; f.name.focus(); return; }
+    if (needsEmail() && !f.email.value.trim()) { say.textContent = "Please add your email address, so we can answer you."; f.email.focus(); return; }
     if (!msg.value.trim()) { say.textContent = "Write your note first."; msg.focus(); return; }
     btn.disabled = true; say.textContent = "Sending…";
     var body = { message: msg.value, topic: f.topic.value, name: f.name.value, email: f.email.value, website: f.website.value, page: from.slice(0, 300) };
@@ -431,32 +480,39 @@ FEEDBACK_JS = r"""<script>
       .then(function (x) {
         btn.disabled = false;
         if (x.ok) { try { localStorage.removeItem(KEY); } catch (e) {} f.reset(); say.textContent = ""; f.hidden = true; document.getElementById("fb-done").hidden = false; return; }
-        if (x.status >= 500) { say.textContent = "Feedback is resting for a moment. Your note is kept on this device; please send it again a little later."; return; }
+        if (x.status >= 500) { say.textContent = resting; return; }
         say.textContent = (x.j && x.j.error) || "Please check your note and send it again.";
       })
-      .catch(function () { btn.disabled = false; say.textContent = "Feedback is resting for a moment. Your note is kept on this device; please send it again a little later."; });
+      .catch(function () { btn.disabled = false; say.textContent = resting; });
   });
 })();
 </script>"""
 
+MOVED_TO_CONTACT = """<script>location.replace("/contact/" + location.search);</script>"""
 
-def build_feedback():
+
+def build_contact():
     topics = (("website", "The website"), ("article", "An article"), ("library", "The library"), ("studio", "A studio"),
               ("billing", "Subscriptions and billing"), ("other", "Something else"))
-    body = (head("ISRD", "Feedback", "Tell us what works, what puzzles you, or what you would like next. A person reads every note.") +
+    body = (head("ISRD", "Contact", "Questions, ideas, a trial of the Writing Studio, or a comment on what you read: a person reads every note.") +
             '<section><div class="wrap"><form id="fb" class="form" novalidate>'
             '<label>About<select name="topic">' + "".join(f'<option value="{k}">{e(v)}</option>' for k, v in topics) + '</select></label>'
+            '<label>Your name<input name="name" type="text" maxlength="80" autocomplete="name" required></label>'
+            '<label><span>Email <span class="muted" id="fb-email-mark" hidden>(needed to answer you)</span></span><input name="email" type="email" maxlength="200" autocomplete="email">'
+            '<span class="muted small" id="fb-email-hint" '
+            f'data-need="We answer from {e(SUPPORT_EMAIL)} about trials, subscriptions and the studios." '
+            f'data-choice="Leave it empty for a general response, or add it for a personal answer from {e(SUPPORT_EMAIL)}."></span></label>'
             '<label>Your note<textarea id="fb-msg" name="message" rows="8" maxlength="5000" required></textarea></label>'
-            '<label><span>Your name <span class="muted">(optional)</span></span><input name="name" type="text" maxlength="80" autocomplete="name"></label>'
-            '<label><span>Email for an answer <span class="muted">(optional)</span></span><input name="email" type="email" maxlength="200" autocomplete="email">'
-            f'<span class="muted small">Add it to get an answer by email from {e(SUPPORT_EMAIL)}. With an ISRD account, answers also appear in your studio under Settings, Feedback.</span></label>'
             '<label class="trap" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>'
-            '<div class="cta"><button class="btn primary" id="fb-send" type="submit">Send feedback</button></div>'
+            '<div class="cta"><button class="btn primary" id="fb-send" type="submit">Send</button></div>'
             '<p id="fb-say" class="muted" role="status" aria-live="polite"></p></form>'
             '<div id="fb-done" hidden><h2>Thank you!</h2><p>Your note is on its way to our support team.</p>'
-            '<div class="cta"><a class="btn primary" href="/">ISRD home</a><a class="btn ghost" href="/feedback/">Send another note</a></div></div>'
-            '</div></section>' + FEEDBACK_JS.replace("__API__", FEEDBACK_API))
-    page("/feedback/", "Feedback", body, "Send ISRD a note: questions, ideas and comments on the website, articles, library and studios.")
+            '<div class="cta"><a class="btn primary" href="/">ISRD home</a><a class="btn ghost" href="/contact/">Send another note</a></div></div>'
+            '</div></section>' + CONTACT_JS.replace("__API__", FEEDBACK_API))
+    page("/contact/", "Contact", body, "Contact ISRD: questions, ideas, trials of the Writing Studio, and comments on the website, articles and library.", section="contact")
+    page("/feedback/", "Contact", head("ISRD", "Contact", "This page has moved to the Contact page.") +
+         '<section><div class="wrap"><p><a class="btn primary" href="/contact/">Go to Contact</a></p></div></section>',
+         "Contact ISRD", head_extra=MOVED_TO_CONTACT)       # old links (the studio's sign-in screen, older pages) still arrive
 
 
 def build_offline():
@@ -473,6 +529,6 @@ def build_offline():
 if __name__ == "__main__":
     shutil.rmtree(ROOT / "articles", ignore_errors=True)      # so a removed publication does not leave its page behind
     for fn in (build_articles, build_reports, build_programs, build_readings, build_media, build_publications, build_press, build_software,
-               build_home, build_simulations, build_sim_pages, build_postviral, build_404, build_offline, build_feedback):
+               build_home, build_simulations, build_sim_pages, build_postviral, build_404, build_offline, build_contact):
         fn()
     print(f"built {len(PUBS)} publications, {len(SOFTWARE)} software entries, {len(SIMS)} simulations")

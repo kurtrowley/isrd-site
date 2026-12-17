@@ -15,7 +15,7 @@ If the Actions tab shows a red X, the edit contained a mistake (the usual one is
 |---|---|
 | Colors, fonts, spacing (light and dark) | `style.css`, the settings at the top under `:root` |
 | Home page name, one-line description and purpose statement | `NAME`, `TAGLINE` and `PURPOSE` near the top of `tools/build.py` |
-| Feedback page (footer link; notes go to the studio server's support inbox) | `build_feedback`, `FEEDBACK_API` and `SUPPORT_EMAIL` in `tools/build.py` |
+| Feedback page (footer link; notes go to the studio server's support inbox) | `build_feedback`, `FEEDBACK_API` and `SUPPORT_EMAIL` in `tools/build.py`; a new top-level folder must also be added to the copy list in `.github/workflows/deploy.yml` |
 | Article text | `content/articles/*.md` (titles and summaries: `content/data/articles.json`) |
 | Research reports and summaries | `content/research/*.md` (list: `content/data/reports.json`; summaries: `content/data/programs.json`) |
 | Course readings | `content/courses/*.md` (list: `content/data/course_readings.json`) |
@@ -25,7 +25,7 @@ If the Actions tab shows a red X, the edit contained a mistake (the usual one is
 
 Every piece of writing appears in one list at `/articles/`, each on its own page at `/articles/<slug>/`. All are categorized "Article" (the list heading reads "Articles"); to give one a different category later, add `"category": "..."` to its record in the `.json` list.
 
-Do not edit the generated pages (`index.html`, `404.html`, everything inside `articles/`, `press/`, `software/`, and `simulations/` except the `js` folders): they are rewritten from the files above on every publish.
+Do not edit the generated pages (`index.html`, `404.html`, everything inside `articles/`, `press/`, `software/`, `feedback/`, and `simulations/` except the `js` folders): they are rewritten from the files above on every publish.
 Markdown files use `#` for headings, `**bold**`, `*italic*`, `[text](link)` for links, and `-` for bullets.
 
 ## Editing on your computer instead

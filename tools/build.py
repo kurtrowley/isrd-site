@@ -12,7 +12,9 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
-CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "kurt@isrd.com")
+# Where the Feedback page sends its notes: the studio server's inbox, read by ISRD support (no email address appears on the site).
+FEEDBACK_API = os.environ.get("FEEDBACK_API", "https://writer.isrd.com/api/feedback")
+SUPPORT_EMAIL = os.environ.get("SUPPORT_EMAIL", "support@isrd.com")     # the address answers come from
 NAME = "Interdependent Systems Research and Development"
 TAGLINE = "Engaging and thought-provoking articles, simulations, and coming soon interactive systems science games."
 PURPOSE = ("ISRD is an applied systems science research and development firm. We conduct research designed to improve education, "
@@ -44,7 +46,7 @@ def soft_href(s):
 
 
 def contact_line():
-    return (f'For information about software or access to the beta, contact <a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>.')
+    return 'For information about software or access to the beta, <a href="/feedback/">send us a note</a>.'
 
 
 # Old addresses (the previous section layout) are sent to their new home. Used by the 404 page.
@@ -100,7 +102,7 @@ def page(path, title, body, desc="", mermaid=False, section="", full_title="", h
 </main>
 <footer><div class="wrap">
   <div><strong>ISRD</strong><br>{e(NAME)}</div>
-  <div><a href="/articles/">Articles</a> · <a href="/simulations/">Simulations</a> · <a href="https://studios.isrd.com/">Login for beta users</a>{f'<br><a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>' if CONTACT_EMAIL else ""}</div>
+  <div><a href="/articles/">Articles</a> · <a href="/simulations/">Simulations</a> · <a href="https://studios.isrd.com/">Login for beta users</a><br><a href="/feedback/">Feedback</a></div>
   <div>© ISRD. All rights reserved.</div>
 </div></footer>
 {f'<script src="{MERMAID}"></script><script>mermaid.initialize({{startOnLoad:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"}});</script>' if mermaid else ""}
@@ -278,8 +280,8 @@ def build_press():
         "<h2>Success stories</h2>"
         "<p>Books that began in the Studio and are now with publishers or on sale as self-published titles are listed under Success stories, with links to where to buy. ISRD Press publishes a few commercial titles of its own there, as one publisher among many.</p>"
         "<h2>Opening soon</h2>"
-        '<p>ISRD Press opens at press.isrd.com, and this page will link to it. To be told when it opens, write to '
-        f'<a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>. Writers begin in the <a href="/software/writer/">ISRD Writing Studio</a>.</p>')
+        '<p>ISRD Press opens at press.isrd.com, and this page will link to it. To be told when it opens, '
+        '<a href="/feedback/">send us a note</a>. Writers begin in the <a href="/software/writer/">ISRD Writing Studio</a>.</p>')
     page("/press/", "ISRD Press", body, "ISRD Press: stories and books written with the ISRD Writing Studio, free to read.", section="press")
 
 
@@ -409,6 +411,54 @@ OFFLINE_JS = r"""<script>
 </script>"""
 
 
+FEEDBACK_JS = r"""<script>
+(function () {
+  var API = "__API__", KEY = "isrd-feedback-draft";
+  var f = document.getElementById("fb"), msg = document.getElementById("fb-msg"), say = document.getElementById("fb-say"), btn = document.getElementById("fb-send");
+  var q = new URLSearchParams(location.search), about = q.get("about");
+  if (about && f.topic.querySelector('option[value="' + about.replace(/[^a-z]/g, "") + '"]')) f.topic.value = about;
+  var from = q.get("page") || (document.referrer.indexOf(location.origin) === 0 ? document.referrer.slice(location.origin.length) : "");
+  try { var d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d) { msg.value = d.message || ""; f.name.value = d.name || ""; f.email.value = d.email || ""; } } catch (e) {}
+  var keep = function () { try { localStorage.setItem(KEY, JSON.stringify({ message: msg.value, name: f.name.value, email: f.email.value })); } catch (e) {} };
+  f.addEventListener("input", keep);
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!msg.value.trim()) { say.textContent = "Write your note first."; msg.focus(); return; }
+    btn.disabled = true; say.textContent = "Sending…";
+    var body = { message: msg.value, topic: f.topic.value, name: f.name.value, email: f.email.value, website: f.website.value, page: from.slice(0, 300) };
+    fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .then(function (x) {
+        btn.disabled = false;
+        if (x.ok) { try { localStorage.removeItem(KEY); } catch (e) {} f.reset(); say.textContent = ""; f.hidden = true; document.getElementById("fb-done").hidden = false; return; }
+        if (x.status >= 500) { say.textContent = "Feedback is resting for a moment. Your note is kept on this device; please send it again a little later."; return; }
+        say.textContent = (x.j && x.j.error) || "Please check your note and send it again.";
+      })
+      .catch(function () { btn.disabled = false; say.textContent = "Feedback is resting for a moment. Your note is kept on this device; please send it again a little later."; });
+  });
+})();
+</script>"""
+
+
+def build_feedback():
+    topics = (("website", "The website"), ("article", "An article"), ("library", "The library"), ("studio", "A studio"),
+              ("billing", "Subscriptions and billing"), ("other", "Something else"))
+    body = (head("ISRD", "Feedback", "Tell us what works, what puzzles you, or what you would like next. A person reads every note.") +
+            '<section><div class="wrap"><form id="fb" class="form" novalidate>'
+            '<label>About<select name="topic">' + "".join(f'<option value="{k}">{e(v)}</option>' for k, v in topics) + '</select></label>'
+            '<label>Your note<textarea id="fb-msg" name="message" rows="8" maxlength="5000" required></textarea></label>'
+            '<label><span>Your name <span class="muted">(optional)</span></span><input name="name" type="text" maxlength="80" autocomplete="name"></label>'
+            '<label><span>Email for an answer <span class="muted">(optional)</span></span><input name="email" type="email" maxlength="200" autocomplete="email">'
+            f'<span class="muted small">Add it to get an answer by email from {e(SUPPORT_EMAIL)}. With an ISRD account, answers also appear in your studio under Settings, Feedback.</span></label>'
+            '<label class="trap" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>'
+            '<div class="cta"><button class="btn primary" id="fb-send" type="submit">Send feedback</button></div>'
+            '<p id="fb-say" class="muted" role="status" aria-live="polite"></p></form>'
+            '<div id="fb-done" hidden><h2>Thank you!</h2><p>Your note is on its way to our support team.</p>'
+            '<div class="cta"><a class="btn primary" href="/">ISRD home</a><a class="btn ghost" href="/feedback/">Send another note</a></div></div>'
+            '</div></section>' + FEEDBACK_JS.replace("__API__", FEEDBACK_API))
+    page("/feedback/", "Feedback", body, "Send ISRD a note: questions, ideas and comments on the website, articles, library and studios.")
+
+
 def build_offline():
     body = (head("Back soon", "The server is offline for a moment",
                  "The ISRD Writing Studio and Bison Island run on ISRD's own server, which is restarting or being updated. "
@@ -416,7 +466,6 @@ def build_offline():
             '<section><div class="wrap"><p id="offline-status" class="muted" role="status" aria-live="polite">Checking…</p>'
             '<div class="cta"><a class="btn primary" id="offline-back" href="/" style="display:none">Try again now</a>'
             '<a class="btn ghost" href="/">ISRD home</a></div>'
-            f'<p class="muted" style="margin-top:2em">If it stays offline for long, write to <a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>.</p>'
             '</div></section>' + OFFLINE_JS)
     page("/offline/", "Back soon", body, "The ISRD server is offline for a moment", head_extra=OFFLINE_HEAD)
 
@@ -424,6 +473,6 @@ def build_offline():
 if __name__ == "__main__":
     shutil.rmtree(ROOT / "articles", ignore_errors=True)      # so a removed publication does not leave its page behind
     for fn in (build_articles, build_reports, build_programs, build_readings, build_media, build_publications, build_press, build_software,
-               build_home, build_simulations, build_sim_pages, build_postviral, build_404, build_offline):
+               build_home, build_simulations, build_sim_pages, build_postviral, build_404, build_offline, build_feedback):
         fn()
     print(f"built {len(PUBS)} publications, {len(SOFTWARE)} software entries, {len(SIMS)} simulations")

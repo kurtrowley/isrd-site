@@ -15,7 +15,7 @@ If the Actions tab shows a red X, the edit contained a mistake (the usual one is
 |---|---|
 | Colors, fonts, spacing (light and dark) | `style.css`, the settings at the top under `:root` |
 | Home page name, one-line description and purpose statement | `NAME`, `TAGLINE` and `PURPOSE` near the top of `tools/build.py` |
-| Contact address (footer) | `CONTACT_EMAIL` near the top of `tools/build.py` |
+| Feedback page (footer link; notes go to the studio server's support inbox) | `build_feedback`, `FEEDBACK_API` and `SUPPORT_EMAIL` in `tools/build.py` |
 | Article text | `content/articles/*.md` (titles and summaries: `content/data/articles.json`) |
 | Research reports and summaries | `content/research/*.md` (list: `content/data/reports.json`; summaries: `content/data/programs.json`) |
 | Course readings | `content/courses/*.md` (list: `content/data/course_readings.json`) |

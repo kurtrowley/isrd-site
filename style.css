@@ -161,3 +161,13 @@ figure.art figcaption { color: var(--muted); font-size: .9rem; margin-top: 8px; 
   .site nav a, .menu summary { padding: 8px 6px; font-size: .88rem; }
   .icon-btn { min-width: 36px; min-height: 36px; margin-left: 4px; }
 }
+
+/* Forms (the Feedback page): fields full width, flush left */
+.form { display: grid; gap: 18px; max-width: 40rem; }
+.form[hidden] { display: none; }
+.form label { display: grid; gap: 6px; font-weight: 600; }
+.form input, .form select, .form textarea { font: inherit; font-weight: 400; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; box-sizing: border-box; }
+.form textarea { resize: vertical; }
+.form .small { font-size: .88rem; font-weight: 400; }
+.form .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form button[disabled] { opacity: .6; }

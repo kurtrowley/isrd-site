@@ -22,10 +22,10 @@ If the Actions tab shows a red X, the edit contained a mistake (the usual one is
 | Software menu, Software page and each app's landing page | `content/data/software.json`; landing page text: `content/software/*.md` |
 | Simulation titles and descriptions | `content/data/simulations.json` |
 | Menu, footer | the page template in `tools/build.py` |
-| Library, Sign in and games addresses; Writing Studio buttons | `LIBRARY_URL`, `SIGN_IN_URL`, `WRITER_SIGN_IN`, `GAMES_URL` and `writer_cta` in `tools/build.py` |
+| Library, Studios, sign-in and games addresses; Writing Studio buttons | `LIBRARY_URL`, `STUDIOS_URL`, `WRITER_SIGN_IN`, `GAMES_URL` and `writer_cta` in `tools/build.py` |
 | A tour video on a software page | add `"video": "<embed address>"` to its record in `content/data/software.json` |
 
-Every piece of writing appears in one list at `/articles/`, each on its own page at `/articles/<slug>/`. All are categorized "Article" (the list heading reads "Articles"); to give one a different category later, add `"category": "..."` to its record in the `.json` list.
+Every piece of writing appears in one list at `/articles/`, each on its own page at `/articles/<slug>/`. The list is grouped by kind (`GROUPS` in `tools/build.py`); to put one in a group of its own, add `"category": "..."` to its record in the `.json` list.
 
 Do not edit the generated pages (`index.html`, `404.html`, everything inside `articles/`, `press/`, `software/`, `feedback/`, `contact/`, and `simulations/` except the `js` folders): they are rewritten from the files above on every publish.
 Markdown files use `#` for headings, `**bold**`, `*italic*`, `[text](link)` for links, and `-` for bullets.

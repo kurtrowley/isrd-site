@@ -44,7 +44,7 @@ For a brief summary of selected studies below, check out the [Research White Pap
 
 - Bunker, E. & Rowley, K. (2003). [A Review of Instructional Writing Literature.](https://kurtrowley.weebly.com/uploads/1/5/6/7/15676296/isrd-researchdigest-instructionalwriting-2003.pdf) Research Digest, Instructional Systems Research & Development, inc.
 
-- Rowley, K. (2000). [A Computer Tutor for Writers (presentation slides)](https://kurtrowley.weebly.com/uploads/1/5/6/7/15676296/kr-computertutorforwriters.pdf). Invited Research Presentation at a Cognitive Science Symposium on computers in writing. Carnegie Mellon University.
+- Rowley, K. (2000). A Computer Tutor for Writers (presentation slides). Invited Research Presentation at a Cognitive Science Symposium on computers in writing. Carnegie Mellon University.
 
 - Rowley, K. (1998, November). [Insights of systems theory as applied to web-based training](https://kurtrowley.weebly.com/uploads/1/5/6/7/15676296/systemstheorywbtdesign1998-t4sect3.pdf) Tutorial T4 of WebNet '98, Orlando, Florida.
 

@@ -2,7 +2,7 @@
 
 ## What it is
 
-Bison Island Studios is a subsidiary of ISRD and the home of its games. ISRD also provides end-user products consistent with its mission, and games are among them. The first, a writing game, is in development now. It began inside the Writing Studio's workspace and now has its own site.
+Bison Island Studios is a subsidiary of ISRD and the home of its games. ISRD also provides end-user products consistent with its mission, and games are among them. The first is Bison Island, a writing game you can play now. You make the story choices, and the storyteller writes the words, then less and less of them, until the words are yours. Anyone can try it in demo mode; sign in to the Writing Studio for the AI storyteller.
 
 ## What it is for
 

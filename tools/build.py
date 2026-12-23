@@ -16,9 +16,9 @@ CONTENT = ROOT / "content"
 FEEDBACK_API = os.environ.get("FEEDBACK_API", "https://writer.isrd.com/api/feedback")
 SUPPORT_EMAIL = os.environ.get("SUPPORT_EMAIL", "support@isrd.com")     # the address answers come from
 LIBRARY_URL = "https://library.isrd.com/"                                 # the ISRD Library, served by the studio server
-SIGN_IN_URL = "https://studios.isrd.com/"                                 # the ISRD Studios page: every studio, one sign-in
+STUDIOS_URL = "https://studios.isrd.com/"                                 # the ISRD Studios page: every studio
 WRITER_SIGN_IN = "https://writer.isrd.com/"
-GAMES_URL = "https://sims.isrd.com/web-player/"                           # the Interactive Systems Science Games (with an ISRD account)
+GAMES_URL = "https://sims.isrd.com/web-player/"                           # the ISRD Simulation Games (with an ISRD account)
 NAME = "Interdependent Systems Research and Development"
 HEADLINE = "Interdependent Systems R&D"      # the home page's heading (NAME stays the full name in titles and the footer)
 TAGLINE = "Engaging and thought-provoking articles, books, simulations, and an AI-assisted writing studio."
@@ -32,6 +32,12 @@ WHY = ("We live in a complex world where countless systems interact continually,
        "help make sense of how complexity works. We hope to be a resource for creatives and intellectuals who want to understand how "
        "we can safely change our evolutionary path for the better. Our research methods serve this goal: ISRD specializes in "
        "evolutionary design experimentation, and the tools we develop come from a recurring experimental process.")
+# The five doors of the ISRD Studios page: its own words are in ISRD-server-manager, deploy/home-server/site/sites.json. Keep the two alike.
+DOORS = [("play", "Play", "Calm adventures where what you learn is really yours."),
+         ("learn", "Learn", "See how things work from the inside, starting with the human body."),
+         ("make", "Make", "Studios for writing and for building simulations."),
+         ("read", "Read and share", "Books and stories, free to read."),
+         ("research", "Research", "Experiments you can try for yourself.")]
 CATEGORY = "Article"       # every publication has this category unless its record sets "category"
 MERMAID = "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"
 e = html.escape
@@ -65,7 +71,7 @@ def contact_line():
 REDIRECT = r"""<script>
 (function () {
   var p = location.pathname, m, to = "";
-  if ((m = p.match(/^\/(?:publications|courses|research\/papers|research)\/([\w-]+)\/?$/))) to = "/articles/" + m[1] + "/";
+  if ((m = p.match(/^\/(?:publications|articles\/reports|courses|research\/papers|research)\/([\w-]+)\/?$/))) to = "/articles/" + m[1] + "/";
   else if (/^\/(publications|courses|research)\/?$/.test(p)) to = "/articles/";
   else if (/^\/media\/?$/.test(p)) to = "/articles/visual-arts/";
   else if (/^\/about\/?$/.test(p)) to = "/";
@@ -99,6 +105,7 @@ def page(path, title, body, desc="", mermaid=False, section="", full_title="", h
 <title>{e(full_title or title + " | ISRD")}</title>
 <meta name="description" content="{e(desc or title)}">
 <meta name="theme-color" content="#0f6b5c">
+<link rel="icon" href="/icon.png" type="image/png">
 <link rel="stylesheet" href="/style.css">
 <script src="/theme.js"></script>
 {head_extra}
@@ -107,14 +114,14 @@ def page(path, title, body, desc="", mermaid=False, section="", full_title="", h
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="brand" href="/">IS<span>R</span>D</a>
-  <nav aria-label="Main"><a href="/articles/"{cur("articles")}>Articles</a><a href="{LIBRARY_URL}"{cur("press")}>Library</a><a href="/simulations/"{cur("simulations")}>Simulations</a><a href="/software/writer/"{cur("writer")}>Writing Studio</a><a href="/contact/"{cur("contact")}>Contact</a><a href="{SIGN_IN_URL}">Sign in</a><button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme">☾</button></nav>
+  <nav aria-label="Main"><a href="{STUDIOS_URL}">Studios</a><a href="/articles/"{cur("articles")}>Articles</a><a href="{LIBRARY_URL}"{cur("press")}>Library</a><a href="/simulations/"{cur("simulations")}>Simulations</a><a href="/software/writer/"{cur("writer")}>Writing Studio</a><a href="/contact/"{cur("contact")}>Contact</a><button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme">☾</button></nav>
 </div></header>
 <main id="main">
 {body}
 </main>
 <footer><div class="wrap">
   <div><strong>ISRD</strong><br>{e(NAME)}</div>
-  <div><a href="/articles/">Articles</a> · <a href="{LIBRARY_URL}">Library</a> · <a href="/simulations/">Simulations</a> · <a href="/software/writer/">Writing Studio</a><br><a href="/contact/">Contact</a> · <a href="{SIGN_IN_URL}">Sign in</a></div>
+  <div><a href="{STUDIOS_URL}">Studios</a> · <a href="/articles/">Articles</a> · <a href="{LIBRARY_URL}">Library</a> · <a href="/simulations/">Simulations</a> · <a href="/software/writer/">Writing Studio</a><br><a href="/contact/">Contact</a></div>
   <div>© ISRD. All rights reserved.</div>
 </div></footer>
 {f'<script src="{MERMAID}"></script><script>mermaid.initialize({{startOnLoad:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"}});</script>' if mermaid else ""}
@@ -145,7 +152,7 @@ PUBS_CRUMB = ("Articles", "/articles/")
 def href(h):
     """Turns an address from the old section layout into its place under /articles/."""
     h = h.rstrip("/")
-    m = re.fullmatch(r"/(?:publications/reports|research/papers|articles|courses|research)/([A-Za-z0-9_-]+)", h)
+    m = re.fullmatch(r"/(?:publications/reports|articles/reports|research/papers|articles|courses|research)/([A-Za-z0-9_-]+)", h)
     if m:
         return f"/articles/{m.group(1)}/"
     m = re.fullmatch(r"/media/([a-z0-9-]+)", h)
@@ -229,7 +236,7 @@ def build_programs():
 
 
 def build_readings():
-    for r in sorted(READINGS, key=lambda r: (r["seriesLabel"], r["order"])):
+    for r in sorted(READINGS, key=lambda r: (r["seriesLabel"] != "Systems Science 101", r["seriesLabel"], r["order"])):      # the beginner's series first
         body, m = render(f"courses/{r['file']}")
         top = byline(head(f"Course reading · {r['seriesLabel']}", r["title"], r["description"], crumbs(PUBS_CRUMB)), r)
         page(f"/articles/{r['slug']}/", r["title"], top + prose(body), r["description"], m, "articles")
@@ -251,9 +258,9 @@ def build_media():
         pub(g["id"], title, "Visual essay", desc, rec=g)
 
 
-def pub_rows(items):
+def pub_rows(items, show_kind=True):
     return '<ul class="rows">' + "".join(
-        f'<li><span class="meta">{e(" · ".join(x for x in (p["kind"], p["detail"], p["year"]) if x))}</span>'
+        f'<li><span class="meta">{e(" · ".join(x for x in (p["kind"] if show_kind else "", p["detail"], p["year"]) if x))}</span>'
         f'<a href="/articles/{p["slug"]}/"><strong>{e(p["title"])}</strong></a>'
         f'{f"<span class=muted>{e(p["desc"])}</span>" if p["desc"] else ""}</li>' for p in items) + "</ul>"
 
@@ -262,13 +269,25 @@ def pubs_sorted():
     return sorted(PUBS, key=lambda p: (not p["pinned"], -int(p["year"] or 0)))      # a stable sort: otherwise the order they were built in
 
 
+# The groups of the Articles page, in order: the kind, its heading, an id to link to, and a line for the reader.
+GROUPS = [("Article", "Articles", "articles", ""),
+          ("Course reading", "Course readings", "course-readings", "New to systems science? Read these in order. The first three are short."),
+          ("Research report", "Research reports", "research-reports", ""),
+          ("Research summary", "Research summaries", "research-summaries", "What each research program asks, in a page."),
+          ("Visual essay", "Visual essays", "visual-essays", "")]
+
+
 def build_publications():
     groups = {}
-    for p in pubs_sorted():
-        groups.setdefault(p["category"], []).append(p)
-    body = "".join(f'<section><div class="wrap"><h2>{e(c)}s</h2>{pub_rows(ps)}</div></section>' for c, ps in groups.items())
-    page("/articles/", "Articles", head("ISRD", "Articles", "Articles, research reports and summaries, and course readings.") + body,
-         "ISRD articles: articles, research reports and summaries, and course readings.", section="articles")
+    for p in pubs_sorted():       # a record's own "category" makes a group of its own, after these
+        groups.setdefault(p["kind"] if p["category"] == CATEGORY else p["category"], []).append(p)
+    known = [g for g in GROUPS if g[0] in groups]
+    known += [(k, k + "s", re.sub(r"[^a-z0-9]+", "-", k.lower()), "") for k in groups if k not in {g[0] for g in GROUPS}]
+    jump = '<p class="jump">' + " · ".join(f'<a href="#{i}">{e(h)}</a> <span class="muted">{len(groups[k])}</span>' for k, h, i, _ in known) + "</p>"
+    body = f'<section class="groups"><div class="wrap">{jump}' + "".join(
+        f'<h2 id="{i}">{e(h)}</h2>{f"<p class=muted>{e(line)}</p>" if line else ""}{pub_rows(groups[k], show_kind=False)}' for k, h, i, line in known) + "</div></section>"
+    page("/articles/", "Articles", head("ISRD", "Articles", "Articles, course readings, and research reports and summaries. All free to read.") + body,
+         "ISRD articles: articles, course readings, and research reports and summaries.", section="articles")
 
 
 # ---- ISRD Press ---------------------------------------------------------------------------------------
@@ -312,7 +331,7 @@ def soft_cards():
 def build_software():
     crumb = crumbs(("Software", "/software/"))
     page("/software/", "Software", head("ISRD", "Software", "The apps we build, each on its own site.") +
-         f'<section><div class="wrap">{soft_cards()}<p class="muted" style="margin-top:1.6em">{contact_line()}</p></div></section>',
+         f'<section><div class="wrap">{soft_cards()}<p class="muted" style="margin-top:1.6em">See everything on the <a href="{STUDIOS_URL}">ISRD Studios</a> page. {contact_line()}</p></div></section>',
          "ISRD software: the Writing Studio and Bison Island Studios.", section="software")
     for s in SOFTWARE:
         host = s["url"].split("//", 1)[-1]
@@ -350,8 +369,14 @@ def game_cta():
 
 # ---- home ---------------------------------------------------------------------------------------------
 def build_home():
+    link = "our articles and online courses"
+    assert link in BACKGROUND, "the home page links these words to the course readings"
+    background = e(BACKGROUND).replace(link, f'our <a href="/articles/">articles</a> and <a href="/articles/#course-readings">online courses</a>')
+    doors = "".join(f'<li><a href="{STUDIOS_URL}#{i}"><strong>{e(n)}</strong></a><span>{e(line)}</span></li>' for i, n, line in DOORS)
     body = (f'<div class="hero"><div class="wrap"><p class="eyebrow">ISRD</p><h1 class="name">{e(HEADLINE)}</h1><p class="lede">{e(TAGLINE)}</p>'
-            f'<p class="purpose">{e(PURPOSE)}</p><p class="purpose more">{e(BACKGROUND)}</p></div></div>'
+            f'<div class="cta first"><a class="btn primary" href="{STUDIOS_URL}">Open the studios</a><a class="btn ghost" href="/articles/">Read the articles</a></div>'
+            f'<p class="purpose">{e(PURPOSE)}</p><p class="purpose more">{background}</p></div></div>'
+            f'<section class="doors"><div class="wrap"><h2>What you can do here</h2><ul class="principles">{doors}</ul></div></section>'
             f'<section class="why"><div class="wrap"><h2>Why interdependent systems?</h2><p class="purpose">{e(WHY)} '
             f'<a href="/articles/design-experiments/">How a design experiment works →</a></p></div></section>'
             f'<section class="alt"><div class="wrap"><h2>{e(CATEGORY)}s</h2>{pub_rows(pubs_sorted()[:8])}'
@@ -362,11 +387,11 @@ def build_home():
 # ---- simulations --------------------------------------------------------------------------------------
 def build_simulations():
     cards = ""
-    for s in SIMS:
+    for s in sorted(SIMS, key=lambda s: bool(s.get("status"))):      # those still in development come last
         dev = s.get("status")
         tag = f'<span class="tag soon">{e(dev)}</span>' if dev else '<span class="tag live">Interactive</span>'
         cards += (f'<a class="card" href="/simulations/{s["id"]}/">{tag}<span class="meta">{e(s["concept"])}</span><h3>{e(s["title"])}</h3>'
-                  f'<p>{e(s["description"])}</p><span class="go">Run it →</span></a>')
+                  f'<p>{e(s["description"])}</p><span class="go">{"Read about it" if dev else "Run it"} →</span></a>')
     page("/simulations/", "Simulations", head("ISRD Simulations", "Systems you can run",
          "Interactive models of feedback, emergence, chaos, network spread and regulatory capture. Change a parameter and watch the system respond.") +
          f'<section><div class="wrap"><div class="grid">{games_card()}{cards}</div>'
@@ -375,8 +400,8 @@ def build_simulations():
 
 
 def games_card():
-    return (f'<a class="card" href="{GAMES_URL}"><span class="tag live">Live</span><span class="meta">Games · with an ISRD account</span>'
-            '<h3>Interactive Systems Science Games</h3><p>Play through how systems behave: make a move, watch the system answer, and learn the pattern by playing it.</p>'
+    return (f'<a class="card" href="{GAMES_URL}"><span class="tag soon">Beta</span><span class="meta">Games · for Writing Studio members</span>'
+            '<h3>ISRD Simulation Games</h3><p>Play through how systems behave: make a move, watch the system answer, and learn the pattern by playing it.</p>'
             '<span class="go">Play →</span></a>')
 
 
@@ -411,7 +436,7 @@ def build_sim_pages():
 def build_404():
     body = (head("Not found", "That page has moved or does not exist", "Try one of these.") +
             '<section><div class="wrap"><div class="cta"><a class="btn primary" href="/">Home</a><a class="btn ghost" href="/articles/">Articles</a>'
-            '<a class="btn ghost" href="/software/">Software</a></div></div></section>')
+            f'<a class="btn ghost" href="{STUDIOS_URL}">Studios</a></div></div></section>')
     page("/__404__/", "Page not found", body, "Page not found", head_extra=REDIRECT)
     out = ROOT / "__404__" / "index.html"
     (ROOT / "404.html").write_text(out.read_text(encoding="utf-8"), encoding="utf-8")

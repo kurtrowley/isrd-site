@@ -2,7 +2,7 @@
  {
   "id": "postviral",
   "title": "Post-Viral Syndrome Outbreak",
-  "description": "Agent-based population simulation tracking viral outbreak and post-viral ME/CFS conversion across 100 individuals. 25+ calibrated risk factors, brainstem ANS dynamics, YOU character.",
+  "description": "An outbreak among 100 people. Watch who falls ill, who recovers, and who goes on to a long post-viral illness (ME/CFS), with more than 25 risk factors at work. One of the people is you.",
   "concept": "Health Systems",
   "era": 3,
   "tier": "demo",

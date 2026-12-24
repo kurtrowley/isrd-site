@@ -35,7 +35,7 @@ WHY = ("We live in a complex world where countless systems interact continually,
 # The five doors of the ISRD Studios page: its own words are in ISRD-server-manager, deploy/home-server/site/sites.json. Keep the two alike.
 DOORS = [("play", "Play", "Calm adventures where what you learn is really yours."),
          ("learn", "Learn", "See how things work from the inside, starting with the human body."),
-         ("make", "Make", "Studios for writing, music and simulations."),
+         ("make", "Make", "Studios for writing, music, 3D and simulations."),
          ("read", "Read and share", "Books and stories, free to read."),
          ("research", "Research", "Experiments you can try for yourself.")]
 CATEGORY = "Article"       # every publication has this category unless its record sets "category"

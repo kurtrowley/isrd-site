@@ -44,6 +44,14 @@ PROGRAM_TITLE = {p["id"]: p["title"] for p in PROGRAMS}
 WRITER_URL = next(s["url"] for s in SOFTWARE if s["id"] == "writer")
 BG = {}         # every Background item by slug, filled in by the build_* functions below, then shelved by build_background
 
+# The founder's short bio, shown on the last Background shelf above his retrospective article.
+FOUNDER_BIO = ("Kurt Rowley, PhD, runs ISRD, Interactive Simulation Research and Development, a personal research practice begun in 2024. "
+               "He holds a doctorate in instructional systems from Florida State University, an MBA and a degree in economics. He has been a "
+               "software developer, a company founder and an educational researcher. His published work covers intelligent writing tutors, "
+               "instructional design and systems approaches to education, including classroom studies of writing tutors developed with the Air "
+               "Force’s Armstrong Laboratory and training development (instructional design) research conducted for the US Navy. He is currently "
+               "focused on the use of AI in instructional simulations for learning and development applications in education and training.")
+
 # The shelves of the Background page, in order: heading, a line for the reader, the items on it, and what is coming.
 # An item that is on no shelf goes on "More reading" at the end, so nothing is lost.
 SHELVES = [
@@ -70,6 +78,7 @@ SHELVES = [
     ("Research reports", "Longer studies of big questions.",
      ["evolutionary-futurism-overview", "human-spiritual-systems-overview", "science-and-religion", "are-we-alone"], []),
     ("Course readings", "New to systems science? Read these in order. The first three are short.", "readings", []),
+    ("About the ISRD founder", FOUNDER_BIO, ["the-long-way-to-simulation"], []),
 ]
 
 # The first studio articles: listed until each one is written.
@@ -557,7 +566,8 @@ def build_about():
                 '<p>It was founded by Kurt Rowley, PhD, a retired software engineer, educational computing researcher and instructional designer, and it draws on decades of work in learning with technology and in systems science.</p>'
                 '<p><strong>What makes it different:</strong> ISRD focuses on engaging, and sometimes gamified, interactive simulations. In most simulation games, the character gains the skill. Here, the player does.</p>'
                 '<p>ISRD is Kurt Rowley\'s own research practice, a new and separate business. Its initials come from Instructional Systems Research and Development, an earlier company Kurt was part of, and the work follows on from his research there. '
-                'The systems science behind it is on the <a href="/background/">Background</a> page.</p></div>'
+                'The systems science behind it is on the <a href="/background/">Background</a> page.</p>'
+                '<p>Read <a href="/background/#about-the-isrd-founder">about the ISRD founder</a>, Kurt Rowley, PhD.</p></div>'
                 '<div class="stack"><h2>Four commitments</h2>' + "".join(
                     f'<div class="card row"><span class="num">{i}</span><p><strong>{e(h)}</strong> {e(d)}</p></div>' for i, (h, d) in enumerate(commitments, 1)) +
                 '</div></div>')

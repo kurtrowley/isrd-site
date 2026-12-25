@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Builds the whole site from content/ into plain HTML: the home page, the Publications list and its pages,
-the Software page, and the simulations.
+"""Builds the whole site from content/ into plain HTML: the home page, Titles, 3D Studio, Technology, Articles,
+Background (every systems-science article, report and course reading), Participate, About, and the simple simulations.
 
     python3 tools/build.py            # writes into the site root
 
@@ -12,34 +12,25 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
-# Where the Feedback page sends its notes: the studio server's inbox, read by ISRD support (no email address appears on the site).
+# Where the contact form sends its notes: the studio server's inbox, read by ISRD support (no email address appears on the site).
 FEEDBACK_API = os.environ.get("FEEDBACK_API", "https://writer.isrd.com/api/feedback")
 SUPPORT_EMAIL = os.environ.get("SUPPORT_EMAIL", "support@isrd.com")     # the address answers come from
 LIBRARY_URL = "https://library.isrd.com/"                                 # the ISRD Library, served by the studio server
-STUDIOS_URL = "https://studios.isrd.com/"                                 # the ISRD Studios page: every studio
-WRITER_SIGN_IN = "https://writer.isrd.com/"
-GAMES_URL = "https://sims.isrd.com/web-player/"                           # the ISRD Simulation Games (with an ISRD account)
-NAME = "Interdependent Systems Research and Development"
-HEADLINE = "Interdependent Systems R&D"      # the home page's heading (NAME stays the full name in titles and the footer)
-TAGLINE = "Engaging and thought-provoking articles, books, simulations, and an AI-assisted writing studio."
-PURPOSE = ("ISRD is an applied systems science research and development firm. We research ways to apply the methods of systems science "
-           "to the design of educational and productivity tools, including simulations of expert performance. Our primary demonstration "
-           "of this approach is the ISRD Writing Studio. The books, articles and simulations made with these tools are shared freely. "
-           "We hope this approach helps bring competent systems design to every scale of our society.")
-BACKGROUND = ("For a background in systems science, our articles and online courses are a good place to start. Systems science is a "
-              "formal discipline, like mathematics or statistics, focused on the patterns that recur in systems at every scale.")
-WHY = ("We live in a complex world where countless systems interact continually, in unpredictable (nonlinear) ways. Tools exist that "
-       "help make sense of how complexity works. We hope to be a resource for creatives and intellectuals who want to understand how "
-       "we can safely change our evolutionary path for the better. Our research methods serve this goal: ISRD specializes in "
-       "evolutionary design experimentation, and the tools we develop come from a recurring experimental process.")
-# The five doors of the ISRD Studios page: its own words are in ISRD-server-manager, deploy/home-server/site/sites.json. Keep the two alike.
-DOORS = [("play", "Play", "Calm adventures where what you learn is really yours."),
-         ("learn", "Learn", "See how things work from the inside, starting with the human body."),
-         ("make", "Make", "Studios for writing, music, 3D and simulations."),
-         ("read", "Read and share", "Books and stories, free to read."),
-         ("research", "Research", "Experiments you can try for yourself.")]
-CATEGORY = "Article"       # every publication has this category unless its record sets "category"
+STUDIOS_URL = "https://studios.isrd.com/"                                 # the All studios page (older format, kept for its ideas)
+SANDBOX_URL = "https://sandbox.isrd.com/"
+WRITER_SIGN_IN = "https://writer.isrd.com/"                               # the Sign in button in the menu
+NAME = "Interactive Simulation Research and Development"
+HEADLINE = "Simulations for high-engagement learning"
+TAGLINE = "Simulations for high-engagement learning."
+COPYRIGHT = "© 2026 Kurt Rowley, PhD, ISRD. All rights reserved."
+HERO = ["ISRD is a simulation R&D group. We produce tools to build titles you can explore and learn from. This includes three types "
+        "of simulations: simple one-page simulations, 3D visualization simulations, and first-person immersive learning adventure simulations.",
+        "Our work is grounded in systems science research, including the study of patterns that turn up everywhere in both nature and our "
+        "constructed environment. We use an innovative just-in-time rendering process that lets users rapidly construct endless simulation "
+        "levels, everything from exploring a reef to interacting with simulated civilizations across time and space."]
 MERMAID = "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">')
 e = html.escape
 
 
@@ -51,30 +42,58 @@ ARTICLES, READINGS, PROGRAMS = data("articles"), data("course_readings"), data("
 MEDIA, REPORTS, SIMS, SOFTWARE = data("media"), data("reports"), data("simulations"), data("software")
 PROGRAM_TITLE = {p["id"]: p["title"] for p in PROGRAMS}
 WRITER_URL = next(s["url"] for s in SOFTWARE if s["id"] == "writer")
-PUBS = []       # every publication, filled in by the build_* functions below, then listed by build_publications
+BG = {}         # every Background item by slug, filled in by the build_* functions below, then shelved by build_background
+
+# The shelves of the Background page, in order: heading, a line for the reader, the items on it, and what is coming.
+# An item that is on no shelf goes on "More reading" at the end, so nothing is lost.
+SHELVES = [
+    ("Foundations", "Where to begin: what systems science is, and the patterns it finds everywhere.",
+     ["systems-science-eras", "pattern-is-the-message", "capability-without-stewardship", "isrd-background-research", "visual-arts"], []),
+    ("Methods", "How the work is done.",
+     ["the-tools-are-the-argument", "attractor-engineering-framework"], []),
+    ("Learning and writing", "How people learn complex things, and how writing can help.",
+     ["learner-first-systemic-learning", "reader-first-intro", "for-creators"], []),
+    ("Simulation design", "How an ISRD simulation is designed to teach.",
+     [], [("The simulation decides, the AI speaks", "Characters with a live AI voice, inside a model that keeps what is true."),
+          ("A curriculum inside a story", "Missions that each carry a systems pattern, checked before anyone plays them."),
+          ("One simulator, from a phone to a big screen", "The same title on one screen or many.")]),
+    ("Graphic design", "How the worlds of the titles are drawn.",
+     [], [("How the graphics are made", "Worlds, people and ships generated just in time, on the graphics card."),
+          ("Designing with the 3D Studio", "From a few words to an approved model in the shared library.")]),
+    ("Research programs", "The design experiments ISRD runs, and the questions behind them.",
+     ["design-experiments", "designing-toward-a-theory", "methodology-and-publications",
+      "writing-with-ai", "reader-first-writing-system", "literary-systemics", "global-futurism"],
+     [("ISRD Writing Studio", "Writing is ISRD's first application area. This long-running design experiment began as a simulation of how expert "
+       "writers work and grew into a writing tool as well. Its building blocks are planned to become a learning simulation, with the tool "
+       "still there for real writing afterward. Technology release on the way.", "/software/writer/", "Research program · Technology release on the way"),
+      ("The design experiments", "An overview of the experiments under way, from the Writing Studio to the Shuttlecraft Adventure.")]),
+    ("Research reports", "Longer studies of big questions.",
+     ["evolutionary-futurism-overview", "human-spiritual-systems-overview", "science-and-religion", "are-we-alone"], []),
+    ("Course readings", "New to systems science? Read these in order. The first three are short.", "readings", []),
+]
+
+# The first studio articles: listed until each one is written.
+STUDIO_ARTICLES = [("Education", "ISRD in education and organizations",
+                    "Uses of ISRD's studios and titles in STEAM learning, mostly after high school, and in companies, public agencies and organizations."),
+                   ("Studio", "Why ISRD is a simulation studio",
+                    "What “interactive simulation” means here, why the player gains the skill, and why the studio builds tools and titles together."),
+                   ("Technology", "Three engines, three kinds of simulation",
+                    "Simple one-page simulations, 3D visualization and first-person adventures: what each engine does, and what each needs to run."),
+                   ("Titles", "The Shuttlecraft Adventure, the first title",
+                    "What an exploration and flight simulator can teach, through one mission.")]
 
 
-def pub(slug, title, kind, desc="", year="", detail="", rec=None):
-    PUBS.append({"slug": slug, "title": title, "kind": kind, "desc": desc, "year": str(year or ""), "detail": detail,
-                 "category": (rec or {}).get("category", CATEGORY), "pinned": bool((rec or {}).get("pinned"))})
+def item(slug, title, kind, desc="", year="", detail=""):
+    BG[slug] = {"slug": slug, "title": title, "kind": kind, "desc": desc, "year": str(year or ""), "detail": detail}
 
 
-def soft_href(s):
-    return f'/software/{s["id"]}/'
-
-
-def contact_line():
-    return 'For information about software or access to the beta, <a href="/contact/">send us a note</a>.'
-
-
-# Old addresses (the previous section layout) are sent to their new home. Used by the 404 page.
+# Old addresses are sent to their new home. Used by the 404 page.
 REDIRECT = r"""<script>
 (function () {
   var p = location.pathname, m, to = "";
-  if ((m = p.match(/^\/(?:publications|articles\/reports|courses|research\/papers|research)\/([\w-]+)\/?$/))) to = "/articles/" + m[1] + "/";
-  else if (/^\/(publications|courses|research)\/?$/.test(p)) to = "/articles/";
-  else if (/^\/media\/?$/.test(p)) to = "/articles/visual-arts/";
-  else if (/^\/about\/?$/.test(p)) to = "/";
+  if ((m = p.match(/^\/(?:publications|articles\/reports|courses|research\/papers|research)\/([\w-]+)\/?$/))) to = "/background/" + m[1] + "/";
+  else if (/^\/(publications|courses|research)\/?$/.test(p)) to = "/background/";
+  else if (/^\/media\/?$/.test(p)) to = "/background/visual-arts/";
   if (to && !/[?&]moved=1/.test(location.search)) location.replace(to + "?moved=1");
 })();
 </script>"""
@@ -85,18 +104,25 @@ HASH_REDIRECT = r"""<script>
   var h = location.hash, m, to = "";
   if (h.indexOf("#/") !== 0) return;
   if ((m = h.match(/^#\/simulations\/([\w-]+)/))) to = "/simulations/" + m[1] + "/";
-  else if ((m = h.match(/^#\/(?:articles|courses|research|publications\/reports)\/([\w-]+)/))) to = "/articles/" + m[1] + "/";
+  else if ((m = h.match(/^#\/(?:articles|courses|research|publications\/reports)\/([\w-]+)/))) to = "/background/" + m[1] + "/";
   else if (/^#\/simulations\b/.test(h)) to = "/simulations/";
-  else if (/^#\/media\b/.test(h)) to = "/articles/visual-arts/";
-  else if (/^#\/(publications|articles|courses|research)\b/.test(h)) to = "/articles/";
+  else if (/^#\/media\b/.test(h)) to = "/background/visual-arts/";
+  else if (/^#\/(publications|articles|courses|research)\b/.test(h)) to = "/background/";
   if (to) location.replace(to);
 })();
 </script>"""
+
+LOGO = ('<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="7" fill="#F2A541"/>'
+        '<ellipse cx="17" cy="17" rx="15" ry="6" fill="none" stroke="#6CC4D9" stroke-width="1.6" transform="rotate(-20 17 17)"/></svg>')
+
+NAV = [("Titles", "/titles/", "titles"), ("3D Studio", "/studio/", "studio"), ("Technology", "/technology/", "technology"),
+       ("Articles", "/articles/", "articles"), ("Background", "/background/", "background"), ("Participate", "/participate/", "participate")]
 
 
 # ---- shared page frame -------------------------------------------------------------------------------
 def page(path, title, body, desc="", mermaid=False, section="", full_title="", head_extra=""):
     cur = lambda s: ' aria-current="page"' if s == section else ""
+    nav = "".join(f'<a href="{h}"{cur(s)}>{e(n)}</a>' for n, h, s in NAV)
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -104,27 +130,27 @@ def page(path, title, body, desc="", mermaid=False, section="", full_title="", h
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full_title or title + " | ISRD")}</title>
 <meta name="description" content="{e(desc or title)}">
-<meta name="theme-color" content="#0f6b5c">
+<meta name="theme-color" content="#0D1422">
 <link rel="icon" href="/icon.png" type="image/png">
+{FONTS}
 <link rel="stylesheet" href="/style.css">
-<script src="/theme.js"></script>
 {head_extra}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-  <a class="brand" href="/">IS<span>R</span>D</a>
-  <nav aria-label="Main"><a href="{STUDIOS_URL}">Studios</a><a href="/articles/"{cur("articles")}>Articles</a><a href="{LIBRARY_URL}"{cur("press")}>Library</a><a href="/simulations/"{cur("simulations")}>Simulations</a><a href="/software/writer/"{cur("writer")}>Writing Studio</a><a href="/contact/"{cur("contact")}>Contact</a><button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme">☾</button></nav>
+  <a class="brand" href="/">{LOGO}<span class="brandtext"><b>ISRD</b><small>{e(NAME)}</small></span></a>
+  <div class="navrow"><nav aria-label="Main">{nav}</nav><a class="signin" href="{WRITER_SIGN_IN}">Sign in</a></div>
 </div></header>
 <main id="main">
 {body}
 </main>
-<footer><div class="wrap">
-  <div><strong>ISRD</strong><br>{e(NAME)}</div>
-  <div><a href="{STUDIOS_URL}">Studios</a> · <a href="/articles/">Articles</a> · <a href="{LIBRARY_URL}">Library</a> · <a href="/simulations/">Simulations</a> · <a href="/software/writer/">Writing Studio</a><br><a href="/contact/">Contact</a></div>
-  <div>© ISRD. All rights reserved.</div>
-</div></footer>
-{f'<script src="{MERMAID}"></script><script>mermaid.initialize({{startOnLoad:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"}});</script>' if mermaid else ""}
+<footer><div class="wrap cols">
+  <div><b class="fname">ISRD</b><span>{e(NAME)}</span><span>{e(TAGLINE)}</span></div>
+  <div><b>ISRD</b><a href="/about/">About</a><a href="/participate/#contact">Contact</a><a href="/simulations/">Simple simulations</a></div>
+  <div><b>More from ISRD</b><a href="{WRITER_URL}">Writing Studio</a><a href="{LIBRARY_URL}">Library</a><a href="{SANDBOX_URL}">Sandboxes</a><a href="{STUDIOS_URL}">All studios</a></div>
+</div><div class="copy">{e(COPYRIGHT)}</div></footer>
+{f'<script src="{MERMAID}"></script><script>mermaid.initialize({{startOnLoad:true,theme:"default"}});</script>' if mermaid else ""}
 </body>
 </html>
 """
@@ -145,19 +171,40 @@ def tags(ts):
     return "".join(f'<span class="chip">{e(t)}</span>' for t in ts or [])
 
 
+def sec(inner, cls=""):
+    return f'<section{f' class="{cls}"' if cls else ""}><div class="wrap">{inner}</div></section>'
+
+
+def sec_title(t, sub=""):
+    return f'<div class="sectitle"><h2>{e(t)}</h2>{f"<p>{e(sub)}</p>" if sub else ""}</div>'
+
+
+def card(tag, title, text, link="", cls=""):
+    more = f'<a class="go" href="{link[1]}">{e(link[0])} →</a>' if link else ""
+    return f'<div class="card{(" " + cls) if cls else ""}"><span class="meta">{e(tag)}</span><h3>{e(title)}</h3><p>{e(text)}</p>{more}</div>'
+
+
+def grid(cards, cls="grid"):
+    return f'<div class="{cls}">{"".join(cards)}</div>'
+
+
+def btn(label, href_, primary=True):
+    return f'<a class="btn {"primary" if primary else "ghost"}" href="{href_}">{e(label)}</a>'
+
+
 # ---- markdown ---------------------------------------------------------------------------------------
-PUBS_CRUMB = ("Articles", "/articles/")
+BG_CRUMB = ("Background", "/background/")
 
 
 def href(h):
-    """Turns an address from the old section layout into its place under /articles/."""
+    """Turns an address from an older section layout into its place under /background/."""
     h = h.rstrip("/")
     m = re.fullmatch(r"/(?:publications/reports|articles/reports|research/papers|articles|courses|research)/([A-Za-z0-9_-]+)", h)
     if m:
-        return f"/articles/{m.group(1)}/"
+        return f"/background/{m.group(1)}/"
     m = re.fullmatch(r"/media/([a-z0-9-]+)", h)
     if m:
-        return f"/articles/visual-arts/#{m.group(1)}"
+        return f"/background/visual-arts/#{m.group(1)}"
     return h + "/" if h.startswith("/") and "." not in h.rsplit("/", 1)[-1] else h
 
 
@@ -187,60 +234,61 @@ def prose(inner):
 
 
 def byline(top, rec):
-    return top.replace("</div></div>", f'<p class="muted byline">{e(rec.get("author", ""))} · {e(str(rec.get("date", "")))}</p></div></div>', 1)
+    return top.replace("</div></div>", f'<p class="byline">{e(rec.get("author", ""))} · {e(str(rec.get("date", "")))}</p></div></div>', 1)
 
 
-# ---- publications: every kind of writing becomes one page under /articles/ ---------------------------
+def bg_page(slug, title, body, desc, mermaid=False):
+    page(f"/background/{slug}/", title, body, desc, mermaid, "background")
+
+
+# ---- Background: every kind of systems-science writing becomes one page under /background/ -----------
 def build_articles():
     for a in ARTICLES:
         body, m = render(f"articles/{a['file']}", subtitle=a.get("subtitle", ""))
-        top = byline(head(f"Article", a["title"], a.get("subtitle", ""), crumbs(PUBS_CRUMB)), a)
-        page(f"/articles/{a['slug']}/", a["title"], top + prose(body), a["description"], m, "articles")
-        pub(a["slug"], a["title"], "Article", a["description"], a.get("date"), a.get("tag", ""), a)
+        top = byline(head("Background · Article", a["title"], a.get("subtitle", ""), crumbs(BG_CRUMB)), a)
+        bg_page(a["slug"], a["title"], top + prose(body), a["description"], m)
+        item(a["slug"], a["title"], "Article", a["description"], a.get("date"), a.get("tag", ""))
 
 
 def build_reports():
     for r in REPORTS:
         body, m = render(f"research/{r['file']}")
         prog = PROGRAM_TITLE.get(r.get("program"), "")
-        top = byline(head(f"Research report" + (f" · {prog}" if prog else ""), r["title"], r.get("description", ""), crumbs(PUBS_CRUMB)), r)
-        page(f"/articles/{r['slug']}/", r["title"], top + prose(body), r.get("description", ""), m, "articles")
-        pub(r["slug"], r["title"], "Research report", r.get("description", ""), r.get("date"), prog, r)
+        top = byline(head("Background · Research report" + (f" · {prog}" if prog else ""), r["title"], r.get("description", ""), crumbs(BG_CRUMB)), r)
+        bg_page(r["slug"], r["title"], top + prose(body), r.get("description", ""), m)
+        item(r["slug"], r["title"], "Research report", r.get("description", ""), r.get("date"), prog)
     body, m = render("research/methodology-and-publications.md")
     title, desc = "Research methodology and publications", "Design-based research, and the studies and papers behind it."
-    page("/articles/methodology-and-publications/", title, head(f"Research summary", title, desc, crumbs(PUBS_CRUMB)) + prose(body), desc, m, "articles")
-    pub("methodology-and-publications", title, "Research summary", desc)
+    bg_page("methodology-and-publications", title, head("Background · Research summary", title, desc, crumbs(BG_CRUMB)) + prose(body), desc, m)
+    item("methodology-and-publications", title, "Research summary", desc)
 
 
 def build_programs():
     for p in PROGRAMS:
         qs = "".join(f"<li>{e(q)}</li>" for q in p["research_questions"])
         tools = "".join(f"<li>{e(t)}</li>" for t in p["tools"])
-        sims = "".join(f'<li><a href="/simulations/{s["path"].rsplit("/", 1)[-1]}/">{e(s["label"])}</a>{" <span class=chip>In development</span>" if s.get("status") else ""}</li>'
-                       for s in p.get("related_simulators", []))
-        rel = "".join(f'<li><a href="/articles/{r["slug"]}/">{e(r["title"])}</a></li>' for r in REPORTS if r.get("program") == p["id"])
+        rel = "".join(f'<li><a href="/background/{r["slug"]}/">{e(r["title"])}</a></li>' for r in REPORTS if r.get("program") == p["id"])
         if p.get("report_slug") and not rel:
-            rel = f'<li><a href="/articles/{p["report_slug"]}/">Read the report</a></li>'
+            rel = f'<li><a href="/background/{p["report_slug"]}/">Read the report</a></li>'
         product = f'<p><a class="btn primary" href="{WRITER_URL}">{e(p.get("product_label") or "Visit ISRD Writing Studio →")}</a></p>' if p.get("product_url") else ""
         related = "".join(f'<li><a href="{href(r["href"])}">{e(r["label"])}</a></li>' for r in p.get("related", []))
-        body = (head(f"Research summary", p["title"], p["subtitle"], crumbs(PUBS_CRUMB)) +
+        body = (head("Background · Research program", p["title"], p["subtitle"], crumbs(BG_CRUMB)) +
                 f'<section><div class="wrap two"><div class="prose"><p>{e(p["description"])}</p>'
                 f'{f"<h2>Research questions</h2><ol>{qs}</ol>" if qs else ""}'
                 f'{f"<h2>How AI is used</h2><p>{e(p["ai_use"])}</p>" if p.get("ai_use") else ""}{product}</div>'
                 f'<aside>{f"<div class=card><h3>Tools</h3><ul>{tools}</ul></div>" if tools else ""}'
                 f'{f"<div class=card><h3>Read next</h3><ul>{related}</ul></div>" if related else ""}'
-                f'{f"<div class=card><h3>Simulations</h3><ul>{sims}</ul></div>" if sims else ""}'
                 f'{f"<div class=card><h3>Reports</h3><ul>{rel}</ul></div>" if rel else ""}</aside></div></section>')
-        page(f"/articles/{p['id']}/", p["title"], body, p["description"][:200], section="articles")
-        pub(p["id"], p["title"], "Research summary", p["subtitle"], rec=p)
+        bg_page(p["id"], p["title"], body, p["description"][:200])
+        item(p["id"], p["title"], "Research program", p["subtitle"])
 
 
 def build_readings():
     for r in sorted(READINGS, key=lambda r: (r["seriesLabel"] != "Systems Science 101", r["seriesLabel"], r["order"])):      # the beginner's series first
         body, m = render(f"courses/{r['file']}")
-        top = byline(head(f"Course reading · {r['seriesLabel']}", r["title"], r["description"], crumbs(PUBS_CRUMB)), r)
-        page(f"/articles/{r['slug']}/", r["title"], top + prose(body), r["description"], m, "articles")
-        pub(r["slug"], r["title"], "Course reading", r["description"], r.get("date"), r["seriesLabel"], r)
+        top = byline(head(f"Background · Course reading · {r['seriesLabel']}", r["title"], r["description"], crumbs(BG_CRUMB)), r)
+        bg_page(r["slug"], r["title"], top + prose(body), r["description"], m)
+        item(r["slug"], r["title"], "Course reading", r["description"], r.get("date"), r["seriesLabel"])
 
 
 def build_media():
@@ -254,85 +302,303 @@ def build_media():
                     f'<div class="prose"><h3>{e(it["title"])}</h3><p><em>{e(it["subtitle"])}</em></p><p>{e(it["analysis"]["overview"])}</p>{els}{link}<div>{tags(it.get("tags"))}</div></div>')
         out += "</div></section>"
         title, desc = "Systems science as visual art", "Images that make attractors and feedback visible, with an analysis of each."
-        page(f"/articles/{g['id']}/", title, head(f"Visual essay", title, "", crumbs(PUBS_CRUMB)) + out, desc, section="articles")
-        pub(g["id"], title, "Visual essay", desc, rec=g)
+        bg_page(g["id"], title, head("Background · Visual essay", title, "", crumbs(BG_CRUMB)) + out, desc)
+        item(g["id"], title, "Visual essay", desc)
 
 
-def pub_rows(items, show_kind=True):
+def bg_rows(items):
     return '<ul class="rows">' + "".join(
-        f'<li><span class="meta">{e(" · ".join(x for x in (p["kind"] if show_kind else "", p["detail"], p["year"]) if x))}</span>'
-        f'<a href="/articles/{p["slug"]}/"><strong>{e(p["title"])}</strong></a>'
+        f'<li><span class="meta">{e(" · ".join(x for x in (p["kind"], p["detail"], p["year"]) if x))}</span>'
+        f'<a href="/background/{p["slug"]}/"><strong>{e(p["title"])}</strong></a>'
         f'{f"<span class=muted>{e(p["desc"])}</span>" if p["desc"] else ""}</li>' for p in items) + "</ul>"
 
 
-def pubs_sorted():
-    return sorted(PUBS, key=lambda p: (not p["pinned"], -int(p["year"] or 0)))      # a stable sort: otherwise the order they were built in
+def coming_rows(items):
+    """Entries that are not Background pages: a "Coming" line, or (with an address) a link to a page elsewhere."""
+    return "".join(f'<li class="coming"><span class="meta">Coming</span><strong>{e(x[0])}</strong><span class="muted">{e(x[1])}</span></li>' for x in items if len(x) == 2)
 
 
-# The groups of the Articles page, in order: the kind, its heading, an id to link to, and a line for the reader.
-GROUPS = [("Article", "Articles", "articles", ""),
-          ("Course reading", "Course readings", "course-readings", "New to systems science? Read these in order. The first three are short."),
-          ("Research report", "Research reports", "research-reports", ""),
-          ("Research summary", "Research summaries", "research-summaries", "What each research program asks, in a page."),
-          ("Visual essay", "Visual essays", "visual-essays", "")]
+def linked_rows(items):
+    return "".join(f'<li><span class="meta">{e(x[3])}</span><a href="{x[2]}"><strong>{e(x[0])}</strong></a><span class="muted">{e(x[1])}</span></li>' for x in items if len(x) == 4)
 
 
-def build_publications():
-    groups = {}
-    for p in pubs_sorted():       # a record's own "category" makes a group of its own, after these
-        groups.setdefault(p["kind"] if p["category"] == CATEGORY else p["category"], []).append(p)
-    known = [g for g in GROUPS if g[0] in groups]
-    known += [(k, k + "s", re.sub(r"[^a-z0-9]+", "-", k.lower()), "") for k in groups if k not in {g[0] for g in GROUPS}]
-    jump = '<p class="jump">' + " · ".join(f'<a href="#{i}">{e(h)}</a> <span class="muted">{len(groups[k])}</span>' for k, h, i, _ in known) + "</p>"
-    body = f'<section class="groups"><div class="wrap">{jump}' + "".join(
-        f'<h2 id="{i}">{e(h)}</h2>{f"<p class=muted>{e(line)}</p>" if line else ""}{pub_rows(groups[k], show_kind=False)}' for k, h, i, line in known) + "</div></section>"
-    page("/articles/", "Articles", head("ISRD", "Articles", "Articles, course readings, and research reports and summaries. All free to read.") + body,
-         "ISRD articles: articles, course readings, and research reports and summaries.", section="articles")
+def build_background():
+    shelves, used = [], set()
+    for name, line, slugs, coming in SHELVES:
+        if slugs == "readings":
+            slugs = [s for s, p in BG.items() if p["kind"] == "Course reading"]
+        missing = [s for s in slugs if s not in BG]
+        assert not missing, f"Background shelf {name!r} names items that do not exist: {missing}"
+        used.update(slugs)
+        shelves.append((name, line, [BG[s] for s in slugs], coming))
+    rest = [p for s, p in BG.items() if s not in used]
+    if rest:
+        shelves.append(("More reading", "", rest, []))
+    sid = lambda n: re.sub(r"[^a-z0-9]+", "-", n.lower()).strip("-")
+    jump = '<p class="jump">' + " · ".join(f'<a href="#{sid(n)}">{e(n)}</a>' for n, *_ in shelves) + "</p>"
+    body = "".join(f'<h2 id="{sid(n)}">{e(n)}</h2>{f"<p class=muted>{e(line)}</p>" if line else ""}'
+                   + bg_rows(items).replace('<ul class="rows">', '<ul class="rows">' + linked_rows(coming), 1).replace("</ul>", coming_rows(coming) + "</ul>") for n, line, items, coming in shelves)
+    page("/background/", "Background", head("Background: Systems Science", "The science behind the simulations",
+         "Every ISRD simulation rests on systems science: feedback loops, tipping points, networks and the patterns that repeat from cells to civilizations. All free to read.")
+         + f'<section class="groups"><div class="wrap">{jump}{body}</div></section>',
+         "The systems science behind ISRD's simulations: articles, research reports and course readings.", section="background")
 
 
-# ---- ISRD Press ---------------------------------------------------------------------------------------
-def flush_prose(inner):
-    return f'<div class="wrap"><article class="prose flush">{inner}</article></div>'
+def build_moved():
+    """The Background items used to live under /articles/<slug>/: each old address sends the reader on."""
+    for slug in BG:
+        to = f"/background/{slug}/"
+        doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved | ISRD</title>'
+               f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="https://isrd.com{to}">'
+               f'<meta name="robots" content="noindex"></head><body><p>This page has moved to <a href="{to}">{to}</a>.</p></body></html>\n')
+        out = ROOT / "articles" / slug / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(doc, encoding="utf-8")
 
 
+# ---- Articles: news and design notes from the studio --------------------------------------------------
+def build_studio_articles():
+    cards = [card(f"{tag} · Coming soon", t, d) for tag, t, d in STUDIO_ARTICLES]
+    body = (head("Articles", "From the studio",
+                 "Design notes and progress from ISRD: how the titles are made, what a simulation teaches, and what we learn along the way.") +
+            sec(sec_title("The first articles", "These are being written now.") + grid(cards) +
+                '<p class="after">Looking for the science behind it all? <a href="/background/"><strong>Background: Systems Science</strong></a></p>'))
+    page("/articles/", "Articles", body, "Articles from ISRD, the simulation studio: design notes and progress.", section="articles")
+
+
+# ---- the hero picture ---------------------------------------------------------------------------------
+HERO_ART = '''<svg class="heroart" viewBox="0 0 420 340" role="img" aria-label="A ringed planet with a small shuttle in orbit">
+<defs><clipPath id="ringFront"><rect x="0" y="175" width="420" height="200" transform="rotate(-14 200 175)"/></clipPath>
+<radialGradient id="pl" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#3B6491"/><stop offset="1" stop-color="#16253C"/></radialGradient></defs>
+<g fill="#C9D3E3"><circle cx="40" cy="40" r="1.6"/><circle cx="380" cy="60" r="1.2"/><circle cx="330" cy="300" r="1.4"/><circle cx="70" cy="280" r="1"/><circle cx="250" cy="30" r="1.2"/><circle cx="400" cy="200" r="1"/></g>
+<g transform="rotate(-14 200 175)"><ellipse cx="200" cy="175" rx="170" ry="40" fill="none" stroke="#F2A541" stroke-width="3"/><ellipse cx="200" cy="175" rx="150" ry="33" fill="none" stroke="#6CC4D9" stroke-width="1.5" opacity="0.8"/></g>
+<circle cx="200" cy="175" r="92" fill="url(#pl)"/>
+<path d="M140 120 q60 -14 118 8" fill="none" stroke="#4E78A6" stroke-width="6" opacity="0.5" stroke-linecap="round"/><path d="M122 190 q80 18 152 -4" fill="none" stroke="#2C4A70" stroke-width="8" opacity="0.6" stroke-linecap="round"/>
+<g clip-path="url(#ringFront)"><g transform="rotate(-14 200 175)"><ellipse cx="200" cy="175" rx="170" ry="40" fill="none" stroke="#F2A541" stroke-width="3"/><ellipse cx="200" cy="175" rx="150" ry="33" fill="none" stroke="#6CC4D9" stroke-width="1.5" opacity="0.8"/></g></g>
+<g transform="translate(330 78) rotate(-24)"><rect x="-16" y="-7" width="32" height="14" rx="5" fill="#E8ECF2"/><rect x="-6" y="-12" width="12" height="6" rx="3" fill="#E8ECF2"/><rect x="-20" y="-3" width="5" height="6" rx="2" fill="#F2A541"/></g>
+<path d="M312 88 q-40 20 -80 6" fill="none" stroke="#6CC4D9" stroke-width="1.4" stroke-dasharray="3 6"/>
+</svg>'''
+
+
+# ---- home ---------------------------------------------------------------------------------------------
+def build_home():
+    hero = (f'<div class="hero"><div class="wrap split"><div class="herotext"><p class="eyebrow">Simulation R&amp;D</p><h1>{e(HEADLINE)}</h1>'
+            + "".join(f"<p>{e(p)}</p>" for p in HERO) +
+            f'<div class="cta">{btn("See the titles", "/titles/")}{btn("Start here", "/participate/", False)}</div></div>'
+            f'<div class="heroartbox">{HERO_ART}</div></div></div>')
+    first = sec('<div class="feature"><p class="eyebrow dark">The first title</p><h2>ISRD Shuttlecraft Adventure</h2>'
+                '<p class="muted">An exploration and flight simulator · In development</p>'
+                '<p>Fly a shuttle out to a lot of fun destinations: other worlds, their peoples, and civilizations that lasted. Find out how they did it.</p>'
+                f'<div class="cta">{btn("See the Shuttlecraft Adventure", "/titles/", False)}</div></div>')
+    made = sec(sec_title("Made in the studio, on three engines") + grid([
+        card("Tool · in progress", "ISRD 3D Studio", "Where our games, levels and journeys are designed: worlds, creatures, ships and objects in one shared library. Opening first to people who want to build with it.", ("About the 3D Studio", "/studio/")),
+        card("Coming titles", "Learn, write, wonder", "A writing title where you learn the craft by writing a novel, then play it as a story. Science-learning titles. And speculative worlds just for fun.", ("See what is coming", "/titles/")),
+        card("Technology", "Three engines", "For simple one-page simulations, 3D visualization simulations and first-person adventures. All run in a web browser.", ("How it works", "/technology/")),
+    ]), "alt")
+    news = sec(sec_title("From the studio") + grid([card(f"Article · Coming soon", t, d) for _, t, d in STUDIO_ARTICLES[:3]]) +
+               '<p class="after"><a href="/articles/"><strong>All articles</strong></a> · <a href="/background/"><strong>Background: Systems Science</strong></a></p>')
+    about = sec('<div class="band"><div><h2>About ISRD</h2><p>An independent studio founded by a retired software engineer, educational computing researcher and instructional designer.</p></div>'
+                f'{btn("More about ISRD", "/about/", False)}</div>', "alt")
+    page("/", NAME, hero + first + made + news + about, f"ISRD: {NAME}. {HEADLINE}. Titles, the 3D Studio and three simulation engines.",
+         full_title=f"ISRD: {NAME}", head_extra=HASH_REDIRECT)
+
+
+# ---- titles, studio, technology ------------------------------------------------------------------------
+def build_titles():
+    body = head("Titles", "Step inside, and learn as you go",
+                "Each ISRD title is a simulation you step into. What happens follows from what you do, and what you learn stays with you, not with a character.")
+    body += sec('<div class="split"><div class="feature">'
+                '<p class="eyebrow dark">The first title · In development</p><h2>ISRD Shuttlecraft Adventure</h2>'
+                '<p>An exploration and flight simulator. Fly a shuttle on loan from a very old people to a lot of fun destinations: ringed worlds, deep space, and the homes of other peoples.</p>'
+                '<ul class="points"><li><strong>Every journey is new.</strong> Worlds and people are made as you meet them.</li>'
+                '<li><strong>Real science.</strong> Orbits, energy, climate and life, and how a civilization lasts.</li>'
+                '<li><strong>Fly it your way.</strong> One screen or four; keyboard, game controller or joystick; type to the elders or talk out loud.</li></ul>'
+                '<p class="muted small">Runs in a browser with WebGPU on a computer with a graphics card. Access is by request for now, with your own AI key. A demo flight video is coming soon.</p>'
+                f'<div class="cta">{btn("Request access", "/participate/?about=studio&note=I%20would%20like%20access%20to%20the%20Shuttlecraft%20Adventure.#contact")}{btn("Sign in", WRITER_SIGN_IN, False)}</div>'
+                f'</div><div class="artpanel">{HERO_ART}</div></div>')
+    body += sec(sec_title("Coming titles", "More titles join the shelf as each one is ready.") + grid([
+        card("Writing", "A writing title", "Learn the writing process the way experts work, by writing a novel inside a simulation. Then turn your novel into a story you and others can play."),
+        card("Science learning", "Science titles", "Orbits, energy, climate, life, and the systems that connect them."),
+        card("Speculative", "Just for fun", "“What if” worlds to explore, for the joy of it."),
+    ]), "alt")
+    page("/titles/", "Titles", body, "ISRD titles: the ISRD Shuttlecraft Adventure, and the titles coming next.", section="titles")
+
+
+def build_studio():
+    steps = [("1", "Describe", "Say what you want: a ringed world, a creature, a ship, a probe."),
+             ("2", "Choose", "Pick from four live versions, made in front of you."),
+             ("3", "Change", "Adjust it in plain words, or click a part to change it."),
+             ("4", "Approve", "It goes into the shared library, ready for the level editors.")]
+    body = head("ISRD 3D Studio", "Where the titles are made", "Describe what you want, choose from four live versions, change it in plain words, and approve it.")
+    body += sec(sec_title("How it works") + '<div class="grid steps">' + "".join(
+        f'<div class="card"><span class="num">{n}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for n, a, b in steps) + "</div>")
+    body += sec(sec_title("What it makes") + grid([
+        card("Worlds", "Planets and places", "Planets with their star and rings, landscapes and towns."),
+        card("Beings", "People and creatures", "Humans, other peoples and creatures, grown from their own settings."),
+        card("Objects", "Ships and things", "Ships, station parts, tools, probes and buildings."),
+        card("Levels", "Games and journeys", "Level editors assemble it all into games, levels and journeys."),
+    ]), "alt")
+    body += sec('<div class="band dark"><div><p class="eyebrow">In progress</p><h2>Opening first to builders</h2>'
+                '<p>Educators, researchers and designers who want to build with the studio are welcome to get in touch. AI runs on your own key.</p></div>'
+                f'{btn("Contact ISRD", "/participate/?about=studio#contact")}</div>')
+    page("/studio/", "3D Studio", body, "The ISRD 3D Studio, where ISRD's games, levels and journeys are designed.", section="studio")
+
+
+def build_technology():
+    body = head("Technology", "The technology behind the titles", "Three engines, one for each type of ISRD simulation. All run in a web browser, so there is nothing to install.")
+    body += sec(grid([
+        card("Simple one-page simulations", "ISRD Simple Simulations Engine", "Small models that open instantly in any browser, such as Feedback Loops and the Lorenz Attractor. A first version runs the simple simulations below, and a tool for building your own is on the way."),
+        card("3D visualization simulations", "ISRD Simulation Engine", "Stocks and flows, many individuals, and changes that ripple through time, shown in 3D. A model can run forward for years in seconds, and an AI partner explains what happened. It draws with WebGPU and falls back to WebGL 2, so it reaches phones, tablets and ordinary laptops."),
+        card("First-person adventures", "ISRD First-Person Simulation Engine", "First-person, high-fidelity 3D. Worlds and creatures grow from a few settings through just-in-time rendering, rather than being stored as scenery. It draws with WebGPU and powers the Shuttlecraft Adventure."),
+    ], "grid wide"))
+    body += sec(sec_title("Just-in-time graphics", "Our approach generates 3D models in real time, in both the authoring and the rendering, using the latest graphics cards and AI.") +
+                '<div class="panel"><p>Because levels are generated rather than modelled by hand, authors can build new journeys rapidly, from a reef to a civilization across time and space.</p>'
+                '<p class="muted">A white paper or preprint describing the method is planned.</p></div>', "alt")
+    body += sec('<div class="grid wide">'
+                '<div class="panel"><h2>What you need</h2><ul class="points"><li>A browser with WebGPU or WebGL 2.</li>'
+                '<li>For WebGPU, at least 2 GB of video memory, or of shared memory on computers where graphics and main memory are one.</li>'
+                '<li>Titles on the First-Person Simulation Engine use WebGPU.</li></ul></div>'
+                '<div class="panel"><h2>AI, on your own key</h2><p>The AI in ISRD\'s tools runs on your own account with an AI provider. ISRD adds nothing to the price. An ISRD plan is on the way.</p></div></div>')
+    models = "".join(f'<a class="pill" href="/simulations/{s["id"]}/">{e(s["title"])}</a>' for s in SIMS)
+    body += sec(sec_title("Simple simulations", f"{len(SIMS)} simple simulations run free in your browser, with no account. Soon you will be able to build your own.") +
+                f'<div class="pills">{models}</div><p class="after"><a href="/simulations/"><strong>All simple simulations</strong></a></p>', "alt")
+    page("/technology/", "Technology", body, "ISRD's three simulation engines, just-in-time graphics, and what you need to run them.", section="technology")
+
+
+# ---- participate, about --------------------------------------------------------------------------------
+CONTACT_JS = r"""<script>
+(function () {
+  var API = "__API__", KEY = "isrd-feedback-draft", NEEDS_EMAIL = ["studio", "billing"];
+  var f = document.getElementById("fb"), msg = document.getElementById("fb-msg"), say = document.getElementById("fb-say"), btn = document.getElementById("fb-send");
+  var hint = document.getElementById("fb-email-hint"), mark = document.getElementById("fb-email-mark");
+  var q = new URLSearchParams(location.search), about = q.get("about");
+  var note = q.get("note"); if (note && !msg.value) msg.value = note.slice(0, 500);
+  if (about && f.topic.querySelector('option[value="' + about.replace(/[^a-z]/g, "") + '"]')) f.topic.value = about;
+  var from = q.get("page") || (document.referrer.indexOf(location.origin) === 0 ? document.referrer.slice(location.origin.length) : "");
+  try { var d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d && d.message && !note) { msg.value = d.message; f.name.value = d.name || ""; f.email.value = d.email || ""; } } catch (e) {}
+  var needsEmail = function () { return NEEDS_EMAIL.indexOf(f.topic.value) >= 0; };
+  var showEmail = function () {          // an email is needed for the studios and for subscriptions; for the rest it is the person's choice
+    var need = needsEmail(); f.email.required = need; mark.hidden = !need;
+    hint.textContent = need ? hint.dataset.need : hint.dataset.choice;
+  };
+  showEmail(); f.topic.addEventListener("change", showEmail);
+  var keep = function () { try { localStorage.setItem(KEY, JSON.stringify({ message: msg.value, name: f.name.value, email: f.email.value })); } catch (e) {} };
+  f.addEventListener("input", keep);
+  var resting = "The contact form is resting for a moment. Your note is kept on this device; please send it again a little later.";
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!f.name.value.trim()) { say.textContent = "Please add your name."; f.name.focus(); return; }
+    if (needsEmail() && !f.email.value.trim()) { say.textContent = "Please add your email address, so we can answer you."; f.email.focus(); return; }
+    if (!msg.value.trim()) { say.textContent = "Write your note first."; msg.focus(); return; }
+    btn.disabled = true; say.textContent = "Sending…";
+    var body = { message: msg.value, topic: f.topic.value, name: f.name.value, email: f.email.value, website: f.website.value, page: from.slice(0, 300) };
+    fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .then(function (x) {
+        btn.disabled = false;
+        if (x.ok) { try { localStorage.removeItem(KEY); } catch (e) {} f.reset(); say.textContent = ""; f.hidden = true; document.getElementById("fb-done").hidden = false; return; }
+        if (x.status >= 500) { say.textContent = resting; return; }
+        say.textContent = (x.j && x.j.error) || "Please check your note and send it again.";
+      })
+      .catch(function () { btn.disabled = false; say.textContent = resting; });
+  });
+})();
+</script>"""
+
+
+def contact_form():
+    # The topic values are the ones the studio server's inbox already knows; only their labels changed.
+    topics = (("studio", "Shuttlecraft access or a studio"), ("website", "The website"), ("article", "An article"),
+              ("library", "The library"), ("billing", "Writing Studio subscriptions"), ("other", "Something else"))
+    return ('<div class="formpanel" id="contact"><h2>Contact ISRD</h2><form id="fb" class="form" novalidate>'
+            '<label>About<select name="topic">' + "".join(f'<option value="{k}">{e(v)}</option>' for k, v in topics) + '</select></label>'
+            '<label>Your name<input name="name" type="text" maxlength="80" autocomplete="name" required></label>'
+            '<label><span>Email <span id="fb-email-mark" hidden>(needed to answer you)</span></span><input name="email" type="email" maxlength="200" autocomplete="email">'
+            '<span class="small" id="fb-email-hint" '
+            f'data-need="We answer from {e(SUPPORT_EMAIL)} about access, the studios and subscriptions." '
+            f'data-choice="Leave it empty for a general response, or add it for a personal answer from {e(SUPPORT_EMAIL)}."></span></label>'
+            '<label>What would you like to make, learn or test?<textarea id="fb-msg" name="message" rows="6" maxlength="5000" required></textarea></label>'
+            '<label class="trap" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>'
+            '<div class="cta"><button class="btn primary" id="fb-send" type="submit">Send</button></div>'
+            '<p id="fb-say" role="status" aria-live="polite"></p></form>'
+            '<div id="fb-done" hidden><h3>Thank you!</h3><p>Your note is on its way, and a person reads every one.</p>'
+            '<div class="cta"><a class="btn primary" href="/">ISRD home</a><a class="btn ghost" href="/participate/#contact">Send another note</a></div></div></div>'
+            + CONTACT_JS.replace("__API__", FEEDBACK_API))
+
+
+def build_participate():
+    body = head("Participate", "Get in touch",
+                "ISRD is a small studio, and today the way in is to get in touch. Tell us what you would like to make, learn or test, and we will reply by email. More ways to take part are on the way.")
+    body += sec('<div class="split top"><div class="stack"><h2>Start here</h2>'
+                '<div class="card"><h3>Want to fly the Shuttlecraft Adventure?</h3><p>Ask for access with the form. It runs on your own AI key, and places are limited while we test. '
+                f'Already have access? <a href="{WRITER_SIGN_IN}">Sign in</a>.</p></div>'
+                '<div class="card"><h3>Curious?</h3><p>Read about the <a href="/titles/">Shuttlecraft Adventure</a>, then try one of the <a href="/simulations/">simple simulations</a>.</p></div>'
+                '<div class="card"><h3>Educator, researcher or designer?</h3><p>Read about the <a href="/studio/">3D Studio</a> and the <a href="/technology/">engines</a>, then write to us about what you would like to build.</p></div>'
+                f'</div>{contact_form()}</div>')
+    body += sec(sec_title("Coming soon") + grid([
+        card("Titles", "Shuttlecraft demo flight", "A video of the first journey, once it is tested."),
+        card("Tool", "The studio opens", "The 3D Studio opens to its first builders."),
+        card("News", "A newsletter", "Notes from the studio."),
+    ]), "alt")
+    page("/participate/", "Participate", body, "How to take part in ISRD today: get in touch, ask for Shuttlecraft access, or build with the studio.", section="participate")
+    moved = '<script>location.replace("/participate/" + location.search + "#contact");</script>'
+    for old in ("/contact/", "/feedback/"):       # old links (the studio's sign-in screen, older pages) still arrive here
+        page(old, "Contact", head("ISRD", "Contact", "The contact form is on the Participate page.") +
+             sec(f'<p>{btn("Go to the contact form", "/participate/#contact")}</p>'), "Contact ISRD", head_extra=moved)
+
+
+def build_about():
+    commitments = [("See the whole.", "Show how the parts connect and where a change travels."),
+                   ("Design for the learner.", "Use their words, and fit the challenge to where they are."),
+                   ("Test it.", "Run the model, report what happened, and say how sure we are."),
+                   ("Keep people in charge.", "The AI proposes; the person decides.")]
+    body = head("About", "About ISRD", f"ISRD ({NAME}) is an independent studio that makes simulations for learning how whole systems work, and the tools to build them.")
+    body += sec('<div class="split top"><div class="prose">'
+                '<p>It was founded by Kurt Rowley, PhD, a retired software engineer, educational computing researcher and instructional designer, and it draws on decades of work in learning with technology and in systems science.</p>'
+                '<p><strong>What makes it different:</strong> in most games the character gains the skill. Here the player does.</p>'
+                '<p>ISRD began as Interdependent Systems Research and Development. The initials stayed; the simulations are how the work is done now. '
+                'The systems science behind it is on the <a href="/background/">Background</a> page.</p></div>'
+                '<div class="stack"><h2>Four commitments</h2>' + "".join(
+                    f'<div class="card row"><span class="num">{i}</span><p><strong>{e(h)}</strong> {e(d)}</p></div>' for i, (h, d) in enumerate(commitments, 1)) +
+                '</div></div>')
+    page("/about/", "About", body, f"About ISRD, {NAME}.", section="about")
+
+
+# ---- ISRD Library (an older page, kept for its links) ---------------------------------------------------
 def build_press():
     body = head("ISRD Library", "Free books by writers who are learning",
-                "The ISRD Library, published by ISRD Press, shares the work of people who write with the ISRD Writing Studio, a support environment for learning expert long-form writing. Every work is free to read.") + flush_prose(
+                "The ISRD Library, published by ISRD Press, shares the work of people who write with the ISRD Writing Studio. Every work is free to read.") + prose(
         f'<div class="cta"><a class="btn primary" href="{LIBRARY_URL}">Open the ISRD Library →</a></div>'
-
-        "<h2>A launch ramp for new writers</h2>"
-        "<p>Writers learn long-form writing in the Studio with the game, the tutorial and the writing tutor, write their first few titles, and share them here for reviews. As their writing grows and their readership builds, they publish their best books in the wider world.</p>"
         "<h2>Read</h2>"
         "<p>Browse stories and books by genre, check one out, and read it online. Some are complete, and some are shared in parts while the author is still writing.</p>"
         "<h2>Help an author improve</h2>"
-        "<p>Readers who join a beta leave comments that help the author revise. Authors read every comment, and a short note about where you kept reading or slowed down is a real help.</p>"
-        "<h2>Authors</h2>"
-        "<p>Every author has a page with a biography, their works and what they are working on. Authors write under their own name or a pen name.</p>"
+        "<p>Readers who join a beta leave comments that help the author revise. Authors read every comment.</p>"
         "<h2>How each work was made</h2>"
         "<p>Each work states how it was written, from written by the author with coaching, through shared writing, to drafted by AI and revised by the author.</p>"
-        "<h2>Success stories</h2>"
-        "<p>Books that began in the Studio and are now with publishers or on sale as self-published titles are listed under Success stories, with links to where to buy. ISRD Press publishes a few commercial titles of its own there, as one publisher among many.</p>"
-        "<h2>Visit the library</h2>"
-        f'<p>The library is open at <a href="{LIBRARY_URL}">library.isrd.com</a>. Anyone can read the works for all ages; '
-        f'sign in to read the rest. Writers begin in the <a href="/software/writer/">ISRD Writing Studio</a>.</p>')
-    page("/press/", "ISRD Library", body, "The ISRD Library: stories and books written with the ISRD Writing Studio, free to read.", section="press")
+        f'<p>The library is open at <a href="{LIBRARY_URL}">library.isrd.com</a>. Writers begin in the <a href="{WRITER_URL}">ISRD Writing Studio</a>.</p>')
+    page("/press/", "ISRD Library", body, "The ISRD Library: stories and books written with the ISRD Writing Studio, free to read.")
 
 
-# ---- software -----------------------------------------------------------------------------------------
-def soft_cards():
-    out = ""
-    for s in SOFTWARE:
-        tag = '<span class="tag live">Live</span>' if s.get("live") else '<span class="tag soon">Moving to a new server</span>'
-        out += (f'<a class="card" id="{s["id"]}" href="{soft_href(s)}">{tag}<span class="meta">{e(s["url"].split("//", 1)[-1].rstrip("/"))}</span>'
-                f'<h3>{e(s["title"])}</h3><p>{e(s["description"])}</p><span class="go">About it →</span></a>')
-    return f'<div class="grid">{out}</div>'
+# ---- software (older landing pages, kept for their links) ------------------------------------------------
+def soft_href(s):
+    return f'/software/{s["id"]}/'
+
+
+def contact_line():
+    return 'For information about software or access to the beta, <a href="/participate/#contact">send us a note</a>.'
+
+
+def writer_cta():
+    """Start a trial, Subscribe, Sign in. Trials and subscriptions are arranged through the contact form until they can be bought here."""
+    return ('<div class="cta">'
+            '<a class="btn primary" href="/participate/?about=studio&amp;note=I%20would%20like%20a%20trial%20of%20the%20Writing%20Studio.#contact">Start a trial</a>'
+            '<a class="btn ghost" href="/participate/?about=billing&amp;note=I%20would%20like%20to%20subscribe%20to%20the%20Writing%20Studio.#contact">Subscribe</a>'
+            f'<a class="btn ghost" href="{WRITER_SIGN_IN}">Sign in</a></div>'
+            '<p class="muted">Trials and subscriptions are arranged personally for now: send the note, and we set up your account and reply.</p>')
 
 
 def build_software():
-    crumb = crumbs(("Software", "/software/"))
-    page("/software/", "Software", head("ISRD", "Software", "The apps we build, each on its own site.") +
-         f'<section><div class="wrap">{soft_cards()}<p class="muted" style="margin-top:1.6em">See everything on the <a href="{STUDIOS_URL}">ISRD Studios</a> page. {contact_line()}</p></div></section>',
-         "ISRD software: the Writing Studio and Bison Island Studios.", section="software")
+    crumb = crumbs(("Home", "/"))
     for s in SOFTWARE:
         host = s["url"].split("//", 1)[-1].rstrip("/")
         body, m = render(f"software/{s['file']}")
@@ -342,108 +608,54 @@ def build_software():
             access = writer_cta() + f'<p class="muted">Already a member? <a href="{WRITER_SIGN_IN}">Sign in to the Writing Studio</a>.</p>'
         elif s.get("live"):
             access = f'<p><a class="btn primary" href="{s["url"]}">Open {e(s["title"])} →</a></p><p class="muted">{contact_line()}</p>'
-        else:       # the stub: shown until the app is being served at its address
-            access = (f'<p><span class="tag soon">Moving to a new server</span></p><p>It will open at {e(host)} once the move is finished.</p>'
-                      f'<p class="muted">{contact_line()}</p>')
+        else:
+            access = f'<p>It will open at {e(host)} soon.</p><p class="muted">{contact_line()}</p>'
         video = (f'<div class="video"><iframe src="{e(s["video"])}" title="{e(s["title"])}: a short tour" loading="lazy" allowfullscreen></iframe></div>'
-                 if s.get("video") else "")                       # a tour video: add "video": "<embed address>" to its record in software.json
-        page(soft_href(s), s["title"], head("Software · " + host, s["title"], s.get("tagline", ""), crumb) +
-             prose(top + video + body + f'<h2>Get started</h2>{access}'), s["description"], m, "writer" if s["id"] == "writer" else "software")
+                 if s.get("video") else "")
+        page(soft_href(s), s["title"], head("More from ISRD · " + host, s["title"], s.get("tagline", ""), crumb) +
+             prose(top + video + body + f'<h2>Get started</h2>{access}'), s["description"], m)
+    page("/software/", "More from ISRD", head("ISRD", "More from ISRD", "Other studios and apps from ISRD, each on its own site.") +
+         sec(grid([card(s["url"].split("//", 1)[-1].rstrip("/"), s["title"], s["description"], ("About it", soft_href(s))) for s in SOFTWARE]) +
+             f'<p class="after">See everything on the <a href="{STUDIOS_URL}">All studios</a> page.</p>'),
+         "More from ISRD: the Writing Studio and other apps.")
 
 
-def writer_cta():
-    """Start a trial, Subscribe, Sign in. Trials and subscriptions are arranged through the Contact page until they can be bought here."""
-    return ('<div class="cta">'
-            '<a class="btn primary" href="/contact/?about=studio&amp;note=I%20would%20like%20a%20trial%20of%20the%20Writing%20Studio.">Start a trial</a>'
-            '<a class="btn ghost" href="/contact/?about=billing&amp;note=I%20would%20like%20to%20subscribe%20to%20the%20Writing%20Studio.">Subscribe</a>'
-            f'<a class="btn ghost" href="{WRITER_SIGN_IN}">Sign in</a></div>'
-            '<p class="muted">Trials and subscriptions are arranged personally for now: send the note, and we set up your account and reply.</p>')
-
-
-def game_cta():
-    """The home page button for the game. It opens the game itself once it is live; until then, its landing page."""
-    g = next(s for s in SOFTWARE if s["id"] == "games")
-    return (f'<div class="cta"><a class="btn primary" href="{g["url"] if g.get("live") else soft_href(g)}">Writing game at {e(g["title"])} →</a></div>'
-            f'<p class="purpose contact">{e(g["title"])} is a subsidiary of ISRD.</p>')
-
-
-# ---- home ---------------------------------------------------------------------------------------------
-def build_home():
-    link = "our articles and online courses"
-    assert link in BACKGROUND, "the home page links these words to the course readings"
-    background = e(BACKGROUND).replace(link, f'our <a href="/articles/">articles</a> and <a href="/articles/#course-readings">online courses</a>')
-    doors = "".join(f'<li><a href="{STUDIOS_URL}#{i}"><strong>{e(n)}</strong></a><span>{e(line)}</span></li>' for i, n, line in DOORS)
-    body = (f'<div class="hero"><div class="wrap"><p class="eyebrow">ISRD</p><h1 class="name">{e(HEADLINE)}</h1><p class="lede">{e(TAGLINE)}</p>'
-            f'<div class="cta first"><a class="btn primary" href="{STUDIOS_URL}">Open the studios</a><a class="btn ghost" href="/articles/">Read the articles</a></div>'
-            f'<p class="purpose">{e(PURPOSE)}</p><p class="purpose more">{background}</p></div></div>'
-            f'<section class="doors"><div class="wrap"><h2>What you can do here</h2><ul class="principles">{doors}</ul></div></section>'
-            f'<section class="why"><div class="wrap"><h2>Why interdependent systems?</h2><p class="purpose">{e(WHY)} '
-            f'<a href="/articles/design-experiments/">How a design experiment works →</a></p></div></section>'
-            f'<section class="alt"><div class="wrap"><h2>{e(CATEGORY)}s</h2>{pub_rows(pubs_sorted()[:8])}'
-            f'<p style="margin-top:1.4em"><a href="/articles/">All {len(PUBS)} articles and reports →</a></p></div></section>')
-    page("/", NAME, body, f"ISRD: {NAME}. {TAGLINE}", full_title=f"ISRD: {NAME}", head_extra=HASH_REDIRECT)
-
-
-# ---- simulations --------------------------------------------------------------------------------------
-def build_simulations():
-    cards = ""
-    for s in sorted(SIMS, key=lambda s: bool(s.get("status"))):      # those still in development come last
-        dev = s.get("status")
-        tag = f'<span class="tag soon">{e(dev)}</span>' if dev else '<span class="tag live">Interactive</span>'
-        cards += (f'<a class="card" href="/simulations/{s["id"]}/">{tag}<span class="meta">{e(s["concept"])}</span><h3>{e(s["title"])}</h3>'
-                  f'<p>{e(s["description"])}</p><span class="go">{"Read about it" if dev else "Run it"} →</span></a>')
-    page("/simulations/", "Simulations", head("ISRD Simulations", "Systems you can run",
-         "Interactive models of feedback, emergence, chaos, network spread and regulatory capture. Change a parameter and watch the system respond.") +
-         f'<section><div class="wrap"><div class="grid">{games_card()}{cards}</div>'
-         '</div></section>',
-         "Interactive systems-science simulations and games.", section="simulations")
-
-
-def games_card():
-    return (f'<a class="card" href="{GAMES_URL}"><span class="tag soon">Beta</span><span class="meta">Games · for Writing Studio members</span>'
-            '<h3>ISRD Simulation Games</h3><p>Play through how systems behave: make a move, watch the system answer, and learn the pattern by playing it.</p>'
-            '<span class="go">Play →</span></a>')
-
-
+# ---- simple simulations --------------------------------------------------------------------------------
 ERA = {3: "Era 3: Complexity and chaos", 4: "Era 4: Networked complexity", 5: "Era 5: Entanglement"}
-NATIVE = {"boids", "feedback", "lorenz", "era4-network", "era5-entanglement", "regulatory-capture"}
+NATIVE = {"boids", "feedback", "lorenz", "era4-network", "era5-entanglement"}
 
 
-def build_postviral():
-    s = next(x for x in SIMS if x["id"] == "postviral")
-    body = (head("Simulation · " + f'{ERA.get(s["era"], "")} · {s["concept"]}', s["title"], "", crumbs(("Simulations", "/simulations/")))
-            + (CONTENT / "postviral-body.html").read_text(encoding="utf-8"))
-    page("/simulations/postviral/", s["title"], body, s["description"][:200], section="simulations")
+def build_simulations():
+    cards = "".join(f'<a class="card" href="/simulations/{s["id"]}/"><span class="meta">{e(s["concept"])}</span><h3>{e(s["title"])}</h3>'
+                    f'<p>{e(s["description"])}</p><span class="go">Run it →</span></a>' for s in SIMS)
+    page("/simulations/", "Simple simulations", head("Simple simulations", "Systems you can run",
+         "Small models of feedback, emergence, chaos and network spread that open instantly in your browser. Change a setting and watch the system respond. "
+         "They run on the ISRD Simple Simulations Engine.") + sec(f'<div class="grid">{cards}</div>'),
+         "Simple simulations from ISRD: feedback, emergence, chaos and networks, free in your browser.", section="technology")
 
 
 def build_sim_pages():
     for s in SIMS:
-        if s["id"] == "postviral":
-            continue
+        assert s["id"] in NATIVE, f"no simulation module for {s['id']!r} (simulations/js/runner.js)"
         meta = f'{ERA.get(s["era"], "")} · {s["concept"]}'
-        crumb = crumbs(("Simulations", "/simulations/"))
-        if s["id"] in NATIVE:
-            stage = ('<section><div class="wrap"><div id="sim-app" data-sim="%s"><p class="muted">Loading the simulation…</p></div>'
-                     '<noscript><p>This simulation needs JavaScript.</p></noscript>'
-                     '<div class="prose simnote"><h2>About this model</h2><p>%s</p></div></div></section>'
-                     '<script type="module" src="/simulations/js/runner.js"></script>') % (s["id"], e(s["description"]))
-        else:
-            stage = ('<section><div class="wrap"><div class="prose simnote"><p>%s</p><p class="muted">This model is still in development.</p></div></div></section>'
-                     % e(s["description"]))
-        page(f"/simulations/{s['id']}/", s["title"], head("Simulation · " + meta, s["title"], "", crumb) + stage, s["description"][:200], section="simulations")
+        stage = ('<section><div class="wrap"><div id="sim-app" data-sim="%s"><p class="muted">Loading the simulation…</p></div>'
+                 '<noscript><p>This simulation needs JavaScript.</p></noscript>'
+                 '<div class="prose simnote"><h2>About this model</h2><p>%s</p></div></div></section>'
+                 '<script type="module" src="/simulations/js/runner.js"></script>') % (s["id"], e(s["description"]))
+        page(f"/simulations/{s['id']}/", s["title"], head("Simple simulation · " + meta, s["title"], "", crumbs(("Simple simulations", "/simulations/"))) + stage,
+             s["description"][:200], section="technology")
 
 
 def build_404():
     body = (head("Not found", "That page has moved or does not exist", "Try one of these.") +
-            '<section><div class="wrap"><div class="cta"><a class="btn primary" href="/">Home</a><a class="btn ghost" href="/articles/">Articles</a>'
-            f'<a class="btn ghost" href="{STUDIOS_URL}">Studios</a></div></div></section>')
+            sec(f'<div class="cta">{btn("Home", "/")}{btn("Titles", "/titles/", False)}{btn("Background", "/background/", False)}</div>'))
     page("/__404__/", "Page not found", body, "Page not found", head_extra=REDIRECT)
     out = ROOT / "__404__" / "index.html"
     (ROOT / "404.html").write_text(out.read_text(encoding="utf-8"), encoding="utf-8")
     shutil.rmtree(ROOT / "__404__")
 
 
-# The page a Cloudflare Worker sends visitors to when the studio's server (writer/games/mcp.isrd.com, at home) cannot be reached.
+# The page a Cloudflare Worker sends visitors to when the studio's server (at home) cannot be reached.
 # It lives here, on GitHub Pages, so it stays up when that server is down. ?from=<address> is where they were going: the page
 # checks that address's /api/health every 20 seconds (the Worker allows this one cross-site check) and goes back as soon as it answers.
 # The Worker: ISRD-writing-studio/deploy/home-server/cloudflare/.
@@ -474,75 +686,9 @@ OFFLINE_JS = r"""<script>
 </script>"""
 
 
-CONTACT_JS = r"""<script>
-(function () {
-  var API = "__API__", KEY = "isrd-feedback-draft", NEEDS_EMAIL = ["studio", "billing"];
-  var f = document.getElementById("fb"), msg = document.getElementById("fb-msg"), say = document.getElementById("fb-say"), btn = document.getElementById("fb-send");
-  var hint = document.getElementById("fb-email-hint"), mark = document.getElementById("fb-email-mark");
-  var q = new URLSearchParams(location.search), about = q.get("about");
-  var note = q.get("note"); if (note && !msg.value) msg.value = note.slice(0, 500);
-  if (about && f.topic.querySelector('option[value="' + about.replace(/[^a-z]/g, "") + '"]')) f.topic.value = about;
-  var from = q.get("page") || (document.referrer.indexOf(location.origin) === 0 ? document.referrer.slice(location.origin.length) : "");
-  try { var d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d && d.message) { msg.value = d.message; f.name.value = d.name || ""; f.email.value = d.email || ""; } } catch (e) {}
-  var needsEmail = function () { return NEEDS_EMAIL.indexOf(f.topic.value) >= 0; };
-  var showEmail = function () {          // an email is needed for the studio and for subscriptions; for the rest it is the person's choice
-    var need = needsEmail(); f.email.required = need; mark.hidden = !need;
-    hint.textContent = need ? hint.dataset.need : hint.dataset.choice;
-  };
-  showEmail(); f.topic.addEventListener("change", showEmail);
-  var keep = function () { try { localStorage.setItem(KEY, JSON.stringify({ message: msg.value, name: f.name.value, email: f.email.value })); } catch (e) {} };
-  f.addEventListener("input", keep);
-  var resting = "The contact form is resting for a moment. Your note is kept on this device; please send it again a little later.";
-  f.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    if (!f.name.value.trim()) { say.textContent = "Please add your name."; f.name.focus(); return; }
-    if (needsEmail() && !f.email.value.trim()) { say.textContent = "Please add your email address, so we can answer you."; f.email.focus(); return; }
-    if (!msg.value.trim()) { say.textContent = "Write your note first."; msg.focus(); return; }
-    btn.disabled = true; say.textContent = "Sending…";
-    var body = { message: msg.value, topic: f.topic.value, name: f.name.value, email: f.email.value, website: f.website.value, page: from.slice(0, 300) };
-    fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
-      .then(function (x) {
-        btn.disabled = false;
-        if (x.ok) { try { localStorage.removeItem(KEY); } catch (e) {} f.reset(); say.textContent = ""; f.hidden = true; document.getElementById("fb-done").hidden = false; return; }
-        if (x.status >= 500) { say.textContent = resting; return; }
-        say.textContent = (x.j && x.j.error) || "Please check your note and send it again.";
-      })
-      .catch(function () { btn.disabled = false; say.textContent = resting; });
-  });
-})();
-</script>"""
-
-MOVED_TO_CONTACT = """<script>location.replace("/contact/" + location.search);</script>"""
-
-
-def build_contact():
-    topics = (("website", "The website"), ("article", "An article"), ("library", "The library"), ("studio", "A studio"),
-              ("billing", "Subscriptions and billing"), ("other", "Something else"))
-    body = (head("ISRD", "Contact", "Questions, ideas, a trial of the Writing Studio, or a comment on what you read: a person reads every note.") +
-            '<section><div class="wrap"><form id="fb" class="form" novalidate>'
-            '<label>About<select name="topic">' + "".join(f'<option value="{k}">{e(v)}</option>' for k, v in topics) + '</select></label>'
-            '<label>Your name<input name="name" type="text" maxlength="80" autocomplete="name" required></label>'
-            '<label><span>Email <span class="muted" id="fb-email-mark" hidden>(needed to answer you)</span></span><input name="email" type="email" maxlength="200" autocomplete="email">'
-            '<span class="muted small" id="fb-email-hint" '
-            f'data-need="We answer from {e(SUPPORT_EMAIL)} about trials, subscriptions and the studios." '
-            f'data-choice="Leave it empty for a general response, or add it for a personal answer from {e(SUPPORT_EMAIL)}."></span></label>'
-            '<label>Your note<textarea id="fb-msg" name="message" rows="8" maxlength="5000" required></textarea></label>'
-            '<label class="trap" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>'
-            '<div class="cta"><button class="btn primary" id="fb-send" type="submit">Send</button></div>'
-            '<p id="fb-say" class="muted" role="status" aria-live="polite"></p></form>'
-            '<div id="fb-done" hidden><h2>Thank you!</h2><p>Your note is on its way to our support team.</p>'
-            '<div class="cta"><a class="btn primary" href="/">ISRD home</a><a class="btn ghost" href="/contact/">Send another note</a></div></div>'
-            '</div></section>' + CONTACT_JS.replace("__API__", FEEDBACK_API))
-    page("/contact/", "Contact", body, "Contact ISRD: questions, ideas, trials of the Writing Studio, and comments on the website, articles and library.", section="contact")
-    page("/feedback/", "Contact", head("ISRD", "Contact", "This page has moved to the Contact page.") +
-         '<section><div class="wrap"><p><a class="btn primary" href="/contact/">Go to Contact</a></p></div></section>',
-         "Contact ISRD", head_extra=MOVED_TO_CONTACT)       # old links (the studio's sign-in screen, older pages) still arrive
-
-
 def build_offline():
     body = (head("Back soon", "The server is offline for a moment",
-                 "The ISRD Writing Studio and Bison Island run on ISRD's own server, which is restarting or being updated. "
+                 "ISRD's studios run on ISRD's own server, which is restarting or being updated. "
                  "Your work is saved on it and will be there when it returns.") +
             '<section><div class="wrap"><p id="offline-status" class="muted" role="status" aria-live="polite">Checking…</p>'
             '<div class="cta"><a class="btn primary" id="offline-back" href="/" style="display:none">Try again now</a>'
@@ -552,8 +698,10 @@ def build_offline():
 
 
 if __name__ == "__main__":
-    shutil.rmtree(ROOT / "articles", ignore_errors=True)      # so a removed publication does not leave its page behind
-    for fn in (build_articles, build_reports, build_programs, build_readings, build_media, build_publications, build_press, build_software,
-               build_home, build_simulations, build_sim_pages, build_postviral, build_404, build_offline, build_contact):
+    for d in ("articles", "background"):
+        shutil.rmtree(ROOT / d, ignore_errors=True)      # so a removed item does not leave its page behind
+    for fn in (build_articles, build_reports, build_programs, build_readings, build_media, build_background, build_moved,
+               build_studio_articles, build_home, build_titles, build_studio, build_technology, build_participate, build_about,
+               build_press, build_software, build_simulations, build_sim_pages, build_404, build_offline):
         fn()
-    print(f"built {len(PUBS)} publications, {len(SOFTWARE)} software entries, {len(SIMS)} simulations")
+    print(f"built {len(BG)} Background items, {len(SIMS)} simple simulations")

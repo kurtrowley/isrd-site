@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Participate | ISRD</title>
+<meta name="description" content="How to take part in ISRD today: get in touch, ask for Shuttlecraft access, or build with the studio.">
+<meta name="theme-color" content="#0D1422">
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="7" fill="#F2A541"/><ellipse cx="17" cy="17" rx="15" ry="6" fill="none" stroke="#6CC4D9" stroke-width="1.6" transform="rotate(-20 17 17)"/></svg><span class="brandtext"><b>ISRD</b><small>Interactive Simulation Research and Development</small></span></a>
+  <div class="navrow"><nav aria-label="Main"><a href="/titles/">Titles</a><a href="/studio/">3D Studio</a><a href="/technology/">Technology</a><a href="/articles/">Articles</a><a href="/background/">Background</a><a href="/participate/" aria-current="page">Participate</a></nav><a class="signin" href="https://writer.isrd.com/">Sign in</a></div>
+</div></header>
+<main id="main">
+<div class="pagehead"><div class="wrap"><p class="eyebrow">Participate</p><h1>Get in touch</h1><p class=lede>ISRD is a small studio, and today the way in is to get in touch. Tell us what you would like to make, learn or test, and we will reply by email. More ways to take part are on the way.</p></div></div><section><div class="wrap"><div class="split top"><div class="stack"><h2>Start here</h2><div class="card"><h3>Want to fly the Shuttlecraft Adventure?</h3><p>Ask for access with the form. It runs on your own AI key, and places are limited while we test. Already have access? <a href="https://writer.isrd.com/">Sign in</a>.</p></div><div class="card"><h3>Curious?</h3><p>Read about the <a href="/titles/">Shuttlecraft Adventure</a>, then try one of the <a href="/simulations/">simple simulations</a>.</p></div><div class="card"><h3>Educator, researcher or designer?</h3><p>Read about the <a href="/studio/">3D Studio</a> and the <a href="/technology/">engines</a>, then write to us about what you would like to build.</p></div></div><div class="formpanel" id="contact"><h2>Contact ISRD</h2><form id="fb" class="form" novalidate><label>About<select name="topic"><option value="studio">Shuttlecraft access or a studio</option><option value="website">The website</option><option value="article">An article</option><option value="library">The library</option><option value="billing">Writing Studio subscriptions</option><option value="other">Something else</option></select></label><label>Your name<input name="name" type="text" maxlength="80" autocomplete="name" required></label><label><span>Email <span id="fb-email-mark" hidden>(needed to answer you)</span></span><input name="email" type="email" maxlength="200" autocomplete="email"><span class="small" id="fb-email-hint" data-need="We answer from support@isrd.com about access, the studios and subscriptions." data-choice="Leave it empty for a general response, or add it for a personal answer from support@isrd.com."></span></label><label>What would you like to make, learn or test?<textarea id="fb-msg" name="message" rows="6" maxlength="5000" required></textarea></label><label class="trap" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label><div class="cta"><button class="btn primary" id="fb-send" type="submit">Send</button></div><p id="fb-say" role="status" aria-live="polite"></p></form><div id="fb-done" hidden><h3>Thank you!</h3><p>Your note is on its way, and a person reads every one.</p><div class="cta"><a class="btn primary" href="/">ISRD home</a><a class="btn ghost" href="/participate/#contact">Send another note</a></div></div></div><script>
+(function () {
+  var API = "https://writer.isrd.com/api/feedback", KEY = "isrd-feedback-draft", NEEDS_EMAIL = ["studio", "billing"];
+  var f = document.getElementById("fb"), msg = document.getElementById("fb-msg"), say = document.getElementById("fb-say"), btn = document.getElementById("fb-send");
+  var hint = document.getElementById("fb-email-hint"), mark = document.getElementById("fb-email-mark");
+  var q = new URLSearchParams(location.search), about = q.get("about");
+  var note = q.get("note"); if (note && !msg.value) msg.value = note.slice(0, 500);
+  if (about && f.topic.querySelector('option[value="' + about.replace(/[^a-z]/g, "") + '"]')) f.topic.value = about;
+  var from = q.get("page") || (document.referrer.indexOf(location.origin) === 0 ? document.referrer.slice(location.origin.length) : "");
+  try { var d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d && d.message && !note) { msg.value = d.message; f.name.value = d.name || ""; f.email.value = d.email || ""; } } catch (e) {}
+  var needsEmail = function () { return NEEDS_EMAIL.indexOf(f.topic.value) >= 0; };
+  var showEmail = function () {          // an email is needed for the studios and for subscriptions; for the rest it is the person's choice
+    var need = needsEmail(); f.email.required = need; mark.hidden = !need;
+    hint.textContent = need ? hint.dataset.need : hint.dataset.choice;
+  };
+  showEmail(); f.topic.addEventListener("change", showEmail);
+  var keep = function () { try { localStorage.setItem(KEY, JSON.stringify({ message: msg.value, name: f.name.value, email: f.email.value })); } catch (e) {} };
+  f.addEventListener("input", keep);
+  var resting = "The contact form is resting for a moment. Your note is kept on this device; please send it again a little later.";
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!f.name.value.trim()) { say.textContent = "Please add your name."; f.name.focus(); return; }
+    if (needsEmail() && !f.email.value.trim()) { say.textContent = "Please add your email address, so we can answer you."; f.email.focus(); return; }
+    if (!msg.value.trim()) { say.textContent = "Write your note first."; msg.focus(); return; }
+    btn.disabled = true; say.textContent = "Sending…";
+    var body = { message: msg.value, topic: f.topic.value, name: f.name.value, email: f.email.value, website: f.website.value, page: from.slice(0, 300) };
+    fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .then(function (x) {
+        btn.disabled = false;
+        if (x.ok) { try { localStorage.removeItem(KEY); } catch (e) {} f.reset(); say.textContent = ""; f.hidden = true; document.getElementById("fb-done").hidden = false; return; }
+        if (x.status >= 500) { say.textContent = resting; return; }
+        say.textContent = (x.j && x.j.error) || "Please check your note and send it again.";
+      })
+      .catch(function () { btn.disabled = false; say.textContent = resting; });
+  });
+})();
+</script></div></div></section><section class="alt"><div class="wrap"><div class="sectitle"><h2>Coming soon</h2></div><div class="grid"><div class="card"><span class="meta">Titles</span><h3>Shuttlecraft demo flight</h3><p>A video of the first journey, once it is tested.</p></div><div class="card"><span class="meta">Tool</span><h3>The studio opens</h3><p>The 3D Studio opens to its first builders.</p></div><div class="card"><span class="meta">News</span><h3>A newsletter</h3><p>Notes from the studio.</p></div></div></div></section>
+</main>
+<footer><div class="wrap cols">
+  <div><b class="fname">ISRD</b><span>Interactive Simulation Research and Development</span><span>Simulations for high-engagement learning.</span></div>
+  <div><b>ISRD</b><a href="/about/">About</a><a href="/participate/#contact">Contact</a><a href="/simulations/">Simple simulations</a></div>
+  <div><b>More from ISRD</b><a href="https://writer.isrd.com">Writing Studio</a><a href="https://library.isrd.com/">Library</a><a href="https://sandbox.isrd.com/">Sandboxes</a><a href="https://studios.isrd.com/">All studios</a></div>
+</div><div class="copy">© 2026 Kurt Rowley, PhD, ISRD. All rights reserved.</div></footer>
+
+</body>
+</html>

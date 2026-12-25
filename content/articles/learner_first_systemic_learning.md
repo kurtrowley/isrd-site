@@ -120,7 +120,7 @@ The role of simulation in Learner-First Education is distinct from its conventio
 
 When a learner adjusts the balancing gain in a feedback loop simulation and watches the stock overshoot, oscillate, and settle — or fail to settle — they are building a mental model from their own hypothesis-testing, not from passive reception. The model they build is verified against their direct experience of the dynamics, not against a description of those dynamics. It is more accurate, more robust to challenge, and more likely to generalize.
 
-ISRD's simulation toolkit is designed specifically for this purpose. The Feedback Loops, Lorenz Attractor, and Emergence simulations in the Foundry Simulations are not demonstrations — they are explorable model spaces. The ME/CFS Population Outbreak Simulator is an agent-based environment in which a learner can directly observe how system-level risk factors interact to produce an outcome that cannot be predicted from any individual factor. The macro-scale simulations allow a learner to directly observe civilizational tipping points that resist any purely linear causal account.
+ISRD's simulation toolkit is designed specifically for this purpose. The Feedback Loops, Lorenz Attractor, and Emergence simulations in the Foundry Simulations are not demonstrations — they are explorable model spaces. The macro-scale simulations allow a learner to directly observe civilizational tipping points that resist any purely linear causal account.
 
 Each of these simulations is a Phase 4 instrument. Their pedagogical role becomes clear when they are embedded in a course design that includes Phases 1-3 (establishing the attractor, perturbing it, providing structural exposition) and Phases 5-7 (reflection, transfer, integration). Without that context, they are interesting experiences. With it, they become attractor-shifting tools.
 
@@ -130,7 +130,7 @@ Each of these simulations is a Phase 4 instrument. Their pedagogical role become
 
 The framework has immediate applicability across a wide range of domains, each of which illustrates where the approach could be applied:
 
-**Health and medicine.** Clinicians, patients, and healthcare systems consistently fail to understand chronic and complex conditions because their mental models are built on linear causation. Feedback-based attractor models of conditions like ME/CFS, treatment-resistant depression, and metabolic dysfunction require exactly the kind of attractor-shifting that Learner-First Education is designed to produce.
+**Health and medicine.** Clinicians, patients, and healthcare systems consistently fail to understand chronic and complex conditions because their mental models are built on linear causation. Feedback-based attractor models of chronic conditions require exactly the kind of attractor-shifting that Learner-First Education is designed to produce.
 
 **Organizational development.** Leaders and change managers consistently apply interventions that trigger the policy resistance they are trying to overcome, because their mental models of organizations are linear. Shifting those models toward feedback-graph understanding is a training challenge that conventional instructional-design approaches cannot meet.
 

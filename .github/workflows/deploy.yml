@@ -35,7 +35,8 @@ jobs:
         run: |
           mkdir _site
           cp -R index.html 404.html style.css theme.js icon.png style-guide.html CNAME \
-                              media articles press software simulations offline feedback contact _site/
+                              media articles background titles studio technology participate about \
+                              press software simulations offline feedback contact _site/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

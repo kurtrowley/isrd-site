@@ -8,7 +8,6 @@ const MODULES = {
   lorenz: ['./sims/lorenz.js', 'LorenzSim'],
   'era4-network': ['./sims/era4-network.js', 'Era4NetworkSim'],
   'era5-entanglement': ['./sims/era5-entanglement.js', 'Era5EntanglementSim'],
-  'regulatory-capture': ['./sims/regulatory-capture.js', 'RegulatoryCaptureSim'],
 };
 
 const root = document.getElementById('sim-app');

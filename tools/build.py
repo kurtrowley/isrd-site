@@ -323,7 +323,7 @@ def soft_cards():
     out = ""
     for s in SOFTWARE:
         tag = '<span class="tag live">Live</span>' if s.get("live") else '<span class="tag soon">Moving to a new server</span>'
-        out += (f'<a class="card" id="{s["id"]}" href="{soft_href(s)}">{tag}<span class="meta">{e(s["url"].split("//", 1)[-1])}</span>'
+        out += (f'<a class="card" id="{s["id"]}" href="{soft_href(s)}">{tag}<span class="meta">{e(s["url"].split("//", 1)[-1].rstrip("/"))}</span>'
                 f'<h3>{e(s["title"])}</h3><p>{e(s["description"])}</p><span class="go">About it →</span></a>')
     return f'<div class="grid">{out}</div>'
 
@@ -334,7 +334,7 @@ def build_software():
          f'<section><div class="wrap">{soft_cards()}<p class="muted" style="margin-top:1.6em">See everything on the <a href="{STUDIOS_URL}">ISRD Studios</a> page. {contact_line()}</p></div></section>',
          "ISRD software: the Writing Studio and Bison Island Studios.", section="software")
     for s in SOFTWARE:
-        host = s["url"].split("//", 1)[-1]
+        host = s["url"].split("//", 1)[-1].rstrip("/")
         body, m = render(f"software/{s['file']}")
         top = ""
         if s["id"] == "writer":

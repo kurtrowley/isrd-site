@@ -54,15 +54,14 @@ The website itself is served by GitHub Pages. The two apps are separate sites on
 | App | Address |
 |---|---|
 | ISRD Writing Studio | writer.isrd.com |
-| Bison Island Studios | games.isrd.com |
+| Bison Island Studios | writer.isrd.com/bison-island/ |
 
 The apps are moving off DigitalOcean to a Lubuntu server at home, reached through a Cloudflare Tunnel. This is a stub until the server's local IP is known:
 
     tunnel origin (local IP and ports): TO BE FILLED IN
     writer.isrd.com -> http://<local-ip>:<port>
-    games.isrd.com  -> http://<local-ip>:<port>
 
-The local IP belongs in the tunnel's own config on the server (`cloudflared`), not in this website: the site only links to the two addresses above, which stay the same after the move. In `software.json`, an app with `"live": false` shows as a "Moving to a new server" card with no link; set it to `"live": true` once the app answers at its address.
+The local IP belongs in the tunnel's own config on the server (`cloudflared`), not in this website: the site only links to the addresses above, which stay the same after the move. In `software.json`, an app with `"live": false` shows as a "Moving to a new server" card with no link; set it to `"live": true` once the app answers at its address.
 
 ## Content
 Source lives in `content/` (Markdown plus JSON records); `python3 tools/build.py` turns it into the pages. Edit the source, rebuild, commit.

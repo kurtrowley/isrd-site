@@ -556,7 +556,7 @@ def build_about():
     body += sec('<div class="split top"><div class="prose">'
                 '<p>It was founded by Kurt Rowley, PhD, a retired software engineer, educational computing researcher and instructional designer, and it draws on decades of work in learning with technology and in systems science.</p>'
                 '<p><strong>What makes it different:</strong> ISRD focuses on engaging, and sometimes gamified, interactive simulations. In most simulation games, the character gains the skill. Here, the player does.</p>'
-                '<p>ISRD began as Interdependent Systems Research and Development. The initials stayed; the simulations are how the work is done now. '
+                '<p>ISRD is Kurt Rowley\'s own research practice, a new and separate business. Its initials come from Instructional Systems Research and Development, an earlier company Kurt was part of, and the work follows on from his research there. '
                 'The systems science behind it is on the <a href="/background/">Background</a> page.</p></div>'
                 '<div class="stack"><h2>Four commitments</h2>' + "".join(
                     f'<div class="card row"><span class="num">{i}</span><p><strong>{e(h)}</strong> {e(d)}</p></div>' for i, (h, d) in enumerate(commitments, 1)) +

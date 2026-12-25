@@ -124,7 +124,7 @@ HASH_REDIRECT = r"""<script>
 LOGO = ('<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="7" fill="#F2A541"/>'
         '<ellipse cx="17" cy="17" rx="15" ry="6" fill="none" stroke="#6CC4D9" stroke-width="1.6" transform="rotate(-20 17 17)"/></svg>')
 
-NAV = [("Titles", "/titles/", "titles"), ("3D Studio", "/studio/", "studio"),
+NAV = [("Simulation Titles", "/titles/", "titles"), ("3D Studio", "/studio/", "studio"),
        ("Articles", "/articles/", "articles"), ("Background", "/background/", "background"), ("Participate", "/participate/", "participate")]
 
 

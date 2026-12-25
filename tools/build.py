@@ -581,10 +581,12 @@ def build_about():
                 '<p><strong>What makes it different:</strong> ISRD focuses on engaging, and sometimes gamified, interactive simulations. In most simulation games, the character gains the skill. Here, the player does.</p>'
                 '<p>ISRD is Kurt Rowley\'s own research practice, a new and separate business. Its initials come from Instructional Systems Research and Development, an earlier company Kurt was part of, and the work follows on from his research there. '
                 'The systems science behind it is on the <a href="/background/">Background</a> page.</p>'
-                '<p>Read <a href="/background/#about-the-isrd-founder">about the ISRD founder</a>, Kurt Rowley, PhD.</p></div>'
+                '</div>'
                 '<div class="stack"><h2>Four commitments</h2>' + "".join(
                     f'<div class="card row"><span class="num">{i}</span><p><strong>{e(h)}</strong> {e(d)}</p></div>' for i, (h, d) in enumerate(commitments, 1)) +
                 '</div></div>')
+    body += sec('<p class="lede">For the story of the person behind ISRD, read Kurt Rowley’s article '
+                '<a href="/background/the-long-way-to-simulation/"><strong>The long way to simulation</strong></a>.</p>', "alt")
     page("/about/", "About", body, f"About ISRD, {NAME}.", section="about")
 
 

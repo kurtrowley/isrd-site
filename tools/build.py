@@ -124,7 +124,7 @@ HASH_REDIRECT = r"""<script>
 LOGO = ('<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="7" fill="#F2A541"/>'
         '<ellipse cx="17" cy="17" rx="15" ry="6" fill="none" stroke="#6CC4D9" stroke-width="1.6" transform="rotate(-20 17 17)"/></svg>')
 
-NAV = [("Titles", "/titles/", "titles"), ("3D Studio", "/studio/", "studio"), ("Technology", "/technology/", "technology"),
+NAV = [("Titles", "/titles/", "titles"), ("3D Studio", "/studio/", "studio"),
        ("Articles", "/articles/", "articles"), ("Background", "/background/", "background"), ("Participate", "/participate/", "participate")]
 
 
@@ -399,10 +399,10 @@ def build_home():
                 '<p class="muted">An exploration and flight simulator · In development</p>'
                 '<p>Fly a shuttle out to a lot of fun destinations: other worlds, their peoples, and civilizations that lasted. Find out how they did it.</p>'
                 f'<div class="cta">{btn("See the Shuttlecraft Adventure", "/titles/", False)}</div></div>')
-    made = sec(sec_title("Made in the studio, on three engines") + grid([
+    made = sec(sec_title("Made in the 3D Studio") + grid([
         card("Tool · in progress", "ISRD 3D Studio", "Where our games, levels and journeys are designed: worlds, creatures, ships and objects in one shared library. Opening first to people who want to build with it.", ("About the 3D Studio", "/studio/")),
         card("Coming titles", "Learn, write, wonder", "A writing title where you learn the craft by writing a novel, then play it as a story. Science-learning titles. And speculative worlds just for fun.", ("See what is coming", "/titles/")),
-        card("Technology", "Three engines", "For simple one-page simulations, 3D visualization simulations and first-person adventures. All run in a web browser.", ("How it works", "/technology/")),
+        card("3D Studio products", "Three products, three engines", "Simple one-page simulations, 3D visualization simulations and first-person adventures, each on its own engine. All run in a web browser.", ("See the three products", "/studio/#products")),
     ]), "alt")
     news = sec(sec_title("From the studio") + grid([card(f"Article · Coming soon", t, d) for _, t, d in STUDIO_ARTICLES[:3]]) +
                '<p class="after"><a href="/articles/"><strong>All articles</strong></a> · <a href="/background/"><strong>Background: Systems Science</strong></a></p>')
@@ -434,44 +434,58 @@ def build_titles():
 
 
 def build_studio():
+    """The 3D Studio page: the studio's three products, one for each type of simulation, each on its own engine."""
+    products = [
+        ("Product 1", "Simple one-page simulations",
+         "Small models that open instantly in any browser, such as Feedback Loops and the Lorenz Attractor. A first version runs the simple simulations below, and a tool for building your own is on the way.",
+         "ISRD Simple Simulations Engine", "Any modern browser"),
+        ("Product 2", "3D visualization simulations",
+         "Stocks and flows, many individuals, and changes that ripple through time, shown in 3D. A model can run forward for years in seconds, and an AI partner explains what happened.",
+         "ISRD Simulation Engine", "WebGPU, with WebGL 2 for phones, tablets and ordinary laptops"),
+        ("Product 3", "First-person adventures",
+         "First-person, high-fidelity 3D. Worlds and creatures grow from a few settings through just-in-time rendering, rather than being stored as scenery. It powers the Shuttlecraft Adventure.",
+         "ISRD First-Person Simulation Engine", "WebGPU"),
+    ]
+    cards = "".join(f'<div class="card"><span class="meta">{e(tag)}</span><h3>{e(name)}</h3><p>{e(text)}</p>'
+                    f'<p class="small muted"><strong>Engine:</strong> {e(engine)}<br><strong>Runs on:</strong> {e(runs)}</p></div>'
+                    for tag, name, text, engine, runs in products)
     steps = [("1", "Describe", "Say what you want: a ringed world, a creature, a ship, a probe."),
              ("2", "Choose", "Pick from four live versions, made in front of you."),
              ("3", "Change", "Adjust it in plain words, or click a part to change it."),
              ("4", "Approve", "It goes into the shared library, ready for the level editors.")]
-    body = head("ISRD 3D Studio", "Where the titles are made", "Describe what you want, choose from four live versions, change it in plain words, and approve it.")
-    body += sec(sec_title("How it works") + '<div class="grid steps">' + "".join(
-        f'<div class="card"><span class="num">{n}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for n, a, b in steps) + "</div>")
-    body += sec(sec_title("What it makes") + grid([
+    body = head("ISRD 3D Studio", "Where the titles are made",
+                "The 3D Studio has three separate products, one for each type of ISRD simulation, and each runs on its own engine. All run in a web browser, so there is nothing to install.")
+    body += f'<section id="products"><div class="wrap">{sec_title("Three products")}<div class="grid wide">{cards}</div></div></section>'
+    body += sec(sec_title("How the 3D products work", "Describe what you want, choose from four live versions, change it in plain words, and approve it.") + '<div class="grid steps">' + "".join(
+        f'<div class="card"><span class="num">{n}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for n, a, b in steps) + "</div>", "alt")
+    body += sec(sec_title("What they make") + grid([
         card("Worlds", "Planets and places", "Planets with their star and rings, landscapes and towns."),
         card("Beings", "People and creatures", "Humans, other peoples and creatures, grown from their own settings."),
         card("Objects", "Ships and things", "Ships, station parts, tools, probes and buildings."),
         card("Levels", "Games and journeys", "Level editors assemble it all into games, levels and journeys."),
-    ]), "alt")
-    body += sec('<div class="band dark"><div><p class="eyebrow">In progress</p><h2>Opening first to builders</h2>'
-                '<p>Educators, researchers and designers who want to build with the studio are welcome to get in touch. AI runs on your own key.</p></div>'
-                f'{btn("Contact ISRD", "/participate/?about=studio#contact")}</div>')
-    page("/studio/", "3D Studio", body, "The ISRD 3D Studio, where ISRD's games, levels and journeys are designed.", section="studio")
-
-
-def build_technology():
-    body = head("Technology", "The technology behind the titles", "Three engines, one for each type of ISRD simulation. All run in a web browser, so there is nothing to install.")
-    body += sec(grid([
-        card("Simple one-page simulations", "ISRD Simple Simulations Engine", "Small models that open instantly in any browser, such as Feedback Loops and the Lorenz Attractor. A first version runs the simple simulations below, and a tool for building your own is on the way."),
-        card("3D visualization simulations", "ISRD Simulation Engine", "Stocks and flows, many individuals, and changes that ripple through time, shown in 3D. A model can run forward for years in seconds, and an AI partner explains what happened. It draws with WebGPU and falls back to WebGL 2, so it reaches phones, tablets and ordinary laptops."),
-        card("First-person adventures", "ISRD First-Person Simulation Engine", "First-person, high-fidelity 3D. Worlds and creatures grow from a few settings through just-in-time rendering, rather than being stored as scenery. It draws with WebGPU and powers the Shuttlecraft Adventure."),
-    ], "grid wide"))
+    ]))
     body += sec(sec_title("Just-in-time graphics", "Our approach generates 3D models in real time, in both the authoring and the rendering, using the latest graphics cards and AI.") +
                 '<div class="panel"><p>Because levels are generated rather than modelled by hand, authors can build new journeys rapidly, from a reef to a civilization across time and space.</p>'
                 '<p class="muted">A white paper or preprint describing the method is planned.</p></div>', "alt")
     body += sec('<div class="grid wide">'
                 '<div class="panel"><h2>What you need</h2><ul class="points"><li>A browser with WebGPU or WebGL 2.</li>'
                 '<li>For WebGPU, at least 2 GB of video memory, or of shared memory on computers where graphics and main memory are one.</li>'
-                '<li>Titles on the First-Person Simulation Engine use WebGPU.</li></ul></div>'
+                '<li>First-person adventures use WebGPU.</li></ul></div>'
                 '<div class="panel"><h2>AI, on your own key</h2><p>The AI in ISRD\'s tools runs on your own account with an AI provider. ISRD adds nothing to the price. An ISRD plan is on the way.</p></div></div>')
     models = "".join(f'<a class="pill" href="/simulations/{s["id"]}/">{e(s["title"])}</a>' for s in SIMS)
-    body += sec(sec_title("Simple simulations", f"{len(SIMS)} simple simulations run free in your browser, with no account. Soon you will be able to build your own.") +
+    body += sec(sec_title("Try the simple simulations", f"{len(SIMS)} simple simulations run free in your browser, with no account. Soon you will be able to build your own.") +
                 f'<div class="pills">{models}</div><p class="after"><a href="/simulations/"><strong>All simple simulations</strong></a></p>', "alt")
-    page("/technology/", "Technology", body, "ISRD's three simulation engines, just-in-time graphics, and what you need to run them.", section="technology")
+    body += sec('<div class="band dark"><div><p class="eyebrow">In progress</p><h2>Opening first to builders</h2>'
+                '<p>Educators, researchers and designers who want to build with the studio are welcome to get in touch. AI runs on your own key.</p></div>'
+                f'{btn("Contact ISRD", "/participate/?about=studio#contact")}</div>')
+    page("/studio/", "3D Studio", body, "The ISRD 3D Studio: three products for simple, 3D visualization and first-person simulations, each on its own engine.", section="studio")
+
+
+def build_technology():
+    """The Technology page is now part of the 3D Studio page; its old address forwards there."""
+    page("/technology/", "Technology", head("ISRD", "Technology", "The technology is now on the 3D Studio page.") +
+         sec(f'<p>{btn("Go to the 3D Studio", "/studio/#products")}</p>'), "ISRD technology: now on the 3D Studio page.",
+         head_extra='<script>location.replace("/studio/#products");</script>')
 
 
 # ---- participate, about --------------------------------------------------------------------------------
@@ -542,7 +556,7 @@ def build_participate():
                 '<div class="card"><h3>Want to fly the Shuttlecraft Adventure?</h3><p>Ask for access with the form. It runs on your own AI key, and places are limited while we test. '
                 f'Already have access? <a href="{WRITER_SIGN_IN}">Sign in</a>.</p></div>'
                 '<div class="card"><h3>Curious?</h3><p>Read about the <a href="/titles/">Shuttlecraft Adventure</a>, then try one of the <a href="/simulations/">simple simulations</a>.</p></div>'
-                '<div class="card"><h3>Educator, researcher or designer?</h3><p>Read about the <a href="/studio/">3D Studio</a> and the <a href="/technology/">engines</a>, then write to us about what you would like to build.</p></div>'
+                '<div class="card"><h3>Educator, researcher or designer?</h3><p>Read about the <a href="/studio/">3D Studio</a> and its <a href="/studio/#products">three products</a>, then write to us about what you would like to build.</p></div>'
                 f'</div>{contact_form()}</div>')
     body += sec(sec_title("Coming soon") + grid([
         card("Titles", "Shuttlecraft demo flight", "A video of the first journey, once it is tested."),
@@ -641,7 +655,7 @@ def build_simulations():
     page("/simulations/", "Simple simulations", head("Simple simulations", "Systems you can run",
          "Small models of feedback, emergence, chaos and network spread that open instantly in your browser. Change a setting and watch the system respond. "
          "They run on the ISRD Simple Simulations Engine.") + sec(f'<div class="grid">{cards}</div>'),
-         "Simple simulations from ISRD: feedback, emergence, chaos and networks, free in your browser.", section="technology")
+         "Simple simulations from ISRD: feedback, emergence, chaos and networks, free in your browser.", section="studio")
 
 
 def build_sim_pages():
@@ -653,7 +667,7 @@ def build_sim_pages():
                  '<div class="prose simnote"><h2>About this model</h2><p>%s</p></div></div></section>'
                  '<script type="module" src="/simulations/js/runner.js"></script>') % (s["id"], e(s["description"]))
         page(f"/simulations/{s['id']}/", s["title"], head("Simple simulation · " + meta, s["title"], "", crumbs(("Simple simulations", "/simulations/"))) + stage,
-             s["description"][:200], section="technology")
+             s["description"][:200], section="studio")
 
 
 def build_404():

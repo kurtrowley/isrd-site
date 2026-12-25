@@ -76,7 +76,7 @@ These are not predictions about specific events. They are structural predictions
 
 This is what ISRD is built around: identifying the structural patterns that connect systems science, learning science, health science, and the design of software and practice.
 
-The same feedback architecture that explains ME/CFS energy crashes explains learning overload, organizational burnout, and market panics. The same stock-and-flow logic that models ecosystem dynamics models knowledge accumulation and cognitive depletion.
+The same feedback architecture that explains learning overload also explains organizational burnout and market panics. The same stock-and-flow logic that models ecosystem dynamics models knowledge accumulation and cognitive depletion.
 
 The pattern is the message. This practice exists to read it.
 

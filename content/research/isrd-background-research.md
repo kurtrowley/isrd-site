@@ -9,7 +9,7 @@ This document describes the research context that underlies all ISRD work — th
 
 ## The Cross-Domain Research Problem
 
-ISRD is founded on a simple observation: the same structural patterns appear across radically different fields, but because science is organized by domain, no single field can see them in full. A mechanism that explains ME/CFS energy crashes also explains learning overload and organizational burnout. A framework that models ecological tipping points also models institutional collapse and physiological threshold effects.
+ISRD is founded on a simple observation: the same structural patterns appear across radically different fields, but because science is organized by domain, no single field can see them in full. A mechanism that explains learning overload also explains organizational burnout. A framework that models ecological tipping points also models institutional collapse and physiological threshold effects.
 
 The research agenda is therefore cross-domain by design. The goal is not to produce research within any single discipline — it is to identify the structural patterns that connect them, and to translate those patterns into actionable tools for practitioners and researchers working with complex problems.
 
@@ -29,17 +29,9 @@ The practice draws on five major theoretical traditions in systems science:
 
 ## Domain Research Programs
 
-### Chronic Illness and Biological Systems
+### Biological Systems
 
-The primary medical research focus is ME/CFS (myalgic encephalomyelitis/chronic fatigue syndrome) as a case study in biological systems science. The working hypothesis: ME/CFS is not a disease with a simple pathological mechanism but a system exhibiting persistent attractor dynamics in pathological state space — maintained by reinforcing feedback loops across metabolic, neurological, immunological, and behavioral subsystems.
-
-This framing generates specific research questions:
-- What are the attractor states in ME/CFS energy regulation, and what feedback structures maintain them?
-- Why do standard interventions (graded exercise, cognitive restructuring) fail or worsen outcomes — and what does this tell us about the system's structure?
-- What class of intervention could shift the system's attractor landscape rather than push against its current attractor?
-- What cross-scale interactions (cellular → systemic → behavioral → social) co-determine the system's stable states?
-
-The broader research program extends this framework to other chronic conditions characterized by persistent dysregulation: chronic pain, dysautonomia, autoimmune disorders, and metabolic syndrome.
+Living systems, from cells to whole organisms, hold their states through reinforcing feedback loops across many subsystems. They are a rich source of the structural patterns that the other domains share.
 
 ### Learning Science and Instructional Systems
 
@@ -66,7 +58,7 @@ Research questions include:
 
 These three domains — biological systems, learning systems, and information systems — share a structural core:
 
-They are all **feedback-regulated systems with attractor dynamics**, operating across multiple scales, subject to delay, capable of threshold effects and collapse, and resistant to naive intervention. The principles that govern why ME/CFS is so hard to treat also govern why organizational change is so hard to sustain, and why software systems accumulate technical debt in predictable ways.
+They are all **feedback-regulated systems with attractor dynamics**, operating across multiple scales, subject to delay, capable of threshold effects and collapse, and resistant to naive intervention. The principles that govern why chronic conditions are so hard to change also govern why organizational change is so hard to sustain, and why software systems accumulate technical debt in predictable ways.
 
 The ISRD research program is organized around this structural core — not as metaphor, but as formal claim: the same systems science tools that clarify one domain clarify all three.
 
@@ -100,4 +92,4 @@ Kurt's first use of a design-experiment methodology was an application of genera
 
 ---
 
-*Related reading: [Pattern Is the Message](/articles/pattern-is-the-message) · [Energy Envelopes and Feedback Loops](/articles/reports/energy-envelopes) · [What Is Systems Science?](/courses/ss101-what-is-systems-science)*
+*Related reading: [Pattern Is the Message](/articles/pattern-is-the-message) · [What Is Systems Science?](/courses/ss101-what-is-systems-science)*

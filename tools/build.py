@@ -418,7 +418,7 @@ def build_home():
 
 # ---- titles, studio, technology ------------------------------------------------------------------------
 def build_titles():
-    body = head("Titles", "Step inside, and learn as you go",
+    body = head("Titles", "Step into a simulation, and learn as you go",
                 "Each ISRD title is a simulation you step into. What happens follows from what you do, and what you learn stays with you, not with a character.")
     body += sec('<div class="split"><div class="feature">'
                 '<p class="eyebrow dark">The first title · In development</p><h2>ISRD Shuttlecraft Adventure</h2>'

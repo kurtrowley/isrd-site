@@ -18,7 +18,9 @@ SUPPORT_EMAIL = os.environ.get("SUPPORT_EMAIL", "support@isrd.com")     # the ad
 LIBRARY_URL = "https://library.isrd.com/"                                 # the ISRD Library, served by the studio server
 STUDIOS_URL = "https://studios.isrd.com/"                                 # the All studios page (older format, kept for its ideas)
 SANDBOX_URL = "https://sandbox.isrd.com/"
-WRITER_SIGN_IN = "https://writer.isrd.com/"                               # the Sign in button in the menu
+WRITER_SIGN_IN = "https://writer.isrd.com/"                               # signing in to the Writing Studio itself (its own page only)
+# The Sign in button in the menu: the server's plain sign-in page, which then sends the person to the All studios page.
+SIGN_IN = "https://writer.isrd.com/beta/?next=https%3A%2F%2Fstudios.isrd.com%2F"
 NAME = "Interactive Simulation Research and Development"
 HEADLINE = "Simulations for high-engagement learning"
 TAGLINE = "Simulations for high-engagement learning."
@@ -149,7 +151,7 @@ def page(path, title, body, desc="", mermaid=False, section="", full_title="", h
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="brand" href="/">{LOGO}<span class="brandtext"><b>ISRD</b><small>{e(NAME)}</small></span></a>
-  <div class="navrow"><nav aria-label="Main">{nav}</nav><a class="signin" href="{WRITER_SIGN_IN}">Sign in</a></div>
+  <div class="navrow"><nav aria-label="Main">{nav}</nav><a class="signin" href="{SIGN_IN}">Sign in</a></div>
 </div></header>
 <main id="main">
 {body}
@@ -423,7 +425,7 @@ def build_titles():
                 '<li><strong>Real science.</strong> Orbits, energy, climate and life, and how a civilization lasts.</li>'
                 '<li><strong>Fly it your way.</strong> One screen or four; keyboard, game controller or joystick; type to the elders or talk out loud.</li></ul>'
                 '<p class="muted small">Runs in a browser with WebGPU on a computer with a graphics card. Access is by request for now, with your own AI key. A demo flight video is coming soon.</p>'
-                f'<div class="cta">{btn("Request access", "/participate/?about=studio&note=I%20would%20like%20access%20to%20the%20Shuttlecraft%20Adventure.#contact")}{btn("Sign in", WRITER_SIGN_IN, False)}</div>'
+                f'<div class="cta">{btn("Request access", "/participate/?about=studio&note=I%20would%20like%20access%20to%20the%20Shuttlecraft%20Adventure.#contact")}{btn("Sign in", SIGN_IN, False)}</div>'
                 f'</div><div class="artpanel">{HERO_ART}</div></div>')
     body += sec(sec_title("Coming titles", "More titles join the shelf as each one is ready.") + grid([
         card("Writing", "A writing title", "Learn the writing process the way experts work, by writing a novel inside a simulation. Then turn your novel into a story you and others can play."),
@@ -554,7 +556,7 @@ def build_participate():
                 "ISRD is a small studio, and today the way in is to get in touch. Tell us what you would like to make, learn or test, and we will reply by email. More ways to take part are on the way.")
     body += sec('<div class="split top"><div class="stack"><h2>Start here</h2>'
                 '<div class="card"><h3>Want to fly the Shuttlecraft Adventure?</h3><p>Ask for access with the form. It runs on your own AI key, and places are limited while we test. '
-                f'Already have access? <a href="{WRITER_SIGN_IN}">Sign in</a>.</p></div>'
+                f'Already have access? <a href="{SIGN_IN}">Sign in</a>.</p></div>'
                 '<div class="card"><h3>Curious?</h3><p>Read about the <a href="/titles/">Shuttlecraft Adventure</a>, then try one of the <a href="/simulations/">simple simulations</a>.</p></div>'
                 '<div class="card"><h3>Educator, researcher or designer?</h3><p>Read about the <a href="/studio/">3D Studio</a> and its <a href="/studio/#products">three products</a>, then write to us about what you would like to build.</p></div>'
                 f'</div>{contact_form()}</div>')

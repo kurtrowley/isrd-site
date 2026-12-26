@@ -104,5 +104,17 @@
   "author": "Kurt Rowley, PhD",
   "date": "2026",
   "file": "the-long-way-to-simulation.md"
+ },
+ {
+  "slug": "how-simulations-alter-the-human-brain",
+  "title": "How Simulations Alter the Human Brain",
+  "subtitle": "The science of learning behind ISRD simulations",
+  "description": "People don't rewire their brains, but learning does tune them. What research says about memory, conditioning, skill and practice, and what it means for the design of a simulation.",
+  "tag": "Foundations",
+  "starred": false,
+  "pinned": false,
+  "author": "Kurt Rowley, PhD",
+  "date": "2026",
+  "file": "how-simulations-alter-the-human-brain.md"
  }
 ]

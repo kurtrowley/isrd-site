@@ -19,8 +19,9 @@ LIBRARY_URL = "https://library.isrd.com/"                                 # the 
 STUDIOS_URL = "https://studios.isrd.com/"                                 # the All studios page (older format, kept for its ideas)
 SANDBOX_URL = "https://sandbox.isrd.com/"
 WRITER_SIGN_IN = "https://writer.isrd.com/"                               # signing in to the Writing Studio itself (its own page only)
-# The Sign in button in the menu: the server's plain sign-in page, which then sends the person to the All studios page.
-SIGN_IN = "https://writer.isrd.com/beta/?next=https%3A%2F%2Fstudios.isrd.com%2F"
+# The Sign in button in the menu: the one ISRD sign-in page, then the All studios page. account.js makes it come back to the page it was
+# pressed on (except from the home page), and shows the person's name in its place once they are signed in.
+SIGN_IN = "https://writer.isrd.com/signin/?next=https%3A%2F%2Fstudios.isrd.com%2F"
 NAME = "Interactive Simulation Research and Development"
 HEADLINE = "Simulations for high-engagement learning"
 TAGLINE = "Simulations for high-engagement learning."
@@ -145,13 +146,14 @@ def page(path, title, body, desc="", mermaid=False, section="", full_title="", h
 <link rel="icon" href="/icon.png" type="image/png">
 {FONTS}
 <link rel="stylesheet" href="/style.css">
+<script src="/account.js" defer></script>
 {head_extra}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="brand" href="/">{LOGO}<span class="brandtext"><b>ISRD</b><small>{e(NAME)}</small></span></a>
-  <div class="navrow"><nav aria-label="Main">{nav}</nav><a class="signin" href="{SIGN_IN}">Sign in</a></div>
+  <div class="navrow"><nav aria-label="Main">{nav}</nav><a class="signin" data-account href="{SIGN_IN}">Sign in</a></div>
 </div></header>
 <main id="main">
 {body}

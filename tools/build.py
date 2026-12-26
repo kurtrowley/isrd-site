@@ -56,7 +56,7 @@ FOUNDER_BIO = ("Kurt Rowley, PhD, runs ISRD, Interactive Simulation Research and
 # An item that is on no shelf goes on "More reading" at the end, so nothing is lost.
 SHELVES = [
     ("Foundations", "Where to begin: what systems science is, and the patterns it finds everywhere.",
-     ["systems-science-eras", "pattern-is-the-message", "capability-without-stewardship", "isrd-background-research", "visual-arts"], []),
+     ["systems-science-eras", "pattern-is-the-message", "capability-without-stewardship", "isrd-background-research", "how-simulations-alter-the-human-brain", "visual-arts"], []),
     ("Methods", "How the work is done.",
      ["the-tools-are-the-argument", "attractor-engineering-framework"], []),
     ("Learning and writing", "How people learn complex things, and how writing can help.",

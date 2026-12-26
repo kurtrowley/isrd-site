@@ -25,7 +25,7 @@ If the Actions tab shows a red X, the edit contained a mistake (the usual one is
 | Software menu, Software page and each app's landing page | `content/data/software.json`; landing page text: `content/software/*.md` |
 | Simulation titles and descriptions | `content/data/simulations.json` |
 | Menu, footer | the page template in `tools/build.py` |
-| Library, Studios, sign-in and games addresses; Writing Studio buttons | `LIBRARY_URL`, `STUDIOS_URL`, `WRITER_SIGN_IN`, `GAMES_URL` and `writer_cta` in `tools/build.py` |
+| Library, Studios, sign-in and games addresses; Writing Studio buttons | `LIBRARY_URL`, `STUDIOS_URL`, `SIGN_IN` (the menu button), `WRITER_SIGN_IN` (the Writing Studio page), `GAMES_URL` and `writer_cta` in `tools/build.py` |
 | A tour video on a software page | add `"video": "<embed address>"` to its record in `content/data/software.json` |
 
 Every systems-science article, report and course reading is on the Background page at `/background/`, each on its own page at `/background/<slug>/`; the old address `/articles/<slug>/` forwards there. `/articles/` lists the studio's own articles.

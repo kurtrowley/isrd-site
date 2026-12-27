@@ -54,7 +54,7 @@
     if (!gpu) shuttle = row("no", L3, "They need WebGPU, which this browser does not offer. Try a current Chrome, Edge or Safari.");
     else if (!gpu.adapter) shuttle = row("no", L3, "The browser has WebGPU but could not use this computer's graphics. Updating the graphics driver, or turning on graphics acceleration in the browser's settings, often fixes this.");
     else if (gpu.fallback) shuttle = row("maybe", L3, "The browser is drawing without the graphics card, so they would likely be very slow here.");
-    else if (mobile) shuttle = row("maybe", L3, "This device has WebGPU, so it may draw them at a lighter setting. Flying needs a keyboard, game controller or joystick for now; touch controls are on the way.");
+    else if (mobile) shuttle = row("maybe", L3, "This device has WebGPU, so it may draw them at a lighter setting. Flying needs a keyboard, game controller or joystick for now; touch controls are under development.");
     else if (BEST.indexOf(gpu.architecture) >= 0 && !mobile) shuttle = row("yes", L3, "Likely to run with the full high-fidelity picture on this graphics card.");
     else if (FAIR.indexOf(gpu.architecture) >= 0 || gpu.vendor === "apple" || (!gpu.vendor && !mobile)) shuttle = row("yes", L3, "Likely to run, starting at a middle picture setting. The title adjusts the picture to keep the motion smooth.");
     else shuttle = row("maybe", L3, "Likely to run at a lighter picture setting. The title adjusts the picture to this computer.");

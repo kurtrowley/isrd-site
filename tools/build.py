@@ -449,7 +449,7 @@ def build_titles():
                 '<ul class="points"><li><strong>Every journey is new.</strong> Worlds and people are made as you meet them.</li>'
                 '<li><strong>Real science.</strong> Orbits, energy, climate and life, and how a civilization lasts.</li>'
                 '<li><strong>Fly it your way.</strong> One screen or four; keyboard, game controller or joystick; type to the elders or talk out loud.</li></ul>'
-                '<p class="muted small">A free demo flight opens soon: orbit a planet and try to dock with a space station. The full adventure will come with a subscription. A level 3 simulation: it runs in a modern browser with WebGPU, on Windows, Mac, Linux and Chromebooks. Touch controls for phones and tablets are on the way.</p>'
+                '<p class="muted small">A free demo flight opens soon: orbit a planet and try to dock with a space station. The full adventure will come with a subscription. A level 3 simulation: it runs in a modern browser with WebGPU, on Windows, Mac, Linux and Chromebooks. Touch controls for phones and tablets are under development.</p>'
                 f'<div class="cta">{btn("About the Shuttlecraft Adventure", SHUTTLE)}{btn("Check this computer", "/check/", False)}</div>'
                 f'</div><div class="artpanel">{HERO_ART}</div></div>')
     body += sec(sec_title("Coming titles", "More titles join the shelf as each one is ready.") + grid([
@@ -494,7 +494,7 @@ def build_shuttlecraft():
                 'We have run it on Windows, Mac and Linux, and other systems with the same browser support should work the same way.</li>'
                 '<li>For the full high-fidelity 3D picture: an RTX-compatible graphics card with at least 2 GB of video memory.</li>'
                 '<li>At lower resolution, any graphics card works. The Shuttlecraft fits its picture to the computer it is on.</li>'
-                '<li>A keyboard, game controller or joystick. Touch controls for phones and tablets are on the way.</li></ul>'
+                '<li>A keyboard, game controller or joystick. Touch controls for phones and tablets are under development.</li></ul>'
                 f'<p class="small muted">{e(WEBGPU_NOTE)}</p>'
                 f'<div class="cta">{btn("Tell me when the demo opens", "/participate/?about=other&note=Please%20tell%20me%20when%20the%20Shuttlecraft%20demo%20opens.#contact")}{btn("Check this computer", "/check/", False)}</div></div>'
                 f'<div><p class="small muted">What the waiting line will look like:</p>{queue}</div></div>', "alt")
@@ -517,7 +517,7 @@ LEVELS = [   # the three levels of ISRD simulation and what each needs; phone an
     ("Level 1", "Simple one-page simulations", "Any modern browser.", "Expected to run well."),
     ("Level 2", "3D visualization simulations", "A browser with WebGPU, or WebGL 2 for a lighter picture.", "Expected to run, with a lighter picture."),
     ("Level 3", "First-person adventures, such as the Shuttlecraft", "A browser with WebGPU. The full high-fidelity picture needs an RTX-compatible graphics card with at least 2 GB of video memory; lighter settings run on any graphics card.",
-     "Touch controls are on the way. For now, flying needs a keyboard, game controller or joystick."),
+     "Touch controls are under development. For now, flying needs a keyboard, game controller or joystick."),
 ]
 
 
@@ -569,14 +569,14 @@ def build_studio():
              ("3", "Change", "Adjust it in plain words, or click a part to change it."),
              ("4", "Approve", "It goes into the shared library, ready for the level editors.")]
     body = head("ISRD 3D Studio", "Where the titles are made",
-                "The 3D Studio has three separate products, one for each type of ISRD simulation, and each runs on its own engine. All run in a web browser, so there is nothing to install.")
+                "The 3D Studio has three separate products, one for each type of ISRD simulation, and each runs on its own engine. All run in a web browser, so there is nothing to install. The studio is under development, and so are some of the features described here.")
     body += sec(sec_title("Our own 3D simulation engine",
                           "ISRD's proprietary 3D graphics simulation engine is built on WebGPU and WebGL, so it runs in most browsers on most platforms.") +
                 STUDIO_MOCKUP)
     body += f'<section id="products" class="alt"><div class="wrap">{sec_title("Three products")}<div class="grid wide">{cards}</div></div></section>'
-    body += sec(sec_title("How the 3D products work", "Describe what you want, choose from four live versions, change it in plain words, and approve it.") + '<div class="grid steps">' + "".join(
+    body += sec(sec_title("How the 3D products work", "Describe what you want, choose from four live versions, change it in plain words, and approve it. Some of these steps are still under development.") + '<div class="grid steps">' + "".join(
         f'<div class="card"><span class="num">{n}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for n, a, b in steps) + "</div>")
-    body += sec(sec_title("What they make") + grid([
+    body += sec(sec_title("What they make", "What the studio is being built to make. Some of it is still under development.") + grid([
         card("Worlds", "Planets and places", "Planets with their star and rings, landscapes and towns."),
         card("Beings", "People and creatures", "Humans, other peoples and creatures, grown from their own settings."),
         card("Objects", "Ships and things", "Ships, station parts, tools, probes and buildings."),

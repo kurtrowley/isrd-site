@@ -477,7 +477,7 @@ def build_shuttlecraft():
                 '<p>It runs on a limited number of ISRD servers, so only a set number of flights can run at once. When every shuttle is in use, '
                 'you join a short waiting line. You see how many people are ahead of you, and your flight starts as soon as a seat opens.</p>'
                 '<h3>What you need</h3><ul class="points"><li>A modern browser with WebGPU, such as Chrome, Edge or Safari, on any system that runs one: Windows, Mac, Linux, Chromebooks and tablets. '
-                'We have tried it on Windows and Mac, and other systems with the same browser support should work the same way.</li>'
+                'We have run it on Windows, Mac and Linux, and other systems with the same browser support should work the same way.</li>'
                 '<li>For the full high-fidelity 3D picture: an RTX-compatible graphics card with at least 2 GB of video memory.</li>'
                 '<li>At lower resolution, any graphics card works. The Shuttlecraft fits its picture to the computer it is on.</li></ul>'
                 f'<div class="cta">{btn("Tell me when it opens", "/participate/?about=other&note=Please%20tell%20me%20when%20the%20Shuttlecraft%20Adventure%20opens.#contact")}</div></div>'
@@ -537,7 +537,7 @@ def build_studio():
     body += sec('<div class="grid wide">'
                 '<div class="panel"><h2>What you need</h2><ul class="points"><li>A browser with WebGPU or WebGL 2.</li>'
                 '<li>Any system that runs a modern browser such as Chrome, Edge or Safari: Windows, Mac, Linux, Chromebooks and tablets. '
-                'We have tried them on Windows and Mac, and other systems with the same browser support should work the same way.</li>'
+                'We have run them on Windows, Mac and Linux, and other systems with the same browser support should work the same way.</li>'
                 '<li>For high-fidelity 3D: an RTX-compatible graphics card with at least 2 GB of video memory. At lower resolution, any graphics card works.</li>'
                 '<li>First-person adventures use WebGPU.</li></ul></div>'
                 '<div class="panel"><h2>AI, on your own key</h2><p>The AI in ISRD\'s tools runs on your own account with an AI provider. ISRD adds nothing to the price. An ISRD plan is on the way.</p></div></div>', "alt")

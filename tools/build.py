@@ -412,7 +412,7 @@ def build_home():
             f'<div class="cta">{btn("See the titles", "/titles/")}{btn("Start here", "/participate/", False)}</div></div>'
             f'<div class="heroartbox">{HERO_ART}</div></div></div>')
     first = sec('<div class="feature"><p class="eyebrow dark">The first title</p><h2>ISRD Shuttlecraft Adventure</h2>'
-                '<p class="muted">An exploration and flight simulator · Free to play, opening soon</p>'
+                '<p class="muted">An exploration and flight simulator · Free demo opening soon</p>'
                 '<p>Fly a shuttle out to a lot of fun destinations: other worlds, their peoples, and civilizations that lasted. Find out how they did it.</p>'
                 f'<div class="cta">{btn("See the Shuttlecraft Adventure", SHUTTLE, False)}</div></div>')
     made = sec(sec_title("Made in the 3D Studio") + grid([
@@ -443,7 +443,7 @@ def build_titles():
                 '<ul class="points"><li><strong>Every journey is new.</strong> Worlds and people are made as you meet them.</li>'
                 '<li><strong>Real science.</strong> Orbits, energy, climate and life, and how a civilization lasts.</li>'
                 '<li><strong>Fly it your way.</strong> One screen or four; keyboard, game controller or joystick; type to the elders or talk out loud.</li></ul>'
-                '<p class="muted small">Free for anyone to play, opening soon. Runs in a modern browser with WebGPU, on Windows, Mac, Linux, Chromebooks and tablets.</p>'
+                '<p class="muted small">A free demo flight opens soon: orbit a planet and try to dock with a space station. The full adventure will come with a subscription. Runs in a modern browser with WebGPU, on Windows, Mac, Linux, Chromebooks and tablets.</p>'
                 f'<div class="cta">{btn("About the Shuttlecraft Adventure", SHUTTLE)}{btn("Check this computer", "/check/", False)}</div>'
                 f'</div><div class="artpanel">{HERO_ART}</div></div>')
     body += sec(sec_title("Coming titles", "More titles join the shelf as each one is ready.") + grid([
@@ -460,16 +460,19 @@ WEBGPU_NOTE = ("WebGPU lets first-person 3D software run right in a browser. The
 def build_shuttlecraft():
     """The first title's own page. A stub until the game is online: open play for anyone, on a limited number of servers, with a
     waiting line. The waiting-line panel is a preview with example numbers, never live ones, until the game server reports them."""
-    body = head("Simulation title · Free to play · Opening soon", "ISRD Shuttlecraft Adventure",
+    body = head("Simulation title · Free demo opening soon", "ISRD Shuttlecraft Adventure",
                 "An exploration and flight simulator. Fly a shuttle on loan from a very old people to a lot of fun destinations: ringed worlds, "
                 "deep space, and the homes of other peoples. Find out how the civilizations that lasted did it.",
                 crumbs(("Simulation Titles", "/titles/")))
-    body += sec('<div class="split"><div class="feature"><h2>What you will do</h2>'
+    body += sec('<div class="split"><div class="feature"><h2>The free demo flight</h2>'
+                '<p>Take the shuttle up, fly around a planet, and see if you can dock with a space station.</p>'
+                '<h2>The full adventure</h2>'
+                '<p>Subscribers fly the whole journey:</p>'
                 '<ul class="points"><li><strong>Every journey is new.</strong> Worlds and people are made as you meet them.</li>'
                 '<li><strong>Real science.</strong> Orbits, energy, climate and life, and how a civilization lasts.</li>'
                 '<li><strong>Talk to the elders.</strong> The ship\'s guides answer your questions as you fly. Type, or talk out loud.</li>'
                 '<li><strong>Fly it your way.</strong> One screen or four; keyboard, game controller or joystick.</li></ul>'
-                '<p class="muted small">A demo flight video is coming soon.</p></div>'
+                '<p class="muted small">The subscription opens after the demo. A video of the full adventure is coming.</p></div>'
                 f'<div class="artpanel">{HERO_ART}</div></div>')
     queue = ('<div class="queue" aria-label="Preview of the waiting line, with example numbers">'
              '<p class="meta">Preview · example numbers</p><h3>All shuttles are flying right now</h3>'
@@ -477,8 +480,8 @@ def build_shuttlecraft():
              '<div class="bar"><span style="width:70%"></span></div>'
              '<p class="muted small">A seat opens when a flight ends. Keep this page open, and your flight starts when your turn comes.</p>'
              '<button class="btn primary" type="button" disabled>Waiting for a seat…</button></div>')
-    body += sec('<div class="split top"><div class="stack"><h2>Free for anyone to play</h2>'
-                '<p>The Shuttlecraft Adventure is open to everyone, with no account and nothing to pay. It is opening soon.</p>'
+    body += sec('<div class="split top"><div class="stack"><h2>Free demo for anyone</h2>'
+                '<p>The demo flight is open to everyone, with no account and nothing to pay. It is opening soon.</p>'
                 '<p>It runs on a limited number of ISRD servers, so only a set number of flights can run at once. When every shuttle is in use, '
                 'you join a short waiting line. You see how many people are ahead of you, and your flight starts as soon as a seat opens.</p>'
                 '<h3>What you need</h3><ul class="points"><li>A modern browser with WebGPU, such as Chrome, Edge or Safari, on any system that runs one: Windows, Mac, Linux, Chromebooks and tablets. '
@@ -486,10 +489,10 @@ def build_shuttlecraft():
                 '<li>For the full high-fidelity 3D picture: an RTX-compatible graphics card with at least 2 GB of video memory.</li>'
                 '<li>At lower resolution, any graphics card works. The Shuttlecraft fits its picture to the computer it is on.</li></ul>'
                 f'<p class="small muted">{e(WEBGPU_NOTE)}</p>'
-                f'<div class="cta">{btn("Tell me when it opens", "/participate/?about=other&note=Please%20tell%20me%20when%20the%20Shuttlecraft%20Adventure%20opens.#contact")}{btn("Check this computer", "/check/", False)}</div></div>'
+                f'<div class="cta">{btn("Tell me when the demo opens", "/participate/?about=other&note=Please%20tell%20me%20when%20the%20Shuttlecraft%20demo%20opens.#contact")}{btn("Check this computer", "/check/", False)}</div></div>'
                 f'<div><p class="small muted">What the waiting line will look like:</p>{queue}</div></div>', "alt")
     page(SHUTTLE, "ISRD Shuttlecraft Adventure", body,
-         "ISRD Shuttlecraft Adventure: an exploration and flight simulator, free for anyone to play, opening soon.", section="titles")
+         "ISRD Shuttlecraft Adventure: an exploration and flight simulator. A free demo flight opens soon; the full adventure comes with a subscription.", section="titles")
 
 
 STUDIO_MOCKUP = ('<figure class="mock"><div class="mockscreen" aria-hidden="true">'
@@ -647,13 +650,13 @@ def build_participate():
     body = head("Participate", "Get in touch",
                 "ISRD is a small studio, and today the way in is to get in touch. Tell us what you would like to make, learn or test, and we will reply by email. More ways to take part are on the way.")
     body += sec('<div class="split top"><div class="stack"><h2>Start here</h2>'
-                '<div class="card"><h3>Want to fly the Shuttlecraft Adventure?</h3><p>It will be free for anyone to play, and it opens soon. '
+                '<div class="card"><h3>Want to fly the Shuttlecraft Adventure?</h3><p>A free demo flight opens soon: orbit a planet and dock with a space station. '
                 f'<a href="{SHUTTLE}">See what to expect</a>.</p></div>'
                 '<div class="card"><h3>Curious?</h3><p>Read about the <a href="/titles/">Shuttlecraft Adventure</a>, then try one of the <a href="/simulations/">simple simulations</a>.</p></div>'
                 '<div class="card"><h3>Educator, researcher or designer?</h3><p>Read about the <a href="/studio/">3D Studio</a> and its <a href="/studio/#products">three products</a>, then write to us about what you would like to build.</p></div>'
                 f'</div>{contact_form()}</div>')
     body += sec(sec_title("Coming soon") + grid([
-        card("Titles", "Shuttlecraft demo flight", "A video of the first journey, once it is tested."),
+        card("Titles", "Shuttlecraft video", "A video of the full adventure, once it is tested."),
         card("Tool", "The studio opens", "The 3D Studio opens to its first builders."),
         card("News", "A newsletter", "Notes from the studio."),
     ]), "alt")

@@ -424,7 +424,9 @@ def build_home():
                '<p class="after"><a href="/articles/"><strong>All articles</strong></a> · <a href="/articles/#background"><strong>Background articles</strong></a></p>')
     about = sec('<div class="band"><div><h2>About ISRD</h2><p>An independent studio founded by a retired software engineer, educational computing researcher and instructional designer.</p></div>'
                 f'{btn("More about ISRD", "/about/", False)}</div>', "alt")
-    page("/", NAME, hero + first + made + news + about, f"ISRD: {NAME}. {HEADLINE}. Titles, the 3D Studio and three simulation engines.",
+    check = sec('<div class="band"><div><h2>Will it run on your computer?</h2><p>A quick check shows which ISRD simulations are likely to run on the computer you are using now.</p></div>'
+                f'{btn("Check this computer", "/check/")}</div>')
+    page("/", NAME, hero + first + made + news + about + check, f"ISRD: {NAME}. {HEADLINE}. Titles, the 3D Studio and three simulation engines.",
          full_title=f"ISRD: {NAME}", head_extra=HASH_REDIRECT)
 
 
@@ -442,7 +444,7 @@ def build_titles():
                 '<li><strong>Real science.</strong> Orbits, energy, climate and life, and how a civilization lasts.</li>'
                 '<li><strong>Fly it your way.</strong> One screen or four; keyboard, game controller or joystick; type to the elders or talk out loud.</li></ul>'
                 '<p class="muted small">Free for anyone to play, opening soon. Runs in a modern browser with WebGPU, on Windows, Mac, Linux, Chromebooks and tablets.</p>'
-                f'<div class="cta">{btn("About the Shuttlecraft Adventure", SHUTTLE)}</div>'
+                f'<div class="cta">{btn("About the Shuttlecraft Adventure", SHUTTLE)}{btn("Check this computer", "/check/", False)}</div>'
                 f'</div><div class="artpanel">{HERO_ART}</div></div>')
     body += sec(sec_title("Coming titles", "More titles join the shelf as each one is ready.") + grid([
         card("Writing", "A writing title", "Learn the writing process the way experts work, by writing a novel inside a simulation. Then turn your novel into a story you and others can play."),
@@ -484,7 +486,7 @@ def build_shuttlecraft():
                 '<li>For the full high-fidelity 3D picture: an RTX-compatible graphics card with at least 2 GB of video memory.</li>'
                 '<li>At lower resolution, any graphics card works. The Shuttlecraft fits its picture to the computer it is on.</li></ul>'
                 f'<p class="small muted">{e(WEBGPU_NOTE)}</p>'
-                f'<div class="cta">{btn("Tell me when it opens", "/participate/?about=other&note=Please%20tell%20me%20when%20the%20Shuttlecraft%20Adventure%20opens.#contact")}</div></div>'
+                f'<div class="cta">{btn("Tell me when it opens", "/participate/?about=other&note=Please%20tell%20me%20when%20the%20Shuttlecraft%20Adventure%20opens.#contact")}{btn("Check this computer", "/check/", False)}</div></div>'
                 f'<div><p class="small muted">What the waiting line will look like:</p>{queue}</div></div>', "alt")
     page(SHUTTLE, "ISRD Shuttlecraft Adventure", body,
          "ISRD Shuttlecraft Adventure: an exploration and flight simulator, free for anyone to play, opening soon.", section="titles")
@@ -499,6 +501,24 @@ STUDIO_MOCKUP = ('<figure class="mock"><div class="mockscreen" aria-hidden="true
     + "".join(f'<div class="mockslider"><span>{n}</span><i style="--v:{v}%"></i></div>' for n, v in (("Rings", 70), ("Ice cover", 85), ("Clouds", 30), ("Moons", 40))) +
     '<div class="mockbtn amber">Approve to the library</div></div></div></div>'
     '<figcaption>A mock-up of the 3D Studio screen. The studio is under development and should be available soon.</figcaption></figure>')
+
+
+def build_check():
+    """Check this computer: check.js asks the browser what it can draw with, and lists which simulations are likely to run."""
+    body = head("Check this computer", "Will it run here?",
+                "Press the button and this page asks your browser what it can draw with, then shows which ISRD simulations are likely to run on this computer.")
+    body += sec('<div class="split top"><div class="panel"><h2>Run the check</h2><p>It takes a few seconds, and nothing is sent anywhere.</p>'
+                '<div class="cta"><button class="btn primary" id="check-run" type="button">Check this computer</button></div>'
+                '<div id="check-out" role="status" aria-live="polite"></div></div>'
+                '<div class="stack"><h2>Checking the video memory yourself</h2>'
+                '<p>Browsers don\'t report how much video memory a computer has. To see it yourself:</p>'
+                '<div class="card"><h3>Windows</h3><p>Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> to open Task Manager, choose <strong>Performance</strong>, then <strong>GPU</strong>. '
+                'Look for <strong>Dedicated GPU memory</strong>. Built-in graphics borrow main memory, so a small figure there can still run the lighter settings.</p></div>'
+                '<div class="card"><h3>Mac</h3><p>Open the Apple menu and choose <strong>About This Mac</strong>. On a Mac with an Apple chip, the <strong>Memory</strong> figure is shared by the graphics, '
+                'so 8 GB or more is plenty.</p></div>'
+                '<div class="card"><h3>Linux</h3><p>Paste this into a terminal (it needs the mesa-utils package):</p><pre><code>glxinfo -B | grep -i memory</code></pre>'
+                '<p>On an NVIDIA card, <code>nvidia-smi</code> shows the total memory too.</p></div></div></div>')
+    page("/check/", "Check this computer", body, "Check whether ISRD's simulations are likely to run on this computer.", head_extra='<script src="/check.js" defer></script>')
 
 
 def build_studio():
@@ -543,7 +563,8 @@ def build_studio():
                 '<li>Any system that runs a modern browser such as Chrome, Edge or Safari: Windows, Mac, Linux, Chromebooks and tablets. '
                 'We have run them on Windows, Mac and Linux, and other systems with the same browser support should work the same way.</li>'
                 '<li>For high-fidelity 3D: an RTX-compatible graphics card with at least 2 GB of video memory. At lower resolution, any graphics card works.</li>'
-                '<li>First-person adventures use WebGPU.</li></ul></div>'
+                '<li>First-person adventures use WebGPU.</li></ul>'
+                f'<p>{btn("Check this computer", "/check/", False)}</p></div>'
                 '<div class="panel"><h2>AI, on your own key</h2><p>The AI in ISRD\'s tools runs on your own account with an AI provider. ISRD adds nothing to the price. An ISRD plan is on the way.</p></div></div>', "alt")
     models = "".join(f'<a class="pill" href="/simulations/{s["id"]}/">{e(s["title"])}</a>' for s in SIMS)
     body += sec(sec_title("Try the simple simulations", f"{len(SIMS)} simple simulations run free in your browser, with no account. Soon you will be able to build your own.") +
@@ -800,7 +821,7 @@ if __name__ == "__main__":
     for d in ("articles", "background"):
         shutil.rmtree(ROOT / d, ignore_errors=True)      # so a removed item does not leave its page behind
     for fn in (build_articles, build_reports, build_programs, build_readings, build_media, build_background, build_moved,
-               build_studio_articles, build_home, build_titles, build_shuttlecraft, build_studio, build_technology, build_participate, build_about,
+               build_studio_articles, build_home, build_titles, build_shuttlecraft, build_check, build_studio, build_technology, build_participate, build_about,
                build_press, build_software, build_simulations, build_sim_pages, build_404, build_offline):
         fn()
     print(f"built {len(BG)} Background items, {len(SIMS)} simple simulations")

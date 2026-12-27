@@ -420,13 +420,19 @@ def build_home():
         card("Coming titles", "Learn, write, wonder", "A writing title where you learn the craft by writing a novel, then play it as a story. Science-learning titles. And speculative worlds just for fun.", ("See what is coming", "/titles/")),
         card("3D Studio products", "Three products, three engines", "Simple one-page simulations, 3D visualization simulations and first-person adventures, each on its own engine. All run in a web browser.", ("See the three products", "/studio/#products")),
     ]), "alt")
+    who = sec(sec_title("Who it's for", "We say learning and development, and we mean it widely: anyone who wants to reach, teach or help people.") + grid([
+        card("Learning and development", "Training in any field", "Workplace skills, professional training and learning products, in companies and in every field where people need to practice before it counts."),
+        card("Education", "Schools and colleges", "STEAM learning, mostly at college level, where students learn a system by running it and seeing what happens."),
+        card("Public purpose", "Nonprofits, agencies and think tanks", "Opinion leaders, government agencies and nonprofits who want people to see how a complex issue works, from the inside."),
+        card("Any website", "Anyone with an audience", "If a 3D interactive simulation could bring your audience closer or help them in some way, it belongs here too.", ("Get in touch", "/participate/#contact")),
+    ]))
     news = sec(sec_title("From the studio") + grid([card(f"Article · Coming soon", t, d) for _, t, d in STUDIO_ARTICLES[:3]]) +
                '<p class="after"><a href="/articles/"><strong>All articles</strong></a> · <a href="/articles/#background"><strong>Background articles</strong></a></p>')
     about = sec('<div class="band"><div><h2>About ISRD</h2><p>An independent studio founded by a retired software engineer, educational computing researcher and instructional designer.</p></div>'
                 f'{btn("More about ISRD", "/about/", False)}</div>', "alt")
     check = sec('<div class="band"><div><h2>Will it run on your computer?</h2><p>A quick check shows which ISRD simulations are likely to run on the computer you are using now.</p></div>'
                 f'{btn("Check this computer", "/check/")}</div>')
-    page("/", NAME, hero + first + made + news + about + check, f"ISRD: {NAME}. {HEADLINE}. Titles, the 3D Studio and three simulation engines.",
+    page("/", NAME, hero + first + made + who + news + about + check, f"ISRD: {NAME}. {HEADLINE}. Titles, the 3D Studio and three simulation engines.",
          full_title=f"ISRD: {NAME}", head_extra=HASH_REDIRECT)
 
 
@@ -654,6 +660,7 @@ def build_participate():
                 f'<a href="{SHUTTLE}">See what to expect</a>.</p></div>'
                 '<div class="card"><h3>Curious?</h3><p>Read about the <a href="/titles/">Shuttlecraft Adventure</a>, then try one of the <a href="/simulations/">simple simulations</a>.</p></div>'
                 '<div class="card"><h3>Educator, researcher or designer?</h3><p>Read about the <a href="/studio/">3D Studio</a> and its <a href="/studio/#products">three products</a>, then write to us about what you would like to build.</p></div>'
+                '<div class="card"><h3>A nonprofit, agency, think tank or company?</h3><p>If a 3D interactive simulation could help your audience, or fit into your training, tell us what you have in mind.</p></div>'
                 f'</div>{contact_form()}</div>')
     body += sec(sec_title("Coming soon") + grid([
         card("Titles", "Shuttlecraft video", "A video of the full adventure, once it is tested."),

@@ -23,14 +23,19 @@ WRITER_SIGN_IN = "https://writer.isrd.com/"                               # sign
 # pressed on (except from the home page), and shows the person's name in its place once they are signed in.
 SIGN_IN = "https://writer.isrd.com/signin/?next=https%3A%2F%2Fstudios.isrd.com%2F"
 NAME = "Interactive Simulation Research and Development"
-HEADLINE = "Simulations for high-engagement learning"
-TAGLINE = "Simulations for high-engagement learning."
+HEADLINE = "Simulations for High Engagement Learning and Development"
+TAGLINE = "Simulations for high engagement learning and development."
 COPYRIGHT = "© 2026 Kurt Rowley, PhD, ISRD. All rights reserved."
 HERO = ["ISRD is a simulation R&D group. We produce tools to build titles you can explore and learn from. This includes three types "
         "of simulations: simple one-page simulations, 3D visualization simulations, and first-person immersive learning adventure simulations.",
-        "Our work is grounded in systems science research, including the study of patterns that turn up everywhere in both nature and our "
-        "constructed environment. We use an innovative just-in-time rendering process that lets users rapidly construct endless simulation "
-        "levels, everything from exploring a reef to interacting with simulated civilizations across time and space."]
+        "Our work is grounded in systems science and cognitive neuroscience research. Systems science reveals the patterns that turn up "
+        "everywhere, in nature and in the world we build. Cognitive science shows us how to give learners the right support at the right "
+        "time, and how to develop real human performance.",
+        "Simulators have long been known as good trainers, but only when they are designed well, and design is where we excel. "
+        "Our simulations can cover almost any topic: exploring a reef, mastering complex workplace skills, personal development, or "
+        "simulated civilizations across time and space. They can be gamified when that suits the training or educational need.",
+        "They run on our own 3D graphics simulation engine, built on WebGPU and WebGL, which works in most browsers on most platforms. "
+        "Its just-in-time rendering lets authors build new simulation levels quickly."]
 MERMAID = "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">')
@@ -128,7 +133,7 @@ LOGO = ('<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><cir
         '<ellipse cx="17" cy="17" rx="15" ry="6" fill="none" stroke="#6CC4D9" stroke-width="1.6" transform="rotate(-20 17 17)"/></svg>')
 
 NAV = [("Simulation Titles", "/titles/", "titles"), ("3D Studio", "/studio/", "studio"),
-       ("Articles", "/articles/", "articles"), ("Background", "/background/", "background"), ("Participate", "/participate/", "participate")]
+       ("Articles", "/articles/", "articles"), ("Participate", "/participate/", "participate")]
 
 
 # ---- shared page frame -------------------------------------------------------------------------------
@@ -160,7 +165,7 @@ def page(path, title, body, desc="", mermaid=False, section="", full_title="", h
 </main>
 <footer><div class="wrap cols">
   <div><b class="fname">ISRD</b><span>{e(NAME)}</span><span>{e(TAGLINE)}</span></div>
-  <div><b>ISRD</b><a href="/about/">About</a><a href="/participate/#contact">Contact</a><a href="/simulations/">Simple simulations</a></div>
+  <div><b>ISRD</b><a href="/about/">About</a><a href="/articles/#background">Background</a><a href="/participate/#contact">Contact</a><a href="/simulations/">Simple simulations</a></div>
   <div><b>More from ISRD</b><a href="{WRITER_URL}">Writing Studio</a><a href="{LIBRARY_URL}">Library</a><a href="{SANDBOX_URL}">Sandboxes</a><a href="{STUDIOS_URL}">All studios</a></div>
 </div><div class="copy">{e(COPYRIGHT)}</div></footer>
 {f'<script src="{MERMAID}"></script><script>mermaid.initialize({{startOnLoad:true,theme:"default"}});</script>' if mermaid else ""}
@@ -206,7 +211,8 @@ def btn(label, href_, primary=True):
 
 
 # ---- markdown ---------------------------------------------------------------------------------------
-BG_CRUMB = ("Background", "/background/")
+BG_CRUMB = ("Articles", "/articles/")
+BG_SECTION = "/articles/#background"       # the Background section of the Articles page
 
 
 def href(h):
@@ -251,14 +257,14 @@ def byline(top, rec):
 
 
 def bg_page(slug, title, body, desc, mermaid=False):
-    page(f"/background/{slug}/", title, body, desc, mermaid, "background")
+    page(f"/background/{slug}/", title, body, desc, mermaid, "articles")
 
 
 # ---- Background: every kind of systems-science writing becomes one page under /background/ -----------
 def build_articles():
     for a in ARTICLES:
         body, m = render(f"articles/{a['file']}", subtitle=a.get("subtitle", ""))
-        top = byline(head("Background · Article", a["title"], a.get("subtitle", ""), crumbs(BG_CRUMB)), a)
+        top = byline(head("Background · Article", a["title"], a.get("subtitle", ""), crumbs(BG_CRUMB, ("Background", BG_SECTION))), a)
         bg_page(a["slug"], a["title"], top + prose(body), a["description"], m)
         item(a["slug"], a["title"], "Article", a["description"], a.get("date"), a.get("tag", ""))
 
@@ -267,12 +273,12 @@ def build_reports():
     for r in REPORTS:
         body, m = render(f"research/{r['file']}")
         prog = PROGRAM_TITLE.get(r.get("program"), "")
-        top = byline(head("Background · Research report" + (f" · {prog}" if prog else ""), r["title"], r.get("description", ""), crumbs(BG_CRUMB)), r)
+        top = byline(head("Background · Research report" + (f" · {prog}" if prog else ""), r["title"], r.get("description", ""), crumbs(BG_CRUMB, ("Background", BG_SECTION))), r)
         bg_page(r["slug"], r["title"], top + prose(body), r.get("description", ""), m)
         item(r["slug"], r["title"], "Research report", r.get("description", ""), r.get("date"), prog)
     body, m = render("research/methodology-and-publications.md")
     title, desc = "Research methodology and publications", "Design-based research, and the studies and papers behind it."
-    bg_page("methodology-and-publications", title, head("Background · Research summary", title, desc, crumbs(BG_CRUMB)) + prose(body), desc, m)
+    bg_page("methodology-and-publications", title, head("Background · Research summary", title, desc, crumbs(BG_CRUMB, ("Background", BG_SECTION))) + prose(body), desc, m)
     item("methodology-and-publications", title, "Research summary", desc)
 
 
@@ -285,7 +291,7 @@ def build_programs():
             rel = f'<li><a href="/background/{p["report_slug"]}/">Read the report</a></li>'
         product = f'<p><a class="btn primary" href="{WRITER_URL}">{e(p.get("product_label") or "Visit ISRD Writing Studio →")}</a></p>' if p.get("product_url") else ""
         related = "".join(f'<li><a href="{href(r["href"])}">{e(r["label"])}</a></li>' for r in p.get("related", []))
-        body = (head("Background · Research program", p["title"], p["subtitle"], crumbs(BG_CRUMB)) +
+        body = (head("Background · Research program", p["title"], p["subtitle"], crumbs(BG_CRUMB, ("Background", BG_SECTION))) +
                 f'<section><div class="wrap two"><div class="prose"><p>{e(p["description"])}</p>'
                 f'{f"<h2>Research questions</h2><ol>{qs}</ol>" if qs else ""}'
                 f'{f"<h2>How AI is used</h2><p>{e(p["ai_use"])}</p>" if p.get("ai_use") else ""}{product}</div>'
@@ -299,7 +305,7 @@ def build_programs():
 def build_readings():
     for r in sorted(READINGS, key=lambda r: (r["seriesLabel"] != "Systems Science 101", r["seriesLabel"], r["order"])):      # the beginner's series first
         body, m = render(f"courses/{r['file']}")
-        top = byline(head(f"Background · Course reading · {r['seriesLabel']}", r["title"], r["description"], crumbs(BG_CRUMB)), r)
+        top = byline(head(f"Background · Course reading · {r['seriesLabel']}", r["title"], r["description"], crumbs(BG_CRUMB, ("Background", BG_SECTION))), r)
         bg_page(r["slug"], r["title"], top + prose(body), r["description"], m)
         item(r["slug"], r["title"], "Course reading", r["description"], r.get("date"), r["seriesLabel"])
 
@@ -315,7 +321,7 @@ def build_media():
                     f'<div class="prose"><h3>{e(it["title"])}</h3><p><em>{e(it["subtitle"])}</em></p><p>{e(it["analysis"]["overview"])}</p>{els}{link}<div>{tags(it.get("tags"))}</div></div>')
         out += "</div></section>"
         title, desc = "Systems science as visual art", "Images that make attractors and feedback visible, with an analysis of each."
-        bg_page(g["id"], title, head("Background · Visual essay", title, "", crumbs(BG_CRUMB)) + out, desc)
+        bg_page(g["id"], title, head("Background · Visual essay", title, "", crumbs(BG_CRUMB, ("Background", BG_SECTION))) + out, desc)
         item(g["id"], title, "Visual essay", desc)
 
 
@@ -335,6 +341,9 @@ def linked_rows(items):
     return "".join(f'<li><span class="meta">{e(x[3])}</span><a href="{x[2]}"><strong>{e(x[0])}</strong></a><span class="muted">{e(x[1])}</span></li>' for x in items if len(x) == 4)
 
 
+BG_HTML = ""      # the Background section, made by build_background and shown on the Articles page
+
+
 def build_background():
     shelves, used = [], set()
     for name, line, slugs, coming in SHELVES:
@@ -349,12 +358,15 @@ def build_background():
         shelves.append(("More reading", "", rest, []))
     sid = lambda n: re.sub(r"[^a-z0-9]+", "-", n.lower()).strip("-")
     jump = '<p class="jump">' + " · ".join(f'<a href="#{sid(n)}">{e(n)}</a>' for n, *_ in shelves) + "</p>"
-    body = "".join(f'<h2 id="{sid(n)}">{e(n)}</h2>{f"<p class=muted>{e(line)}</p>" if line else ""}'
+    body = "".join(f'<h3 class="shelf" id="{sid(n)}">{e(n)}</h3>{f"<p class=muted>{e(line)}</p>" if line else ""}'
                    + bg_rows(items).replace('<ul class="rows">', '<ul class="rows">' + linked_rows(coming), 1).replace("</ul>", coming_rows(coming) + "</ul>") for n, line, items, coming in shelves)
-    page("/background/", "Background", head("Background: Systems Science", "The science behind the simulations",
-         "Every ISRD simulation rests on systems science: feedback loops, tipping points, networks and the patterns that repeat from cells to civilizations. All free to read.")
-         + f'<section class="groups"><div class="wrap">{jump}{body}</div></section>',
-         "The systems science behind ISRD's simulations: articles, research reports and course readings.", section="background")
+    global BG_HTML
+    BG_HTML = (f'<section class="groups alt" id="background"><div class="wrap"><p class="eyebrow dark">Background</p><h2>The science behind the simulations</h2>'
+               f'<p class="lede muted">ISRD simulations rest on systems science and cognitive neuroscience: feedback loops, tipping points and networks, '
+               f'and how people learn and build skill. All free to read.</p>{jump}{body}</div></section>')
+    page("/background/", "Background", head("Articles", "Background", "The Background articles are now a section of the Articles page.") +
+         sec(f'<p>{btn("Go to Background", BG_SECTION)}</p>'), "ISRD Background articles, now on the Articles page.",
+         head_extra=f'<script>location.replace("/articles/" + (location.hash || "#background"));</script>')
 
 
 def build_moved():
@@ -375,7 +387,7 @@ def build_studio_articles():
     body = (head("Articles", "From the studio",
                  "Design notes and progress from ISRD: how the titles are made, what a simulation teaches, and what we learn along the way.") +
             sec(sec_title("The first articles", "These are being written now.") + grid(cards) +
-                '<p class="after">Looking for the science behind it all? <a href="/background/"><strong>Background: Systems Science</strong></a></p>'))
+                f'<p class="after">Looking for the science behind it all? See <a href="{BG_SECTION}"><strong>Background</strong></a> below.</p>') + BG_HTML)
     page("/articles/", "Articles", body, "Articles from ISRD, the simulation studio: design notes and progress.", section="articles")
 
 
@@ -400,16 +412,16 @@ def build_home():
             f'<div class="cta">{btn("See the titles", "/titles/")}{btn("Start here", "/participate/", False)}</div></div>'
             f'<div class="heroartbox">{HERO_ART}</div></div></div>')
     first = sec('<div class="feature"><p class="eyebrow dark">The first title</p><h2>ISRD Shuttlecraft Adventure</h2>'
-                '<p class="muted">An exploration and flight simulator · In development</p>'
+                '<p class="muted">An exploration and flight simulator · Free to play, opening soon</p>'
                 '<p>Fly a shuttle out to a lot of fun destinations: other worlds, their peoples, and civilizations that lasted. Find out how they did it.</p>'
-                f'<div class="cta">{btn("See the Shuttlecraft Adventure", "/titles/", False)}</div></div>')
+                f'<div class="cta">{btn("See the Shuttlecraft Adventure", SHUTTLE, False)}</div></div>')
     made = sec(sec_title("Made in the 3D Studio") + grid([
         card("Tool · in progress", "ISRD 3D Studio", "Where our games, levels and journeys are designed: worlds, creatures, ships and objects in one shared library. Opening first to people who want to build with it.", ("About the 3D Studio", "/studio/")),
         card("Coming titles", "Learn, write, wonder", "A writing title where you learn the craft by writing a novel, then play it as a story. Science-learning titles. And speculative worlds just for fun.", ("See what is coming", "/titles/")),
         card("3D Studio products", "Three products, three engines", "Simple one-page simulations, 3D visualization simulations and first-person adventures, each on its own engine. All run in a web browser.", ("See the three products", "/studio/#products")),
     ]), "alt")
     news = sec(sec_title("From the studio") + grid([card(f"Article · Coming soon", t, d) for _, t, d in STUDIO_ARTICLES[:3]]) +
-               '<p class="after"><a href="/articles/"><strong>All articles</strong></a> · <a href="/background/"><strong>Background: Systems Science</strong></a></p>')
+               '<p class="after"><a href="/articles/"><strong>All articles</strong></a> · <a href="/articles/#background"><strong>Background articles</strong></a></p>')
     about = sec('<div class="band"><div><h2>About ISRD</h2><p>An independent studio founded by a retired software engineer, educational computing researcher and instructional designer.</p></div>'
                 f'{btn("More about ISRD", "/about/", False)}</div>', "alt")
     page("/", NAME, hero + first + made + news + about, f"ISRD: {NAME}. {HEADLINE}. Titles, the 3D Studio and three simulation engines.",
@@ -417,6 +429,9 @@ def build_home():
 
 
 # ---- titles, studio, technology ------------------------------------------------------------------------
+SHUTTLE = "/titles/shuttlecraft/"      # the first title's own page
+
+
 def build_titles():
     body = head("Titles", "Step into a simulation, and learn as you go",
                 "Each ISRD title is a simulation you step into. What happens follows from what you do, and what you learn stays with you, not with a character.")
@@ -426,8 +441,8 @@ def build_titles():
                 '<ul class="points"><li><strong>Every journey is new.</strong> Worlds and people are made as you meet them.</li>'
                 '<li><strong>Real science.</strong> Orbits, energy, climate and life, and how a civilization lasts.</li>'
                 '<li><strong>Fly it your way.</strong> One screen or four; keyboard, game controller or joystick; type to the elders or talk out loud.</li></ul>'
-                '<p class="muted small">Runs in a browser with WebGPU on a computer with a graphics card. Access is by request for now, with your own AI key. A demo flight video is coming soon.</p>'
-                f'<div class="cta">{btn("Request access", "/participate/?about=studio&note=I%20would%20like%20access%20to%20the%20Shuttlecraft%20Adventure.#contact")}{btn("Sign in", SIGN_IN, False)}</div>'
+                '<p class="muted small">Free for anyone to play, opening soon. Runs in a browser with WebGPU on a computer with a graphics card.</p>'
+                f'<div class="cta">{btn("About the Shuttlecraft Adventure", SHUTTLE)}</div>'
                 f'</div><div class="artpanel">{HERO_ART}</div></div>')
     body += sec(sec_title("Coming titles", "More titles join the shelf as each one is ready.") + grid([
         card("Writing", "A writing title", "Learn the writing process the way experts work, by writing a novel inside a simulation. Then turn your novel into a story you and others can play."),
@@ -435,6 +450,49 @@ def build_titles():
         card("Speculative", "Just for fun", "“What if” worlds to explore, for the joy of it."),
     ]), "alt")
     page("/titles/", "Titles", body, "ISRD titles: the ISRD Shuttlecraft Adventure, and the titles coming next.", section="titles")
+
+
+def build_shuttlecraft():
+    """The first title's own page. A stub until the game is online: open play for anyone, on a limited number of servers, with a
+    waiting line. The waiting-line panel is a preview with example numbers, never live ones, until the game server reports them."""
+    body = head("Simulation title · Free to play · Opening soon", "ISRD Shuttlecraft Adventure",
+                "An exploration and flight simulator. Fly a shuttle on loan from a very old people to a lot of fun destinations: ringed worlds, "
+                "deep space, and the homes of other peoples. Find out how the civilizations that lasted did it.",
+                crumbs(("Simulation Titles", "/titles/")))
+    body += sec('<div class="split"><div class="feature"><h2>What you will do</h2>'
+                '<ul class="points"><li><strong>Every journey is new.</strong> Worlds and people are made as you meet them.</li>'
+                '<li><strong>Real science.</strong> Orbits, energy, climate and life, and how a civilization lasts.</li>'
+                '<li><strong>Talk to the elders.</strong> The ship\'s guides answer your questions as you fly. Type, or talk out loud.</li>'
+                '<li><strong>Fly it your way.</strong> One screen or four; keyboard, game controller or joystick.</li></ul>'
+                '<p class="muted small">A demo flight video is coming soon.</p></div>'
+                f'<div class="artpanel">{HERO_ART}</div></div>')
+    queue = ('<div class="queue" aria-label="Preview of the waiting line, with example numbers">'
+             '<p class="meta">Preview · example numbers</p><h3>All shuttles are flying right now</h3>'
+             '<p class="big"><strong>3</strong> people ahead of you</p>'
+             '<div class="bar"><span style="width:70%"></span></div>'
+             '<p class="muted small">A seat opens when a flight ends. Keep this page open, and your flight starts when your turn comes.</p>'
+             '<button class="btn primary" type="button" disabled>Waiting for a seat…</button></div>')
+    body += sec('<div class="split top"><div class="stack"><h2>Free for anyone to play</h2>'
+                '<p>The Shuttlecraft Adventure is open to everyone, with no account and nothing to pay. It is opening soon.</p>'
+                '<p>It runs on a limited number of ISRD servers, so only a set number of flights can run at once. When every shuttle is in use, '
+                'you join a short waiting line. You see how many people are ahead of you, and your flight starts as soon as a seat opens.</p>'
+                '<h3>What you need</h3><ul class="points"><li>A computer with a graphics card.</li>'
+                '<li>A browser with WebGPU, such as a current Chrome or Edge.</li></ul>'
+                f'<div class="cta">{btn("Tell me when it opens", "/participate/?about=other&note=Please%20tell%20me%20when%20the%20Shuttlecraft%20Adventure%20opens.#contact")}</div></div>'
+                f'<div><p class="small muted">What the waiting line will look like:</p>{queue}</div></div>', "alt")
+    page(SHUTTLE, "ISRD Shuttlecraft Adventure", body,
+         "ISRD Shuttlecraft Adventure: an exploration and flight simulator, free for anyone to play, opening soon.", section="titles")
+
+
+STUDIO_MOCKUP = ('<figure class="mock"><div class="mockscreen" aria-hidden="true">'
+    '<div class="mockbar"><span class="dots"><i></i><i></i><i></i></span><b>ISRD 3D Studio</b><span class="muted">Worlds · New model</span></div>'
+    '<div class="mockbody"><div class="mockside"><p class="meta">Describe it</p><div class="mockinput">A ringed ice world with two small moons</div>'
+    '<p class="meta">Change it</p><div class="mockinput">Make the rings brighter and thinner</div><div class="mockbtn">Make four versions</div></div>'
+    '<div class="mockgrid"><div class="tile picked"><svg viewBox="0 0 120 90" aria-hidden="true"><defs><radialGradient id="mockplanet0" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#9fd3e6"/><stop offset="1" stop-color="#101a2c"/></radialGradient></defs><ellipse cx="60" cy="45" rx="50" ry="11" fill="none" stroke="#F2A541" stroke-width="2" transform="rotate(-12 60 45)"/><circle cx="60" cy="45" r="26" fill="url(#mockplanet0)"/><path d="M10 45 a50 11 0 0 0 100 0" fill="none" stroke="#F2A541" stroke-width="2" transform="rotate(-12 60 45)"/><circle cx="100" cy="18" r="3.5" fill="#C9D3E3"/><circle cx="22" cy="74" r="3.5" fill="#C9D3E3"/></svg><span>Version 1</span></div><div class="tile"><svg viewBox="0 0 120 90" aria-hidden="true"><defs><radialGradient id="mockplanet1" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#cfe6f0"/><stop offset="1" stop-color="#101a2c"/></radialGradient></defs><ellipse cx="60" cy="45" rx="50" ry="11" fill="none" stroke="#6CC4D9" stroke-width="2" transform="rotate(-12 60 45)"/><circle cx="60" cy="45" r="26" fill="url(#mockplanet1)"/><path d="M10 45 a50 11 0 0 0 100 0" fill="none" stroke="#6CC4D9" stroke-width="2" transform="rotate(-12 60 45)"/><circle cx="98" cy="20" r="3.5" fill="#C9D3E3"/></svg><span>Version 2</span></div><div class="tile"><svg viewBox="0 0 120 90" aria-hidden="true"><defs><radialGradient id="mockplanet2" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#7fb2d6"/><stop offset="1" stop-color="#101a2c"/></radialGradient></defs><ellipse cx="60" cy="45" rx="50" ry="11" fill="none" stroke="#F2A541" stroke-width="2" transform="rotate(-12 60 45)"/><circle cx="60" cy="45" r="26" fill="url(#mockplanet2)"/><path d="M10 45 a50 11 0 0 0 100 0" fill="none" stroke="#F2A541" stroke-width="2" transform="rotate(-12 60 45)"/></svg><span>Version 3</span></div><div class="tile"><svg viewBox="0 0 120 90" aria-hidden="true"><defs><radialGradient id="mockplanet3" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#b8d8e8"/><stop offset="1" stop-color="#101a2c"/></radialGradient></defs><circle cx="60" cy="45" r="26" fill="url(#mockplanet3)"/><circle cx="102" cy="22" r="3.5" fill="#C9D3E3"/><circle cx="18" cy="70" r="3.5" fill="#C9D3E3"/></svg><span>Version 4</span></div></div>'
+    '<div class="mockside"><p class="meta">Settings</p>'
+    + "".join(f'<div class="mockslider"><span>{n}</span><i style="--v:{v}%"></i></div>' for n, v in (("Rings", 70), ("Ice cover", 85), ("Clouds", 30), ("Moons", 40))) +
+    '<div class="mockbtn amber">Approve to the library</div></div></div></div>'
+    '<figcaption>A mock-up of the 3D Studio screen. The studio is under development and should be available soon.</figcaption></figure>')
 
 
 def build_studio():
@@ -459,26 +517,29 @@ def build_studio():
              ("4", "Approve", "It goes into the shared library, ready for the level editors.")]
     body = head("ISRD 3D Studio", "Where the titles are made",
                 "The 3D Studio has three separate products, one for each type of ISRD simulation, and each runs on its own engine. All run in a web browser, so there is nothing to install.")
-    body += f'<section id="products"><div class="wrap">{sec_title("Three products")}<div class="grid wide">{cards}</div></div></section>'
+    body += sec(sec_title("Our own 3D simulation engine",
+                          "ISRD's proprietary 3D graphics simulation engine is built on WebGPU and WebGL, so it runs in most browsers on most platforms.") +
+                STUDIO_MOCKUP)
+    body += f'<section id="products" class="alt"><div class="wrap">{sec_title("Three products")}<div class="grid wide">{cards}</div></div></section>'
     body += sec(sec_title("How the 3D products work", "Describe what you want, choose from four live versions, change it in plain words, and approve it.") + '<div class="grid steps">' + "".join(
-        f'<div class="card"><span class="num">{n}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for n, a, b in steps) + "</div>", "alt")
+        f'<div class="card"><span class="num">{n}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for n, a, b in steps) + "</div>")
     body += sec(sec_title("What they make") + grid([
         card("Worlds", "Planets and places", "Planets with their star and rings, landscapes and towns."),
         card("Beings", "People and creatures", "Humans, other peoples and creatures, grown from their own settings."),
         card("Objects", "Ships and things", "Ships, station parts, tools, probes and buildings."),
         card("Levels", "Games and journeys", "Level editors assemble it all into games, levels and journeys."),
-    ]))
+    ]), "alt")
     body += sec(sec_title("Just-in-time graphics", "Our approach generates 3D models in real time, in both the authoring and the rendering, using the latest graphics cards and AI.") +
                 '<div class="panel"><p>Because levels are generated rather than modelled by hand, authors can build new journeys rapidly, from a reef to a civilization across time and space.</p>'
-                '<p class="muted">A white paper or preprint describing the method is planned.</p></div>', "alt")
+                '<p class="muted">A white paper or preprint describing the method is planned.</p></div>')
     body += sec('<div class="grid wide">'
                 '<div class="panel"><h2>What you need</h2><ul class="points"><li>A browser with WebGPU or WebGL 2.</li>'
                 '<li>For WebGPU, at least 2 GB of video memory, or of shared memory on computers where graphics and main memory are one.</li>'
                 '<li>First-person adventures use WebGPU.</li></ul></div>'
-                '<div class="panel"><h2>AI, on your own key</h2><p>The AI in ISRD\'s tools runs on your own account with an AI provider. ISRD adds nothing to the price. An ISRD plan is on the way.</p></div></div>')
+                '<div class="panel"><h2>AI, on your own key</h2><p>The AI in ISRD\'s tools runs on your own account with an AI provider. ISRD adds nothing to the price. An ISRD plan is on the way.</p></div></div>', "alt")
     models = "".join(f'<a class="pill" href="/simulations/{s["id"]}/">{e(s["title"])}</a>' for s in SIMS)
     body += sec(sec_title("Try the simple simulations", f"{len(SIMS)} simple simulations run free in your browser, with no account. Soon you will be able to build your own.") +
-                f'<div class="pills">{models}</div><p class="after"><a href="/simulations/"><strong>All simple simulations</strong></a></p>', "alt")
+                f'<div class="pills">{models}</div><p class="after"><a href="/simulations/"><strong>All simple simulations</strong></a></p>')
     body += sec('<div class="band dark"><div><p class="eyebrow">In progress</p><h2>Opening first to builders</h2>'
                 '<p>Educators, researchers and designers who want to build with the studio are welcome to get in touch. AI runs on your own key.</p></div>'
                 f'{btn("Contact ISRD", "/participate/?about=studio#contact")}</div>')
@@ -557,8 +618,8 @@ def build_participate():
     body = head("Participate", "Get in touch",
                 "ISRD is a small studio, and today the way in is to get in touch. Tell us what you would like to make, learn or test, and we will reply by email. More ways to take part are on the way.")
     body += sec('<div class="split top"><div class="stack"><h2>Start here</h2>'
-                '<div class="card"><h3>Want to fly the Shuttlecraft Adventure?</h3><p>Ask for access with the form. It runs on your own AI key, and places are limited while we test. '
-                f'Already have access? <a href="{SIGN_IN}">Sign in</a>.</p></div>'
+                '<div class="card"><h3>Want to fly the Shuttlecraft Adventure?</h3><p>It will be free for anyone to play, and it opens soon. '
+                f'<a href="{SHUTTLE}">See what to expect</a>.</p></div>'
                 '<div class="card"><h3>Curious?</h3><p>Read about the <a href="/titles/">Shuttlecraft Adventure</a>, then try one of the <a href="/simulations/">simple simulations</a>.</p></div>'
                 '<div class="card"><h3>Educator, researcher or designer?</h3><p>Read about the <a href="/studio/">3D Studio</a> and its <a href="/studio/#products">three products</a>, then write to us about what you would like to build.</p></div>'
                 f'</div>{contact_form()}</div>')
@@ -581,10 +642,10 @@ def build_about():
                    ("Keep people in charge.", "The AI proposes; the person decides.")]
     body = head("About", "About ISRD", f"ISRD ({NAME}) is an independent studio that makes simulations for learning how whole systems work, and the tools to build them.")
     body += sec('<div class="split top"><div class="prose">'
-                '<p>It was founded by Kurt Rowley, PhD, a retired software engineer, educational computing researcher and instructional designer, and it draws on decades of work in learning with technology and in systems science.</p>'
+                '<p>It was founded by Kurt Rowley, PhD, a retired software engineer, educational computing researcher and instructional designer, and it draws on decades of work in learning with technology, systems science and cognitive science.</p>'
                 '<p><strong>What makes it different:</strong> ISRD focuses on engaging, and sometimes gamified, interactive simulations. In most simulation games, the character gains the skill. Here, the player does.</p>'
                 '<p>ISRD is Kurt Rowley\'s own research practice, a new and separate business. Its initials come from Instructional Systems Research and Development, an earlier company Kurt was part of, and the work follows on from his research there. '
-                'The systems science behind it is on the <a href="/background/">Background</a> page.</p>'
+                'The science behind it is in the <a href="/articles/#background">Background</a> articles.</p>'
                 '</div>'
                 '<div class="stack"><h2>Four commitments</h2>' + "".join(
                     f'<div class="card row"><span class="num">{i}</span><p><strong>{e(h)}</strong> {e(d)}</p></div>' for i, (h, d) in enumerate(commitments, 1)) +
@@ -678,7 +739,7 @@ def build_sim_pages():
 
 def build_404():
     body = (head("Not found", "That page has moved or does not exist", "Try one of these.") +
-            sec(f'<div class="cta">{btn("Home", "/")}{btn("Titles", "/titles/", False)}{btn("Background", "/background/", False)}</div>'))
+            sec(f'<div class="cta">{btn("Home", "/")}{btn("Titles", "/titles/", False)}{btn("Articles", "/articles/", False)}</div>'))
     page("/__404__/", "Page not found", body, "Page not found", head_extra=REDIRECT)
     out = ROOT / "__404__" / "index.html"
     (ROOT / "404.html").write_text(out.read_text(encoding="utf-8"), encoding="utf-8")
@@ -731,7 +792,7 @@ if __name__ == "__main__":
     for d in ("articles", "background"):
         shutil.rmtree(ROOT / d, ignore_errors=True)      # so a removed item does not leave its page behind
     for fn in (build_articles, build_reports, build_programs, build_readings, build_media, build_background, build_moved,
-               build_studio_articles, build_home, build_titles, build_studio, build_technology, build_participate, build_about,
+               build_studio_articles, build_home, build_titles, build_shuttlecraft, build_studio, build_technology, build_participate, build_about,
                build_press, build_software, build_simulations, build_sim_pages, build_404, build_offline):
         fn()
     print(f"built {len(BG)} Background items, {len(SIMS)} simple simulations")

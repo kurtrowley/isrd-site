@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check this computer | ISRD</title>
+<meta name="description" content="Check whether ISRD&#x27;s simulations are likely to run on this computer.">
+<meta name="theme-color" content="#0D1422">
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="/style.css">
+<script src="/account.js" defer></script>
+<script src="/check.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="7" fill="#F2A541"/><ellipse cx="17" cy="17" rx="15" ry="6" fill="none" stroke="#6CC4D9" stroke-width="1.6" transform="rotate(-20 17 17)"/></svg><span class="brandtext"><b>ISRD</b><small>Interactive Simulation Research and Development</small></span></a>
+  <div class="navrow"><nav aria-label="Main"><a href="/titles/">Simulation Titles</a><a href="/studio/">3D Studio</a><a href="/articles/">Articles</a><a href="/participate/">Participate</a></nav><a class="signin" data-account href="https://writer.isrd.com/signin/?next=https%3A%2F%2Fstudios.isrd.com%2F">Sign in</a></div>
+</div></header>
+<main id="main">
+<div class="pagehead"><div class="wrap"><p class="eyebrow">Check this computer</p><h1>Will it run here?</h1><p class=lede>Press the button and this page asks your browser what it can draw with, then shows which ISRD simulations are likely to run on this computer.</p></div></div><section><div class="wrap"><div class="split top"><div class="panel"><h2>Run the check</h2><p>It takes a few seconds, and nothing is sent anywhere.</p><div class="cta"><button class="btn primary" id="check-run" type="button">Check this computer</button></div><div id="check-out" role="status" aria-live="polite"></div></div><div class="stack"><h2>Checking the video memory yourself</h2><p>Browsers don't report how much video memory a computer has. To see it yourself:</p><div class="card"><h3>Windows</h3><p>Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> to open Task Manager, choose <strong>Performance</strong>, then <strong>GPU</strong>. Look for <strong>Dedicated GPU memory</strong>. Built-in graphics borrow main memory, so a small figure there can still run the lighter settings.</p></div><div class="card"><h3>Mac</h3><p>Open the Apple menu and choose <strong>About This Mac</strong>. On a Mac with an Apple chip, the <strong>Memory</strong> figure is shared by the graphics, so 8 GB or more is plenty.</p></div><div class="card"><h3>Linux</h3><p>Paste this into a terminal (it needs the mesa-utils package):</p><pre><code>glxinfo -B | grep -i memory</code></pre><p>On an NVIDIA card, <code>nvidia-smi</code> shows the total memory too.</p></div></div></div></div></section>
+</main>
+<footer><div class="wrap cols">
+  <div><b class="fname">ISRD</b><span>Interactive Simulation Research and Development</span><span>Simulations for high engagement learning and development.</span></div>
+  <div><b>ISRD</b><a href="/about/">About</a><a href="/articles/#background">Background</a><a href="/participate/#contact">Contact</a><a href="/simulations/">Simple simulations</a></div>
+  <div><b>More from ISRD</b><a href="https://writer.isrd.com">Writing Studio</a><a href="https://library.isrd.com/">Library</a><a href="https://sandbox.isrd.com/">Sandboxes</a><a href="https://studios.isrd.com/">All studios</a></div>
+</div><div class="copy">© 2026 Kurt Rowley, PhD, ISRD. All rights reserved.</div></footer>
+
+</body>
+</html>

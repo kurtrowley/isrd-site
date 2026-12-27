@@ -244,3 +244,12 @@ figure.mock { margin: 0; }
 figure.mock figcaption { margin-top: 10px; color: var(--muted); font-size: .92rem; }
 .groups .eyebrow + h2 { margin-top: 0; }
 .queue .muted { color: var(--on-navy-muted); }
+
+/* Check this computer */
+.check-list { list-style: none; margin: 18px 0 12px; padding: 0; display: grid; gap: 12px; }
+.check-list li { display: flex; gap: 12px; align-items: flex-start; }
+.check-list li div { display: flex; flex-direction: column; }
+.check-list .mark { flex: 0 0 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #FFFFFF; }
+.check-yes .mark { background: #2E7D5B; } .check-maybe .mark { background: #B4761A; } .check-no .mark { background: #A23B2A; }
+kbd { font: .85em var(--sans); padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--surface); }
+.stack pre { background: var(--soft); padding: 10px 12px; border-radius: 8px; overflow-x: auto; margin: 0 0 8px; }

@@ -452,6 +452,9 @@ def build_titles():
     page("/titles/", "Titles", body, "ISRD titles: the ISRD Shuttlecraft Adventure, and the titles coming next.", section="titles")
 
 
+WEBGPU_NOTE = ("WebGPU lets first-person 3D software run right in a browser. The full high-fidelity picture is designed for the class of graphics cards used for video games, and we expect it to need at least 2 GB of video memory; tests on smaller machines come next. Lighter settings run on ordinary graphics too, such as a MacBook's built-in chip in Safari.")
+
+
 def build_shuttlecraft():
     """The first title's own page. A stub until the game is online: open play for anyone, on a limited number of servers, with a
     waiting line. The waiting-line panel is a preview with example numbers, never live ones, until the game server reports them."""
@@ -480,6 +483,7 @@ def build_shuttlecraft():
                 'We have run it on Windows, Mac and Linux, and other systems with the same browser support should work the same way.</li>'
                 '<li>For the full high-fidelity 3D picture: an RTX-compatible graphics card with at least 2 GB of video memory.</li>'
                 '<li>At lower resolution, any graphics card works. The Shuttlecraft fits its picture to the computer it is on.</li></ul>'
+                f'<p class="small muted">{e(WEBGPU_NOTE)}</p>'
                 f'<div class="cta">{btn("Tell me when it opens", "/participate/?about=other&note=Please%20tell%20me%20when%20the%20Shuttlecraft%20Adventure%20opens.#contact")}</div></div>'
                 f'<div><p class="small muted">What the waiting line will look like:</p>{queue}</div></div>', "alt")
     page(SHUTTLE, "ISRD Shuttlecraft Adventure", body,
@@ -508,7 +512,7 @@ def build_studio():
          "ISRD Simulation Engine", "WebGPU, with WebGL 2 for phones, tablets and ordinary laptops"),
         ("Product 3", "First-person adventures",
          "First-person, high-fidelity 3D. Worlds and creatures grow from a few settings through just-in-time rendering, rather than being stored as scenery. It powers the Shuttlecraft Adventure.",
-         "ISRD First-Person Simulation Engine", "WebGPU"),
+         "ISRD First-Person Simulation Engine", "WebGPU. " + WEBGPU_NOTE),
     ]
     cards = "".join(f'<div class="card"><span class="meta">{e(tag)}</span><h3>{e(name)}</h3><p>{e(text)}</p>'
                     f'<p class="small muted"><strong>Engine:</strong> {e(engine)}<br><strong>Runs on:</strong> {e(runs)}</p></div>'

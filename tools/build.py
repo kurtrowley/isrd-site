@@ -449,7 +449,7 @@ def build_titles():
                 '<ul class="points"><li><strong>Every journey is new.</strong> Worlds and people are made as you meet them.</li>'
                 '<li><strong>Real science.</strong> Orbits, energy, climate and life, and how a civilization lasts.</li>'
                 '<li><strong>Fly it your way.</strong> One screen or four; keyboard, game controller or joystick; type to the elders or talk out loud.</li></ul>'
-                '<p class="muted small">A free demo flight opens soon: orbit a planet and try to dock with a space station. The full adventure will come with a subscription. Runs in a modern browser with WebGPU, on Windows, Mac, Linux, Chromebooks and tablets.</p>'
+                '<p class="muted small">A free demo flight opens soon: orbit a planet and try to dock with a space station. The full adventure will come with a subscription. A level 3 simulation: it runs in a modern browser with WebGPU, on Windows, Mac, Linux and Chromebooks. Touch controls for phones and tablets are on the way.</p>'
                 f'<div class="cta">{btn("About the Shuttlecraft Adventure", SHUTTLE)}{btn("Check this computer", "/check/", False)}</div>'
                 f'</div><div class="artpanel">{HERO_ART}</div></div>')
     body += sec(sec_title("Coming titles", "More titles join the shelf as each one is ready.") + grid([
@@ -490,10 +490,11 @@ def build_shuttlecraft():
                 '<p>The demo flight is open to everyone, with no account and nothing to pay. It is opening soon.</p>'
                 '<p>It runs on a limited number of ISRD servers, so only a set number of flights can run at once. When every shuttle is in use, '
                 'you join a short waiting line. You see how many people are ahead of you, and your flight starts as soon as a seat opens.</p>'
-                '<h3>What you need</h3><ul class="points"><li>A modern browser with WebGPU, such as Chrome, Edge or Safari, on any system that runs one: Windows, Mac, Linux, Chromebooks and tablets. '
+                '<h3>What you need</h3><ul class="points"><li>A modern browser with WebGPU, such as Chrome, Edge or Safari, on any system that runs one: Windows, Mac, Linux and Chromebooks. '
                 'We have run it on Windows, Mac and Linux, and other systems with the same browser support should work the same way.</li>'
                 '<li>For the full high-fidelity 3D picture: an RTX-compatible graphics card with at least 2 GB of video memory.</li>'
-                '<li>At lower resolution, any graphics card works. The Shuttlecraft fits its picture to the computer it is on.</li></ul>'
+                '<li>At lower resolution, any graphics card works. The Shuttlecraft fits its picture to the computer it is on.</li>'
+                '<li>A keyboard, game controller or joystick. Touch controls for phones and tablets are on the way.</li></ul>'
                 f'<p class="small muted">{e(WEBGPU_NOTE)}</p>'
                 f'<div class="cta">{btn("Tell me when the demo opens", "/participate/?about=other&note=Please%20tell%20me%20when%20the%20Shuttlecraft%20demo%20opens.#contact")}{btn("Check this computer", "/check/", False)}</div></div>'
                 f'<div><p class="small muted">What the waiting line will look like:</p>{queue}</div></div>', "alt")
@@ -512,10 +513,26 @@ STUDIO_MOCKUP = ('<figure class="mock"><div class="mockscreen" aria-hidden="true
     '<figcaption>A mock-up of the 3D Studio screen. The studio is under development and should be available soon.</figcaption></figure>')
 
 
+LEVELS = [   # the three levels of ISRD simulation and what each needs; phone and tablet lines are predictions until tested
+    ("Level 1", "Simple one-page simulations", "Any modern browser.", "Expected to run well."),
+    ("Level 2", "3D visualization simulations", "A browser with WebGPU, or WebGL 2 for a lighter picture.", "Expected to run, with a lighter picture."),
+    ("Level 3", "First-person adventures, such as the Shuttlecraft", "A browser with WebGPU. The full high-fidelity picture needs an RTX-compatible graphics card with at least 2 GB of video memory; lighter settings run on any graphics card.",
+     "Touch controls are on the way. For now, flying needs a keyboard, game controller or joystick."),
+]
+
+
+def levels_html(title=True):
+    """The three levels as cards, for every page that lists requirements."""
+    cards = "".join(f'<div class="card"><span class="meta">{e(lv)}</span><h3>{e(name)}</h3>'
+                    f'<p><strong>Computers:</strong> {e(pc)}</p><p><strong>Phones and tablets:</strong> {e(mob)}</p></div>' for lv, name, pc, mob in LEVELS)
+    head_ = sec_title("Three levels of simulation", "ISRD simulations come in three levels. Each needs a little more from the computer than the one before. Phone and tablet results are predictions until we test them.") if title else ""
+    return head_ + f'<div class="grid">{cards}</div>'
+
+
 def build_check():
     """Check this computer: check.js asks the browser what it can draw with, and lists which simulations are likely to run."""
     body = head("Check this computer", "Will it run here?",
-                "Press the button and this page asks your browser what it can draw with, then shows which ISRD simulations are likely to run on this computer.")
+                "Press the button and this page asks your browser what it can draw with, then predicts which of the three levels of ISRD simulation will run on this computer, phone or tablet.")
     body += sec('<div class="split top"><div class="panel"><h2>Run the check</h2><p>It takes a few seconds, and nothing is sent anywhere.</p>'
                 '<div class="cta"><button class="btn primary" id="check-run" type="button">Check this computer</button></div>'
                 '<div id="check-out" role="status" aria-live="polite"></div></div>'
@@ -527,6 +544,7 @@ def build_check():
                 'so 8 GB or more is plenty.</p></div>'
                 '<div class="card"><h3>Linux</h3><p>Paste this into a terminal (it needs the mesa-utils package):</p><pre><code>glxinfo -B | grep -i memory</code></pre>'
                 '<p>On an NVIDIA card, <code>nvidia-smi</code> shows the total memory too.</p></div></div></div>')
+    body += sec(levels_html(), "alt")
     page("/check/", "Check this computer", body, "Check whether ISRD's simulations are likely to run on this computer.", head_extra='<script src="/check.js" defer></script>')
 
 
@@ -535,10 +553,10 @@ def build_studio():
     products = [
         ("Product 1", "Simple one-page simulations",
          "Small models that open instantly in any browser, such as Feedback Loops and the Lorenz Attractor. A first version runs the simple simulations below, and a tool for building your own is on the way.",
-         "ISRD Simple Simulations Engine", "Any modern browser"),
+         "ISRD Simple Simulations Engine", "Any modern browser, on computers, phones and tablets"),
         ("Product 2", "3D visualization simulations",
          "Stocks and flows, many individuals, and changes that ripple through time, shown in 3D. A model can run forward for years in seconds, and an AI partner explains what happened.",
-         "ISRD Simulation Engine", "WebGPU, with WebGL 2 for phones, tablets and ordinary laptops"),
+         "ISRD Simulation Engine", "WebGPU, with WebGL 2 for a lighter picture on phones, tablets and ordinary laptops"),
         ("Product 3", "First-person adventures",
          "First-person, high-fidelity 3D. Worlds and creatures grow from a few settings through just-in-time rendering, rather than being stored as scenery. It powers the Shuttlecraft Adventure.",
          "ISRD First-Person Simulation Engine", "WebGPU. " + WEBGPU_NOTE),
@@ -568,13 +586,13 @@ def build_studio():
                 '<div class="panel"><p>Because levels are generated rather than modelled by hand, authors can build new journeys rapidly, from a reef to a civilization across time and space.</p>'
                 '<p class="muted">A white paper or preprint describing the method is planned.</p></div>')
     body += sec('<div class="grid wide">'
-                '<div class="panel"><h2>What you need</h2><ul class="points"><li>A browser with WebGPU or WebGL 2.</li>'
-                '<li>Any system that runs a modern browser such as Chrome, Edge or Safari: Windows, Mac, Linux, Chromebooks and tablets. '
+                '<div class="panel"><h2>What you need</h2><ul class="points">'
+                '<li>Any system that runs a modern browser such as Chrome, Edge or Safari: Windows, Mac, Linux, Chromebooks, tablets and phones. '
                 'We have run them on Windows, Mac and Linux, and other systems with the same browser support should work the same way.</li>'
-                '<li>For high-fidelity 3D: an RTX-compatible graphics card with at least 2 GB of video memory. At lower resolution, any graphics card works.</li>'
-                '<li>First-person adventures use WebGPU.</li></ul>'
+                '<li>What each level needs is listed under <a href="#levels">Three levels of simulation</a>.</li></ul>'
                 f'<p>{btn("Check this computer", "/check/", False)}</p></div>'
                 '<div class="panel"><h2>AI, on your own key</h2><p>The AI in ISRD\'s tools runs on your own account with an AI provider. ISRD adds nothing to the price. An ISRD plan is on the way.</p></div></div>', "alt")
+    body += f'<section id="levels"><div class="wrap">{levels_html()}</div></section>'
     models = "".join(f'<a class="pill" href="/simulations/{s["id"]}/">{e(s["title"])}</a>' for s in SIMS)
     body += sec(sec_title("Try the simple simulations", f"{len(SIMS)} simple simulations run free in your browser, with no account. Soon you will be able to build your own.") +
                 f'<div class="pills">{models}</div><p class="after"><a href="/simulations/"><strong>All simple simulations</strong></a></p>')

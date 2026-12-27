@@ -478,7 +478,7 @@ def build_shuttlecraft():
                 '<li><strong>Real science.</strong> Orbits, energy, climate and life, and how a civilization lasts.</li>'
                 '<li><strong>Talk to the elders.</strong> The ship\'s guides answer your questions as you fly. Type, or talk out loud.</li>'
                 '<li><strong>Fly it your way.</strong> One screen or four; keyboard, game controller or joystick.</li></ul>'
-                '<p class="muted small">The subscription opens after the demo. A video of the full adventure is coming.</p></div>'
+                '<p class="muted small">The subscription opens after the demo.</p></div>'
                 f'<div class="artpanel">{HERO_ART}</div></div>')
     queue = ('<div class="queue" aria-label="Preview of the waiting line, with example numbers">'
              '<p class="meta">Preview · example numbers</p><h3>All shuttles are flying right now</h3>'
@@ -663,7 +663,6 @@ def build_participate():
                 '<div class="card"><h3>A nonprofit, agency, think tank or company?</h3><p>If a 3D interactive simulation could help your audience, or fit into your training, tell us what you have in mind.</p></div>'
                 f'</div>{contact_form()}</div>')
     body += sec(sec_title("Coming soon") + grid([
-        card("Titles", "Shuttlecraft video", "A video of the full adventure, once it is tested."),
         card("Tool", "The studio opens", "The 3D Studio opens to its first builders."),
         card("News", "A newsletter", "Notes from the studio."),
     ]), "alt")

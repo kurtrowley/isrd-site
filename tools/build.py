@@ -441,7 +441,7 @@ def build_titles():
                 '<ul class="points"><li><strong>Every journey is new.</strong> Worlds and people are made as you meet them.</li>'
                 '<li><strong>Real science.</strong> Orbits, energy, climate and life, and how a civilization lasts.</li>'
                 '<li><strong>Fly it your way.</strong> One screen or four; keyboard, game controller or joystick; type to the elders or talk out loud.</li></ul>'
-                '<p class="muted small">Free for anyone to play, opening soon. Runs in a current Chrome, Edge or Safari, on Windows or a Mac.</p>'
+                '<p class="muted small">Free for anyone to play, opening soon. Runs in a modern browser with WebGPU, on Windows, Mac, Linux, Chromebooks and tablets.</p>'
                 f'<div class="cta">{btn("About the Shuttlecraft Adventure", SHUTTLE)}</div>'
                 f'</div><div class="artpanel">{HERO_ART}</div></div>')
     body += sec(sec_title("Coming titles", "More titles join the shelf as each one is ready.") + grid([
@@ -476,7 +476,8 @@ def build_shuttlecraft():
                 '<p>The Shuttlecraft Adventure is open to everyone, with no account and nothing to pay. It is opening soon.</p>'
                 '<p>It runs on a limited number of ISRD servers, so only a set number of flights can run at once. When every shuttle is in use, '
                 'you join a short waiting line. You see how many people are ahead of you, and your flight starts as soon as a seat opens.</p>'
-                '<h3>What you need</h3><ul class="points"><li>A current browser with WebGPU: Chrome, Edge or Safari (Safari runs it well on a Mac).</li>'
+                '<h3>What you need</h3><ul class="points"><li>A modern browser with WebGPU, such as Chrome, Edge or Safari, on any system that runs one: Windows, Mac, Linux, Chromebooks and tablets. '
+                'We have tried it on Windows and Mac, and other systems with the same browser support should work the same way.</li>'
                 '<li>For the full high-fidelity 3D picture: an RTX-compatible graphics card with at least 2 GB of video memory.</li>'
                 '<li>At lower resolution, any graphics card works. The Shuttlecraft fits its picture to the computer it is on.</li></ul>'
                 f'<div class="cta">{btn("Tell me when it opens", "/participate/?about=other&note=Please%20tell%20me%20when%20the%20Shuttlecraft%20Adventure%20opens.#contact")}</div></div>'
@@ -535,7 +536,8 @@ def build_studio():
                 '<p class="muted">A white paper or preprint describing the method is planned.</p></div>')
     body += sec('<div class="grid wide">'
                 '<div class="panel"><h2>What you need</h2><ul class="points"><li>A browser with WebGPU or WebGL 2.</li>'
-                '<li>Chrome, Edge and Safari all run the simulations, on Windows and on a Mac.</li>'
+                '<li>Any system that runs a modern browser such as Chrome, Edge or Safari: Windows, Mac, Linux, Chromebooks and tablets. '
+                'We have tried them on Windows and Mac, and other systems with the same browser support should work the same way.</li>'
                 '<li>For high-fidelity 3D: an RTX-compatible graphics card with at least 2 GB of video memory. At lower resolution, any graphics card works.</li>'
                 '<li>First-person adventures use WebGPU.</li></ul></div>'
                 '<div class="panel"><h2>AI, on your own key</h2><p>The AI in ISRD\'s tools runs on your own account with an AI provider. ISRD adds nothing to the price. An ISRD plan is on the way.</p></div></div>', "alt")

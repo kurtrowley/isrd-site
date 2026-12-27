@@ -132,7 +132,7 @@ HASH_REDIRECT = r"""<script>
 LOGO = ('<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="7" fill="#F2A541"/>'
         '<ellipse cx="17" cy="17" rx="15" ry="6" fill="none" stroke="#6CC4D9" stroke-width="1.6" transform="rotate(-20 17 17)"/></svg>')
 
-NAV = [("Simulation Titles", "/titles/", "titles"), ("3D Studio", "/studio/", "studio"),
+NAV = [("Simulations", "/titles/", "titles"), ("3D Studio", "/studio/", "studio"),
        ("Articles", "/articles/", "articles"), ("Participate", "/participate/", "participate")]
 
 
@@ -409,15 +409,15 @@ HERO_ART = '''<svg class="heroart" viewBox="0 0 420 340" role="img" aria-label="
 def build_home():
     hero = (f'<div class="hero"><div class="wrap split"><div class="herotext"><p class="eyebrow">Simulation R&amp;D</p><h1>{e(HEADLINE)}</h1>'
             + "".join(f"<p>{e(p)}</p>" for p in HERO) +
-            f'<div class="cta">{btn("See the titles", "/titles/")}{btn("Start here", "/participate/", False)}</div></div>'
+            f'<div class="cta">{btn("See the simulations", "/titles/")}{btn("Start here", "/participate/", False)}</div></div>'
             f'<div class="heroartbox">{HERO_ART}</div></div></div>')
-    first = sec('<div class="feature"><p class="eyebrow dark">The first title</p><h2>ISRD Shuttlecraft Adventure</h2>'
+    first = sec('<div class="feature"><p class="eyebrow dark">The first simulation title</p><h2>ISRD Shuttlecraft Adventure</h2>'
                 '<p class="muted">An exploration and flight simulator · Free demo opening soon</p>'
                 '<p>Fly a shuttle out to a lot of fun destinations: other worlds, their peoples, and civilizations that lasted. Find out how they did it.</p>'
                 f'<div class="cta">{btn("See the Shuttlecraft Adventure", SHUTTLE, False)}</div></div>')
     made = sec(sec_title("Made in the 3D Studio") + grid([
         card("Tool · in progress", "ISRD 3D Studio", "Where our games, levels and journeys are designed: worlds, creatures, ships and objects in one shared library. Opening first to people who want to build with it.", ("About the 3D Studio", "/studio/")),
-        card("Coming titles", "Learn, write, wonder", "A writing title where you learn the craft by writing a novel, then play it as a story. Science-learning titles. And speculative worlds just for fun.", ("See what is coming", "/titles/")),
+        card("Coming simulation titles", "Learn, write, wonder", "A writing title where you learn the craft by writing a novel, then play it as a story. Science-learning titles. And speculative worlds just for fun.", ("See what is coming", "/titles/")),
         card("3D Studio products", "Three products, three engines", "Simple one-page simulations, 3D visualization simulations and first-person adventures, each on its own engine. All run in a web browser.", ("See the three products", "/studio/#products")),
     ]), "alt")
     who = sec(sec_title("Who it's for", "We say learning and development, and we mean it widely: anyone who wants to reach, teach or help people.") + grid([
@@ -441,10 +441,10 @@ SHUTTLE = "/titles/shuttlecraft/"      # the first title's own page
 
 
 def build_titles():
-    body = head("Titles", "Step into a simulation, and learn as you go",
+    body = head("Simulations", "Step into a simulation, and learn as you go",
                 "Each ISRD title is a simulation you step into. What happens follows from what you do, and what you learn stays with you, not with a character.")
     body += sec('<div class="split"><div class="feature">'
-                '<p class="eyebrow dark">The first title · In development</p><h2>ISRD Shuttlecraft Adventure</h2>'
+                '<p class="eyebrow dark">The first simulation title · In development</p><h2>ISRD Shuttlecraft Adventure</h2>'
                 '<p>An exploration and flight simulator. Fly a shuttle on loan from a very old people to a lot of fun destinations: ringed worlds, deep space, and the homes of other peoples.</p>'
                 '<ul class="points"><li><strong>Every journey is new.</strong> Worlds and people are made as you meet them.</li>'
                 '<li><strong>Real science.</strong> Orbits, energy, climate and life, and how a civilization lasts.</li>'
@@ -452,12 +452,12 @@ def build_titles():
                 '<p class="muted small">A free demo flight opens soon: orbit a planet and try to dock with a space station. The full adventure will come with a subscription. A level 3 simulation: it runs in a modern browser with WebGPU, on Windows, Mac, Linux and Chromebooks. Touch controls for phones and tablets are under development.</p>'
                 f'<div class="cta">{btn("About the Shuttlecraft Adventure", SHUTTLE)}{btn("Check this computer", "/check/", False)}</div>'
                 f'</div><div class="artpanel">{HERO_ART}</div></div>')
-    body += sec(sec_title("Coming titles", "More titles join the shelf as each one is ready.") + grid([
+    body += sec(sec_title("Coming simulation titles", "More simulation titles join the shelf as each one is ready.") + grid([
         card("Writing", "A writing title", "Learn the writing process the way experts work, by writing a novel inside a simulation. Then turn your novel into a story you and others can play."),
         card("Science learning", "Science titles", "Orbits, energy, climate, life, and the systems that connect them."),
         card("Speculative", "Just for fun", "“What if” worlds to explore, for the joy of it."),
     ]), "alt")
-    page("/titles/", "Titles", body, "ISRD titles: the ISRD Shuttlecraft Adventure, and the titles coming next.", section="titles")
+    page("/titles/", "Simulations", body, "ISRD simulations: the ISRD Shuttlecraft Adventure, and the simulation titles coming next.", section="titles")
 
 
 WEBGPU_NOTE = ("WebGPU lets first-person 3D software run right in a browser. The full high-fidelity picture is designed for the class of graphics cards used for video games, and we expect it to need at least 2 GB of video memory; tests on smaller machines come next. Lighter settings run on ordinary graphics too, such as a MacBook's built-in chip in Safari.")
@@ -469,7 +469,7 @@ def build_shuttlecraft():
     body = head("Simulation title · Free demo opening soon", "ISRD Shuttlecraft Adventure",
                 "An exploration and flight simulator. Fly a shuttle on loan from a very old people to a lot of fun destinations: ringed worlds, "
                 "deep space, and the homes of other peoples. Find out how the civilizations that lasted did it.",
-                crumbs(("Simulation Titles", "/titles/")))
+                crumbs(("Simulations", "/titles/")))
     body += sec('<div class="split"><div class="feature"><h2>The free demo flight</h2>'
                 '<p>Take the shuttle up, fly around a planet, and see if you can dock with a space station.</p>'
                 '<h2>The full adventure</h2>'
@@ -795,7 +795,7 @@ def build_sim_pages():
 
 def build_404():
     body = (head("Not found", "That page has moved or does not exist", "Try one of these.") +
-            sec(f'<div class="cta">{btn("Home", "/")}{btn("Titles", "/titles/", False)}{btn("Articles", "/articles/", False)}</div>'))
+            sec(f'<div class="cta">{btn("Home", "/")}{btn("Simulations", "/titles/", False)}{btn("Articles", "/articles/", False)}</div>'))
     page("/__404__/", "Page not found", body, "Page not found", head_extra=REDIRECT)
     out = ROOT / "__404__" / "index.html"
     (ROOT / "404.html").write_text(out.read_text(encoding="utf-8"), encoding="utf-8")

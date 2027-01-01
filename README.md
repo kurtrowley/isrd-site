@@ -17,7 +17,8 @@ If the Actions tab shows a red X, the edit contained a mistake (the usual one is
 | Name, home page heading and text, copyright line | `NAME`, `HEADLINE`, `HERO` and `COPYRIGHT` near the top of `tools/build.py` |
 | Titles, 3D Studio, Technology, Participate and About pages | `build_titles`, `build_studio`, `build_technology`, `build_participate`, `build_about` in `tools/build.py` |
 | Background shelves (which article goes on which shelf, and what is coming) | `SHELVES` in `tools/build.py` |
-| The studio articles listed as coming | `STUDIO_ARTICLES` in `tools/build.py` |
+| The studio articles listed as coming | `LEAD_COMING` and `STUDIO_ARTICLES` in `tools/build.py` |
+| The lead article at the top of the Articles page | `LEAD_ARTICLE` in `tools/build.py`; the articles beside it: its `related` list in `content/data/articles.json` |
 | Contact page (menu and footer; notes go to the studio server's support inbox; /feedback/ forwards to it) | `build_contact`, `FEEDBACK_API` and `SUPPORT_EMAIL` in `tools/build.py`; a new top-level folder must also be added to the copy list in `.github/workflows/deploy.yml` |
 | Article text | `content/articles/*.md` (titles and summaries: `content/data/articles.json`) |
 | Research reports and summaries | `content/research/*.md` (list: `content/data/reports.json`; summaries: `content/data/programs.json`) |

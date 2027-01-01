@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Learning for a Complex World | ISRD</title>
+<meta name="description" content="Complex problems cannot be predicted, but their patterns can be learned. How ISRD simulations combine systems science, the science of the mind, story and AI.">
+<meta name="theme-color" content="#0D1422">
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="/style.css">
+<script src="/account.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="7" fill="#F2A541"/><ellipse cx="17" cy="17" rx="15" ry="6" fill="none" stroke="#6CC4D9" stroke-width="1.6" transform="rotate(-20 17 17)"/></svg><span class="brandtext"><b>ISRD</b><small>Interactive Simulation Research and Development</small></span></a>
+  <div class="navrow"><nav aria-label="Main"><a href="/titles/">Simulations</a><a href="/studio/">3D Studio</a><a href="/articles/" aria-current="page">Articles</a><a href="/participate/">Participate</a></nav><a class="signin" data-account href="https://writer.isrd.com/signin/?next=https%3A%2F%2Fstudios.isrd.com%2F">Sign in</a></div>
+</div></header>
+<main id="main">
+<div class="pagehead"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/articles/">Articles</a></nav><p class="eyebrow">Article · Simulation design</p><h1>Interactive Learning for a Complex World</h1><p class=lede>The science behind ISRD simulations</p><p class="byline">Kurt Rowley, PhD · 2026</p></div></div><div class="wrap"><article class="prose"><p>Imagine two towns. Each reports that ten percent of its workers have no job. The same training program is started in both. In the first town it works. In the second, almost nothing changes.</p>
+<p>Why the difference? In the first town, many people were out of work for a few weeks at a time. In the second, a smaller group had been out of work for years. The single figure could not show the difference, and the program did not account for the different situations.</p>
+<p>Many of the complex problems we face in the modern world are like the second town. There are many parts to these problems, and some elements are hidden. Also, there is interaction between the different parts of the problem, and often interaction with the larger environment. These interactions can be feeding and sustaining the situation. To complicate matters, any attempt to change how things work in a broken system can be strongly resisted. People in dysfunctional systems are already at their limits and cannot tolerate any changes.</p>
+<p>What kind of science prepares us to tackle a complex problem like this? That is the question I asked myself when working out the types of simulations ISRD would build. We have combined two sciences to answer the question and address the inherent complexity in problem situations that involve dysfunctional human activity systems. And it turns out this kind of simulation can be helpful in training people to work out patterns and understand the natural human behaviors that support systemic dysfunction. In order to build these kinds of simulations, we must understand both the mechanisms of systemic complexity and the challenges of natural human behavior under varying circumstances.</p>
+<h2 id="what-makes-a-problem-complex">What makes a problem complex?</h2>
+<p>Many problems are only complicated. Take a jet engine as an example. It has thousands of parts, but each part can be studied, tested and repaired by itself, and what we learn about the parts adds up to an understanding of the engine.</p>
+<p>A complex problem does not add up that way. The parts change one another. A city may improve its bus service and also support lower rents, and either program might work well alone. Together they can make a neighborhood so attractive that word gets around, rents rise and the original residents have to leave. Nobody plans that result, and studying each program separately would not have revealed it. But that’s how complex systems behave.</p>
+<p>Broken systems have another property that surprises people. They are often quite stable. The parts have adjusted to each other, and when something is pushed, the rest of the system pushes back. A manager orders overtime to catch up, tired employees make more mistakes, the mistakes create more work, and soon there is more overtime. Everyone in that office is working hard, and their hard work is part of what keeps the problem alive.</p>
+<h2 id="why-is-complexity-so-hard-to-simulate">Why is complexity so hard to simulate?</h2>
+<p>Most simulations are built from fixed rules, from chance, or from a combination of the two. Fixed rules are exactly what we need for engineering and testing a bridge. Chance is what we need for calculating probabilities of various catastrophes and setting insurance rates accordingly. To calculate the insurance odds, an actuary might run the same case ten thousand times on a computer and use the average of the results to set a fair rate.</p>
+<p>We use rules and chance in ISRD simulations also. But in my view they are not enough, because real situations escape prediction in more than one way:</p>
+<table>
+<thead>
+<tr>
+<th>What we face</th>
+<th>What it means</th>
+<th>For example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chaos</strong></td>
+<td>The rules are exact, but tiny differences grow until a forecast is useless</td>
+<td>The weather (Lorenz, 1963)</td>
+</tr>
+<tr>
+<td><strong>Chance</strong></td>
+<td>Some things simply vary from one time to the next</td>
+<td>Who catches a cold on the bus</td>
+</tr>
+<tr>
+<td><strong>Hidden conditions</strong></td>
+<td>Different situations look the same from the outside</td>
+<td>Our two towns</td>
+</tr>
+<tr>
+<td><strong>Human choice</strong></td>
+<td>People learn, react, and change their own rules</td>
+<td>A classroom, a market, a family</td>
+</tr>
+</tbody>
+</table>
+<p>I believe the third and fourth are the most neglected. At ISRD we call the third one <em>nondeterministic complexity</em>, meaning that several different explanations remain possible even after we have measured everything we can. When exact parts, chance, hidden conditions and human choice are all present together, we call it a <em>complex hybrid</em> system. A hospital is a good example, and so is almost any organization of people.</p>
+<p>ISRD did not invent the simulation of complexity. Researchers at the Santa Fe Institute and elsewhere have studied it for decades, including John Holland, who described systems of many parts that keep adapting to each other (Holland, 1992). We are building on that work, and adding the person to it.</p>
+<h2 id="looking-for-patterns">Looking for patterns</h2>
+<p>If we cannot predict the events, then what can we teach? This is where systems science makes its contribution. Events may never repeat, but patterns do.</p>
+<p>Consider a warehouse manager who orders stock and waits weeks for it to arrive, and a central bank that changes interest rates and waits months to see what happens to prices. These seem to have nothing in common. However, both are correcting toward a goal with a delay, and both will tend to overshoot if they are impatient. Systems scientists call this an <em>isomorphism</em>, meaning the same form, or pattern, appears in very different systems.</p>
+<p>ISRD keeps a catalog of these patterns, with 51 so far. They include feedback, delays, thresholds, limits to growth, the overuse of shared resources, and the growth of trust and cooperation. Each one has a small working model that can be tested. These patterns are the building blocks of our simulations. We combine them into a situation, and then let them interact.</p>
+<p>Isomorphism has limits, of course. Two situations can look alike on the surface and work quite differently underneath. Learning to tell the difference is part of the skill. I have written more about these repeating patterns in <a href="/background/pattern-is-the-message/">Pattern Is the Message</a>.</p>
+<h2 id="how-people-learn-patterns">How people learn patterns</h2>
+<p>The second science is the study of the mind, including cognitive science and neuroscience. In <a href="/background/how-simulations-alter-the-human-brain/">an earlier article</a> I described how much of our learning comes from the difference between what we expected and what actually happened.</p>
+<p>There is a remarkable isomorphism here. Computer scientists had developed a method for machines to learn from the gap between an expected reward and the real one. In 1997, researchers showed that certain dopamine cells in monkeys appear to signal the same kind of gap (Schultz, Dayan &amp; Montague, 1997). The nervous system and the learning machine share a pattern. This does not make them the same thing, and there is an active debate about how far the comparison should go (Bowers et al., 2023). But the pattern they share is a very useful one for designing simulations. It tells us to let a person make a prediction, act on it, and see the result.</p>
+<p>The study of expertise adds another piece. Anders Ericsson, whom I was fortunate to learn from during my graduate studies, showed the importance of practice with a clear goal, immediate feedback, and another try. Much of what an expert gains is the ability to recognize patterns quickly. But this only works where there are patterns to learn. Daniel Kahneman and Gary Klein, who had approached the question from opposite sides, agreed that intuition can be trusted when a situation has enough regularity and a person has had the opportunity to learn it (Kahneman &amp; Klein, 2009).</p>
+<p>This is how the two sciences fit together. Cognitive science tells us that people become skilled by practicing with something regular. Systems science tells us where to find the regularity in a complex world. So in our simulations we keep the pattern the same and change the situation around it. When people compare two different stories that share the same structure, they are more likely to see the general idea and use it on a new problem (Gick &amp; Holyoak, 1983).</p>
+<h2 id="story-the-first-simulation">Story, the first simulation</h2>
+<p>It is no accident that those experiments used stories. Long before there were computers, or even writing, people had a way to practice for situations they had never met. They told each other what happened to someone else.</p>
+<p>Human memory is complex, and it is more than a record of the past. Imagining the future depends on much of the same machinery in the brain as remembering, which has led some neuroscientists to suggest that a crucial purpose of memory is to imagine, simulate and predict what may come (Schacter, Addis &amp; Buckner, 2007). A story is well suited to this kind of memory. Someone has a need, makes a choice, and something follows from it. Even a list of unrelated words is remembered much better when people weave the words into a story (Bower &amp; Clark, 1969).</p>
+<p>The psychologists Raymond Mar and Keith Oatley have described fiction itself as a simulation of the social world, simplified so that we can learn from an experience we did not have to live through (Mar &amp; Oatley, 2008). I would go one step further and call story the first simulation. It may even have evolved along with human memory and cooperation, although that is difficult to prove. Among the Agta, a hunting and gathering people of the Philippines, the stories teach cooperation and equality, and the presence of good storytellers goes together with more cooperation. The researchers concluded that organizing cooperation may be one of the reasons storytelling evolved (Smith et al., 2017).</p>
+<p>I believe that human civilization is built, to a large extent, on this ability. A family, a company, or a nation needs strong beliefs that its members share, such as why we keep our word, or what we owe to a stranger. A rule can state a belief like that. A story helps people comprehend it, feel it, and make it their own.</p>
+<p>This power has to be handled with care. People who are absorbed in a story move toward the beliefs it carries, whether or not they are told that the story is true (Green &amp; Brock, 2000). A story can teach a poor idea as easily as a good one.</p>
+<p>Simulation adds something that story could not offer by itself, which is feedback and interactivity. A listener can only follow the choices of the hero. In a simulation you make the choice, the world answers, and you can go back and ask what would have happened if you had chosen differently. The story gives us a reason to care, the interaction gives us the prediction, the result, and another try. In systems language, this is feedback on our choices, and it allows us to reconsider and practice until our judgment improves. We are bringing the oldest way of learning together with one of the newest.</p>
+<h2 id="why-good-people-keep-broken-systems-going">Why good people keep broken systems going</h2>
+<p>It is hard to imagine how it feels to be told to change when you are already exhausted. Consider the staff of the office with too much overtime. Each of them is making a reasonable choice. The manager has a deadline. The employee needs the job. Nobody has a free hour to train the new person, although the new person could have relieved everyone in a month.</p>
+<p>None of this is a defect of character. People protect what little stability they have. They trust quick relief, because the relief is real and the damage comes later. They see their own part of the system clearly and the rest of it dimly. These are natural human behaviors, and any design that ignores them is likely to fail.</p>
+<p>That is the reason the person is inside our simulations, and not only watching from the outside. A learner sits in the manager’s chair, feels the deadline, and makes the reasonable choice. Then the learner sees where it leads. After that they might take the chair of the employee. I should mention that the engine for our larger simulations follows exact rules, so that results can be repeated and checked. The part that no rule describes is the person at the controls.</p>
+<h2 id="one-step-at-a-time">One step at a time</h2>
+<p>This could easily be overwhelming. Even well-educated adults have trouble with something as simple as a bathtub when the water flowing in and the water flowing out are both changing (Cronin, Gonzalez &amp; Sterman, 2009). Good instructional design matters here. Each pattern in our catalog lists the ones that should be understood first. We begin with something small, give more help at the beginning, and hand over the controls as skill grows.</p>
+<table>
+<thead>
+<tr>
+<th>What the sciences suggest</th>
+<th>What we design into a simulation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Patterns repeat, although events do not</td>
+<td>The same pattern in several different situations</td>
+</tr>
+<tr>
+<td>We learn from the gap between expected and actual</td>
+<td>A prediction first, and then the result</td>
+</tr>
+<tr>
+<td>We remember and absorb stories</td>
+<td>People who need something, and choices with consequences</td>
+</tr>
+<tr>
+<td>Part of every situation is hidden</td>
+<td>Something to investigate, and never the whole answer</td>
+</tr>
+<tr>
+<td>People react to change</td>
+<td>Characters with their own needs and limits</td>
+</tr>
+<tr>
+<td>Ideas build on earlier ideas</td>
+<td>Patterns introduced in order, with help that fades</td>
+</tr>
+<tr>
+<td>Skill needs safe practice</td>
+<td>Mistakes that cost nothing, and are worth examining</td>
+</tr>
+</tbody>
+</table>
+<h2 id="values-as-foresight">Values as foresight</h2>
+<p>There is one more reason for this work, and for me it may be the most important one.</p>
+<p>We usually think of values as rules we were given as children, such as tell the truth, share, keep your promises, and treat others fairly. But why do we find rules like these in so many different cultures? I believe that intuitive human values are a form of foresight. They are the ability to perceive the probable downstream effects of what we do, even when we could not explain how we know.</p>
+<p>These are not only philosophy lessons. They describe how systems of people behave. One lie may have no visible effect. But a pattern of lies teaches everyone to check everything, and soon each agreement takes longer, costs more, and is easier to break. No one can predict the day that a partnership will fail. The direction it is heading is not difficult to predict, if you understand systems science and something about the complexities of human behavior.</p>
+<p>There is research that points the same way. In computer tournaments, strategies based on returning cooperation for cooperation could take hold among selfish players, do well against many others, and last (Axelrod &amp; Hamilton, 1981). A review of studies of communities that share forests, fisheries and water found good support for a set of principles that includes fair rules, a voice for the people affected, and ways to settle conflicts (Cox, Arnold &amp; Villamayor-Tomás, 2010). And the psychologist Fiery Cushman has proposed that our moral sense draws on two kinds of learning also studied in computing. One gives an action its value from past experience, and the other works out consequences from a model of how the world works (Cushman, 2013). In my own words, the first is a value we feel, and the second is a value we can explain. A good simulation can connect them.</p>
+<p>Foresight is not enough by itself, of course. A swindler can also see downstream. What matters is whose lives are included when we look. The wider we draw that circle, and the farther ahead we look, the more our predictions begin to resemble what people have always called good values. Good values lead to better long-term outcomes. This will not be true in every case, or for every person who makes a sacrifice, but it is true as a pattern, and patterns are what we can learn.</p>
+<h2 id="simulations-for-the-fun-of-it">Simulations for the fun of it</h2>
+<p>We are using the same approach for pure entertainment. Our first simulation game, ISRD Shuttlecraft, is now in development. It is an adventure first of all, with a ship to fly, places to explore, and mysteries to solve. Nobody will be given a lecture or a test.</p>
+<p>It is also the first step toward a series of future experiences we are planning in which the player meets alien civilizations that have lasted a very long time. How did they manage it? What did they learn to value, and what did it cost them? Seeing ourselves through the eyes of someone from another world is an old idea in science fiction, and a good one. It lets us look at human behavior without blaming anyone in particular. We think of it as training in values, but the player should simply experience it as a good story with consequences.</p>
+<p>There is some reason to be hopeful about this plan. A review of 98 studies of video games found, among other things, that games built around helping others increased helpful behavior (Greitemeyer &amp; Mügge, 2014), although the effects of games on behavior are still debated.</p>
+<h2 id="the-use-of-ai-in-simulations">The use of AI in simulations</h2>
+<p>Artificial intelligence can be thought of as a simulation of one part of human thinking, the use of language. A large language model is built by analyzing a very large body of text, and learning to calculate how likely each next word is. People, and sometimes other AI systems, then score the results, and the scores are used to adjust the ‘weights’, or the strength of the connections in the network. This is similar to how biological networks are trained, but the physical mechanism is different, and the human brain is far more complex. When the model writes a reply, the computer picks among the likely words partly by chance (Holtzman et al., 2020).</p>
+<p>What AI adds to a simulation is conversation. The player can ask a question, or explain a decision in their own words, and a character can answer in a natural way. This enriches the ability of a simulation to reflect reality. AI can also help to manage the simulation, and to ensure that the underlying learning goals are being met. This is true even when the simulation is just entertainment, and the experience of the player is the learning moment.</p>
+<p>There are limits. An AI can sound very sure of itself while making factual errors, so we have a strategy to protect against that. We design the simulation to rely on a catalog of fact-checked information that covers the topic and the conversations likely to come up. The AI draws on that catalog, along with rules that can be checked, before it speaks for a character. Not every decision in a simulation will need this. But wherever factual information is being shared, our reference-first approach helps to bring the simulation closer to reality, while we use AI to improve both the learning and the enjoyment.</p>
+<h2 id="what-we-know-and-what-we-do-not">What we know, and what we do not</h2>
+<p>Each of the pieces I have described has research behind it. The combination has not been tested yet. We do not know whether practicing judgment in a simulation will carry over into the decisions people make at work and at home, and I would like to find out. Our method is to build, test and improve in cycles, which I describe in <a href="/background/design-experiments/">Design Experiments</a>. Some <a href="/simulations/">small simulations</a> are available now, each showing a single idea. The larger ones, which bring everything together, are still being built. A later article will look more closely at how they work, with an example.</p>
+<p>A simulation is also only a model. It always leaves something out, and it should make us more curious about the real world, not more certain.</p>
+<p>This article is only an outline of the general concepts, and there is a great deal more to say about each one. But I hope the direction is clear. The people who might use this approach include managers and nurses, teachers and town councils, parents, students, and anyone who enjoys a good adventure. All of them have to act before they know everything, in situations that will respond to what they do. We will never be able to predict everything that happens. We can become much better at seeing where things are likely to lead, and at choosing a direction that is good for all of us.</p>
+<h2 id="references">References</h2>
+<p>Axelrod, R., &amp; Hamilton, W. D. (1981). <a href="https://pubmed.ncbi.nlm.nih.gov/7466396/">The evolution of cooperation</a>. <em>Science</em>, 211(4489), 1390-1396.</p>
+<p>Bower, G. H., &amp; Clark, M. C. (1969). <a href="https://doi.org/10.3758/bf03332778">Narrative stories as mediators for serial learning</a>. <em>Psychonomic Science</em>, 14(4), 181-182.</p>
+<p>Bowers, J. S., et al. (2023). <a href="https://doi.org/10.1017/S0140525X22002813">Deep problems with neural network models of human vision</a>. <em>Behavioral and Brain Sciences</em>, 46, e385.</p>
+<p>Cox, M., Arnold, G., &amp; Villamayor-Tomás, S. (2010). <a href="https://doi.org/10.5751/ES-03704-150438">A review of design principles for community-based natural resource management</a>. <em>Ecology and Society</em>, 15(4), 38.</p>
+<p>Cronin, M. A., Gonzalez, C., &amp; Sterman, J. D. (2009). <a href="https://web.mit.edu/jsterman/www/Why_Adults_Accumulation.html">Why don’t well-educated adults understand accumulation?</a> <em>Organizational Behavior and Human Decision Processes</em>, 108(1), 116-130.</p>
+<p>Cushman, F. (2013). <a href="https://pubmed.ncbi.nlm.nih.gov/23861355/">Action, outcome, and value: A dual-system framework for morality</a>. <em>Personality and Social Psychology Review</em>, 17(3), 273-292.</p>
+<p>Gick, M. L., &amp; Holyoak, K. J. (1983). <a href="https://deepblue.lib.umich.edu/items/196ea13e-fb69-4a74-a6f9-864c81aed465">Schema induction and analogical transfer</a>. <em>Cognitive Psychology</em>, 15(1), 1-38.</p>
+<p>Green, M. C., &amp; Brock, T. C. (2000). <a href="https://pubmed.ncbi.nlm.nih.gov/11079236/">The role of transportation in the persuasiveness of public narratives</a>. <em>Journal of Personality and Social Psychology</em>, 79(5), 701-721.</p>
+<p>Greitemeyer, T., &amp; Mügge, D. O. (2014). <a href="https://pubmed.ncbi.nlm.nih.gov/24458215/">Video games do affect social outcomes</a>. <em>Personality and Social Psychology Bulletin</em>, 40(5), 578-589.</p>
+<p>Holland, J. H. (1992). <a href="https://www.jstor.org/stable/20025416">Complex adaptive systems</a>. <em>Daedalus</em>, 121(1), 17-30.</p>
+<p>Holtzman, A., Buys, J., Du, L., Forbes, M., &amp; Choi, Y. (2020). <a href="https://arxiv.org/abs/1904.09751">The curious case of neural text degeneration</a>. <em>International Conference on Learning Representations</em>.</p>
+<p>Kahneman, D., &amp; Klein, G. (2009). <a href="https://pubmed.ncbi.nlm.nih.gov/19739881/">Conditions for intuitive expertise: A failure to disagree</a>. <em>American Psychologist</em>, 64(6), 515-526.</p>
+<p>Lorenz, E. N. (1963). Deterministic nonperiodic flow. <em>Journal of the Atmospheric Sciences</em>, 20, 130-141.</p>
+<p>Mar, R. A., &amp; Oatley, K. (2008). <a href="https://pubmed.ncbi.nlm.nih.gov/26158934/">The function of fiction is the abstraction and simulation of social experience</a>. <em>Perspectives on Psychological Science</em>, 3(3), 173-192.</p>
+<p>Schacter, D. L., Addis, D. R., &amp; Buckner, R. L. (2007). <a href="https://pubmed.ncbi.nlm.nih.gov/17700624/">Remembering the past to imagine the future: The prospective brain</a>. <em>Nature Reviews Neuroscience</em>, 8(9), 657-661.</p>
+<p>Schultz, W., Dayan, P., &amp; Montague, P. R. (1997). <a href="https://pubmed.ncbi.nlm.nih.gov/9054347/">A neural substrate of prediction and reward</a>. <em>Science</em>, 275(5306), 1593-1599.</p>
+<p>Smith, D., et al. (2017). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5717173/">Cooperation and the evolution of hunter-gatherer storytelling</a>. <em>Nature Communications</em>, 8, 1853.</p></article></div><section class="alt"><div class="wrap"><div class="sectitle"><h2>Read alongside</h2></div><div class="grid"><div class="card"><span class="meta">Article · Foundations</span><h3>How Simulations Alter the Human Brain</h3><p>People don&#x27;t rewire their brains, but learning does tune them. What research says about memory, conditioning, skill and practice, and what it means for the design of a simulation.</p><a class="go" href="/background/how-simulations-alter-the-human-brain/">Read the article →</a></div><div class="card"><span class="meta">Article · Theory</span><h3>Pattern Is the Message</h3><p>Systems science studies the patterns that repeat across every field, from feedback loops to networks of connected systems.</p><a class="go" href="/background/pattern-is-the-message/">Read the article →</a></div><div class="card"><span class="meta">Article · Methodology</span><h3>Design Experiments: Learning by Building</h3><p>A design experiment asks two questions at once: does this design work, and what does building it teach us about the domain? The method behind every ISRD tool, its history since the early 1990s, and thirty years of studies that used it.</p><a class="go" href="/background/design-experiments/">Read the article →</a></div></div></div></section>
+</main>
+<footer><div class="wrap cols">
+  <div><b class="fname">ISRD</b><span>Interactive Simulation Research and Development</span><span>Simulations for high engagement learning and development.</span></div>
+  <div><b>ISRD</b><a href="/about/">About</a><a href="/articles/#background">Background</a><a href="/participate/#contact">Contact</a><a href="/simulations/">Simple simulations</a></div>
+  <div><b>More from ISRD</b><a href="https://writer.isrd.com">Writing Studio</a><a href="https://library.isrd.com/">Library</a><a href="https://sandbox.isrd.com/">Sandboxes</a><a href="https://studios.isrd.com/">All studios</a></div>
+</div><div class="copy">© 2026 Kurt Rowley, PhD, ISRD. All rights reserved.</div></footer>
+
+</body>
+</html>

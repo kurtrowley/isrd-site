@@ -70,7 +70,7 @@ SHELVES = [
     ("Learning and writing", "How people learn complex things, and how writing can help.",
      ["learner-first-systemic-learning", "reader-first-intro", "for-creators"], []),
     ("Simulation design", "How an ISRD simulation is designed to teach.",
-     [], [("The simulation decides, the AI speaks", "Characters with a live AI voice, inside a model that keeps what is true."),
+     ["interactive-learning-for-a-complex-world"], [("The simulation decides, the AI speaks", "Characters with a live AI voice, inside a model that keeps what is true."),
           ("A curriculum inside a story", "Missions that each carry a systems pattern, checked before anyone plays them."),
           ("One simulator, from a phone to a big screen", "The same title on one screen or many.")]),
     ("Graphic design", "How the worlds of the titles are drawn.",
@@ -89,7 +89,16 @@ SHELVES = [
     ("About the ISRD founder", FOUNDER_BIO, ["the-long-way-to-simulation"], []),
 ]
 
-# The first studio articles: listed until each one is written.
+# The lead article on the Articles page, shown beside the articles it refers to (its "related" list in articles.json).
+LEAD_ARTICLE = "interactive-learning-for-a-complex-world"
+
+# Two more that will complete that set: each is listed as coming until it is written.
+LEAD_COMING = [("Method", "How ISRD designs a simulation",
+                "Each step of our method and the research behind it, in one place: the source for the descriptions elsewhere on this site."),
+               ("Example", "Inside an ISRD simulation",
+                "A closer look at how one of our simulations works, from the pattern underneath to what the player sees. Preliminary, until the first title is out.")]
+
+# The other studio articles on the way.
 STUDIO_ARTICLES = [("Education", "ISRD in education and organizations",
                     "Uses of ISRD's studios and titles in STEAM learning, mostly after high school, and in companies, public agencies and organizations."),
                    ("Studio", "Why ISRD is a simulation studio",
@@ -261,11 +270,24 @@ def bg_page(slug, title, body, desc, mermaid=False):
 
 
 # ---- Background: every kind of systems-science writing becomes one page under /background/ -----------
+def article_cards(slugs):
+    recs = {a["slug"]: a for a in ARTICLES}
+    return [card("Article · " + recs[s]["tag"], recs[s]["title"], recs[s].get("summary") or recs[s]["description"],
+                 ("Read the article", f"/background/{s}/")) for s in slugs]
+
+
+def read_alongside(a):
+    """Under an article: the other articles it refers to, from its "related" list."""
+    return sec(sec_title("Read alongside") + grid(article_cards(a["related"])), "alt") if a.get("related") else ""
+
+
 def build_articles():
     for a in ARTICLES:
         body, m = render(f"articles/{a['file']}", subtitle=a.get("subtitle", ""))
-        top = byline(head("Background · Article", a["title"], a.get("subtitle", ""), crumbs(BG_CRUMB, ("Background", BG_SECTION))), a)
-        bg_page(a["slug"], a["title"], top + prose(body), a["description"], m)
+        lead = a["slug"] == LEAD_ARTICLE
+        top = byline(head(f"Article · {a['tag']}" if lead else "Background · Article", a["title"], a.get("subtitle", ""),
+                          crumbs(BG_CRUMB) if lead else crumbs(BG_CRUMB, ("Background", BG_SECTION))), a)
+        bg_page(a["slug"], a["title"], top + prose(body) + read_alongside(a), a["description"], m)
         item(a["slug"], a["title"], "Article", a["description"], a.get("date"), a.get("tag", ""))
 
 
@@ -383,10 +405,14 @@ def build_moved():
 
 # ---- Articles: news and design notes from the studio --------------------------------------------------
 def build_studio_articles():
+    lead = next(a for a in ARTICLES if a["slug"] == LEAD_ARTICLE)
     cards = [card(f"{tag} · Coming soon", t, d) for tag, t, d in STUDIO_ARTICLES]
     body = (head("Articles", "From the studio",
                  "Design notes and progress from ISRD: how the titles are made, what a simulation teaches, and what we learn along the way.") +
-            sec(sec_title("The first articles", "These are being written now.") + grid(cards) +
+            sec(sec_title("Start here", "The thinking behind ISRD simulations, and the articles it builds on.") +
+                grid(article_cards([LEAD_ARTICLE] + lead["related"]) +
+                     [card(f"{tag} · Coming soon", t, d) for tag, t, d in LEAD_COMING])) +
+            sec(sec_title("Coming next", "These are being written now.") + grid(cards) +
                 f'<p class="after">Looking for the science behind it all? See <a href="{BG_SECTION}"><strong>Background</strong></a> below.</p>') + BG_HTML)
     page("/articles/", "Articles", body, "Articles from ISRD, the simulation studio: design notes and progress.", section="articles")
 
@@ -426,7 +452,7 @@ def build_home():
         card("Public purpose", "Nonprofits, agencies and think tanks", "Opinion leaders, government agencies and nonprofits who want people to see how a complex issue works, from the inside."),
         card("Any website", "Anyone with an audience", "If a 3D interactive simulation could bring your audience closer or help them in some way, it belongs here too.", ("Get in touch", "/participate/#contact")),
     ]))
-    news = sec(sec_title("From the studio") + grid([card(f"Article · Coming soon", t, d) for _, t, d in STUDIO_ARTICLES[:3]]) +
+    news = sec(sec_title("From the studio") + grid(article_cards([LEAD_ARTICLE]) + [card(f"Article · Coming soon", t, d) for _, t, d in LEAD_COMING]) +
                '<p class="after"><a href="/articles/"><strong>All articles</strong></a> · <a href="/articles/#background"><strong>Background articles</strong></a></p>')
     about = sec('<div class="band"><div><h2>About ISRD</h2><p>An independent studio founded by a retired software engineer, educational computing researcher and instructional designer.</p></div>'
                 f'{btn("More about ISRD", "/about/", False)}</div>', "alt")

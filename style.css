@@ -131,7 +131,7 @@ section .prose, .two .prose { padding: 0; }
 .prose pre { background: var(--soft); padding: 14px; border-radius: 10px; overflow-x: auto; font-size: .88rem; }
 .prose pre code { background: none; padding: 0; }
 .prose table { border-collapse: collapse; display: block; overflow-x: auto; max-width: 100%; margin: 1.2em 0; font-size: .95rem; }
-.prose th, .prose td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; overflow-wrap: break-word; }
 .prose th { background: var(--soft); }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
 .prose pre.mermaid { background: none; text-align: center; }

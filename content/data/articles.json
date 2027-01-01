@@ -1,5 +1,22 @@
 [
  {
+  "slug": "interactive-learning-for-a-complex-world",
+  "title": "Interactive Learning for a Complex World",
+  "subtitle": "The science behind ISRD simulations",
+  "description": "Complex problems cannot be predicted, but their patterns can be learned. How ISRD simulations combine systems science, the science of the mind, story and AI.",
+  "tag": "Simulation design",
+  "starred": true,
+  "pinned": false,
+  "author": "Kurt Rowley, PhD",
+  "date": "2026",
+  "file": "interactive-learning-for-a-complex-world.md",
+  "related": [
+   "how-simulations-alter-the-human-brain",
+   "pattern-is-the-message",
+   "design-experiments"
+  ]
+ },
+ {
   "slug": "systems-science-eras",
   "title": "The Four Eras of Systems Science",
   "subtitle": "About the scientific basis of ISRD methodology",
@@ -69,7 +86,8 @@
   "pinned": false,
   "author": "Kurt Rowley",
   "date": "2026",
-  "file": "pattern-is-the-message.md"
+  "file": "pattern-is-the-message.md",
+  "summary": "Systems science studies the patterns that repeat across every field, from feedback loops to networks of connected systems."
  },
  {
   "slug": "reader-first-intro",
